@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
+import { styles as reactStyles } from '../../packages/react/scripts/css.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
@@ -461,7 +462,7 @@ outputs.set(
   `${header}:root {\n${Object.entries(flat).map(([n, v]) => `  --egds-${n}: ${v};`).join('\n')}\n}\n`,
 );
 outputs.set('site/egds-calendar.js', `// Synced from scripts/site/calendar.mjs by scripts/site/build-components.mjs. Do not edit.\n${readFileSync(join(ROOT, 'scripts/site/calendar.mjs'), 'utf8')}`);
-outputs.set('site/vendor/egds/styles.css', header + readFileSync(join(ROOT, 'packages/react/src/styles.css'), 'utf8'));
+outputs.set('site/vendor/egds/styles.css', header + reactStyles());
 for (const { code } of LANGS) {
   const sub = (section, html) => outputs.set(`site/${code}/${section}/index.html`, applyChrome(html, code, { up: '../../', section }));
   sub('components', page(code));

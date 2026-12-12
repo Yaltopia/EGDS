@@ -15,7 +15,8 @@ on:
         'site/**',
         'scripts/site/**',
         'packages/tokens/src/**',
-        'packages/react/src/styles.css',
+        'packages/react/src/css/**',
+        'packages/react/scripts/css.mjs',
         '.github/workflows/website.yml',
       ]
   workflow_dispatch:

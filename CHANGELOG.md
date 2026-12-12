@@ -10,6 +10,10 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: modular install
+
+- **`@egds/react` per-component entry points and stylesheets.** `import { Button } from '@egds/react/button'` with `@egds/react/css/button.css` loads only the button; each component stylesheet carries what it needs. Styles are now one source file per part in `packages/react/src/css/`, and the website builds its copy from them. A test checks that every component has a subpath export and a stylesheet.
+
 ### Added: whitepapers
 
 - **Whitepapers section** (`/whitepapers/`) for studies of Ethiopian systems: script, calendar and time, languages, identity and public services. Each paper is a Markdown or MDX file in `content/whitepapers/` with front matter (title, summary, authors, date, status, topics); the build lists them, gives each its own page with a citation line and licence, and stops with a clear message on missing fields or MDX components it cannot render yet.

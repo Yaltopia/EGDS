@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: MIT */
+/* Alert. Needs @egds/tokens/tokens.css. */
+.egds-alert {
+  padding: var(--egds-space-4) var(--egds-space-5);
+  border: var(--egds-border-width-thin) solid;
+  border-inline-start-width: var(--egds-space-1);
+  border-radius: var(--egds-radius-lg);
+  font-family: var(--egds-font-family-base);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+}
+.egds-alert__title {
+  margin: 0;
+  font-weight: var(--egds-font-weight-semibold);
+}
+.egds-alert__body {
+  margin-block-start: var(--egds-space-1);
+  color: var(--egds-color-text-secondary);
+}
+.egds-alert--info {
+  border-color: var(--egds-color-info);
+  background: var(--egds-color-info-surface);
+}
+.egds-alert--success {
+  border-color: var(--egds-color-success);
+  background: var(--egds-color-success-surface);
+}
+.egds-alert--warning {
+  border-color: var(--egds-color-warning);
+  background: var(--egds-color-warning-surface);
+}
+.egds-alert--error {
+  border-color: var(--egds-color-danger);
+  background: var(--egds-color-danger-surface);
+}

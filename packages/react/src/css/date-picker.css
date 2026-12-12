@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: MIT */
+/* ---------------------------------------------------------------- Ethiopian date picker */
+.egds-datepicker__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--egds-space-2);
+}
+.egds-datepicker__greg {
+  margin: 0;
+  min-block-size: 1.5em;
+  font-size: var(--egds-font-size-xs);
+  color: var(--egds-color-text-secondary);
+}
+.egds-datepicker__greg b {
+  color: var(--egds-color-text);
+}
+.egds-datepicker__pop[hidden] {
+  display: none;
+}
+.egds-cal {
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: var(--egds-space-3);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
+  border-radius: var(--egds-radius-lg);
+  background: var(--egds-color-surface);
+  box-shadow: var(--egds-shadow-lg);
+}
+.egds-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--egds-space-2);
+  margin-block-end: var(--egds-space-2);
+}
+.egds-cal .egds-cal__title {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+}
+.egds-cal__nav {
+  inline-size: var(--egds-touch-target-min);
+  block-size: var(--egds-touch-target-min);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
+  border-radius: var(--egds-radius-md);
+  background: var(--egds-color-surface);
+  color: var(--egds-color-text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.egds-cal__grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.egds-cal__grid th {
+  padding-block-end: var(--egds-space-1);
+  font-size: var(--egds-font-size-xs);
+  font-weight: var(--egds-font-weight-medium);
+  color: var(--egds-color-text-secondary);
+}
+.egds-cal__grid td {
+  padding: 0;
+}
+.egds-cal__day {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--egds-radius-md);
+  background: none;
+  color: var(--egds-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.egds-cal__eth {
+  font-size: var(--egds-font-size-sm);
+  line-height: 1;
+  font-weight: var(--egds-font-weight-medium);
+}
+.egds-cal__greg {
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--egds-color-text-secondary);
+  white-space: nowrap;
+}
+.egds-cal__day:hover,
+.egds-cal__nav:hover {
+  background: var(--egds-color-action-secondary);
+}
+.egds-cal__day--today {
+  box-shadow: inset 0 0 0 1px var(--egds-color-border-input);
+}
+.egds-cal__day[aria-pressed='true'] {
+  background: var(--egds-color-action-primary);
+  color: var(--egds-color-action-primary-text);
+}
+.egds-cal__day[aria-pressed='true'] .egds-cal__greg {
+  color: inherit;
+}
+.egds-cal__day:disabled {
+  color: var(--egds-color-disabled-text);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.egds-cal button:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+}
+.egds-cal__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--egds-space-2);
+  margin-block-start: var(--egds-space-2);
+  padding-block-start: var(--egds-space-3);
+  border-block-start: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
+}
