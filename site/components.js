@@ -242,6 +242,18 @@ document.addEventListener('click', (e) => {
   document.getElementById(t.getAttribute('aria-controls'))?.toggleAttribute('hidden', !open);
 });
 
+// header: the menu button folds the sections on a narrow header; mark headers enhanced as they render
+const enhanceHeaders = () => document.querySelectorAll('.egds-header:not([data-enhanced])').forEach((h) => h.setAttribute('data-enhanced', ''));
+enhanceHeaders();
+new MutationObserver(enhanceHeaders).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.egds-header__menu');
+  if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open));
+  b.closest('.egds-header__service')?.classList.toggle('is-open', open);
+});
+
 // cookie banner: accept, reject, hide
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-cookie]');

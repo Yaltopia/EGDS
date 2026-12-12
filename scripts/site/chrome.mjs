@@ -19,34 +19,32 @@ export const LANG_NAMES = [
 
 const EN = {
   skip: 'Skip to content', components: 'Components', languages: 'Languages', standard: 'Standard', fonts: 'Fonts',
-  contribute: 'Contribute', changelog: 'Changelog', cta: 'Download the starter kit', lede: 'Open components for Ethiopian public websites.',
+  contribute: 'Contribute', changelog: 'Changelog', lede: 'Open components for Ethiopian public websites.',
   project: 'Project', rules: 'Rules', sponsor: 'Sponsor', sponsorCap: 'Main contributor and sponsor',
   disc: 'EGDS is an independent open-source project. It is not affiliated with, endorsed by or operated by any government entity.',
   privacy: 'Privacy', terms: 'Terms', credits: 'Fonts and contributors',
+  design: 'Design', whitepapers: 'Whitepapers', menu: 'Menu', close: 'Close menu', start: 'Get started',
 };
 /** Translated chrome words, taken from the reviewed home pages. */
 const L = {
   en: EN,
   aa: {},
   am: {
-    skip: 'ወደ ይዘቱ ይዝለሉ', components: 'ክፍሎች', languages: 'ቋንቋዎች', standard: 'ደረጃ', fonts: 'ፊደላት', contribute: 'ይሳተፉ', changelog: 'የለውጥ መዝገብ',
-    cta: 'የመነሻ ኪቱን ያውርዱ', lede: 'ለኢትዮጵያ የሕዝብ ድረ ገጾች ክፍት ክፍሎች።', project: 'ፕሮጀክት', rules: 'ደንቦች', sponsor: 'ደጋፊ', sponsorCap: 'ዋና አስተዋጽኦ አድራጊና ደጋፊ',
+    skip: 'ወደ ይዘቱ ይዝለሉ', components: 'ክፍሎች', languages: 'ቋንቋዎች', standard: 'ደረጃ', fonts: 'ፊደላት', contribute: 'ይሳተፉ', changelog: 'የለውጥ መዝገብ', lede: 'ለኢትዮጵያ የሕዝብ ድረ ገጾች ክፍት ክፍሎች።', project: 'ፕሮጀክት', rules: 'ደንቦች', sponsor: 'ደጋፊ', sponsorCap: 'ዋና አስተዋጽኦ አድራጊና ደጋፊ',
     disc: 'EGDS ራሱን የቻለ ክፍት ምንጭ ፕሮጀክት ነው። ከየትኛውም የመንግሥት አካል ጋር ግንኙነት የለውም፤ በመንግሥት አልተደገፈም ወይም አይመራም።',
     privacy: 'ግላዊነት', terms: 'ውሎች', credits: 'ፊደላትና አስተዋጽኦ አድራጊዎች',
+    design: 'ዲዛይን', whitepapers: 'ጥናታዊ ጽሑፎች', menu: 'ማውጫ', close: 'ማውጫውን ዝጋ', start: 'ይጀምሩ',
   },
   om: {
-    skip: 'Gara qabiyyeetti darbi', components: 'Qaamolee', languages: 'Afaanota', standard: 'Ulaagaa', fonts: 'Qubeewwan', contribute: 'Gumaachi', changelog: 'Galmee jijjiiramaa',
-    cta: 'Meeshaa jalqabaa buufadhu',
+    skip: 'Gara qabiyyeetti darbi', components: 'Qaamolee', languages: 'Afaanota', standard: 'Ulaagaa', fonts: 'Qubeewwan', contribute: 'Gumaachi', changelog: 'Galmee jijjiiramaa', start: 'Jalqabi',
     disc: 'EGDS pirojektii madda banaa of danda’ee dha. Qaama mootummaa kamiinuu wajjin walitti hidhamiinsa hin qabu, hin deeggaramu, hin bulchamus.',
   },
   ti: {
-    skip: 'ናብ ትሕዝቶ ሕለፍ', components: 'ክፋላት', languages: 'ቋንቋታት', standard: 'መለክዒ', fonts: 'ፊደላት', contribute: 'ኣበርክት', changelog: 'መዝገብ ለውጥታት',
-    cta: 'መጀመሪ ኪት ኣውርድ',
+    skip: 'ናብ ትሕዝቶ ሕለፍ', components: 'ክፋላት', languages: 'ቋንቋታት', standard: 'መለክዒ', fonts: 'ፊደላት', contribute: 'ኣበርክት', changelog: 'መዝገብ ለውጥታት', start: 'ጀምር',
     disc: 'EGDS ርእሱ ዝኸኣለ ናይ ክፉት ምንጪ ፕሮጀክት እዩ። ምስ ዝኾነ ኣካል መንግስቲ ዝምድና የብሉን፤ ብመንግስቲ ኣይድገፍን ኣይመሓደርን።',
   },
   so: {
-    skip: 'U gudub nuxurka', components: 'Qaybaha', languages: 'Luqadaha', standard: 'Heerka', fonts: 'Farta', contribute: 'Ka qayb qaado', changelog: 'Diiwaanka isbeddelka',
-    cta: 'Soo deji qalabka bilowga',
+    skip: 'U gudub nuxurka', components: 'Qaybaha', languages: 'Luqadaha', standard: 'Heerka', fonts: 'Farta', contribute: 'Ka qayb qaado', changelog: 'Diiwaanka isbeddelka', start: 'Bilow',
     disc: 'EGDS waa mashruuc il furan oo madax-bannaan. Xiriir lama laha, lama ansixin, lamana maamulo hay’ad dowladeed.',
   },
 };
@@ -62,19 +60,14 @@ export const plain = (lang, key) => L[lang]?.[key] ?? EN[key];
 const en = (lang, text) => (lang === 'en' || lang === 'aa' ? text : `<span lang="en">${text}</span>`);
 /** lang="en" on an element whose text is English-only, on pages in another language. */
 const enAttr = (lang) => (lang === 'en' || lang === 'aa' ? '' : ' lang="en"');
-/** A mega-menu link: a name, and an optional one-line description under it. */
-const mi = (lang, href, name, desc) => `<a href="${href}"${enAttr(lang)}>${name}${desc ? `<span>${desc}</span>` : ''}</a>`;
 
 const GH = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-const BARS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>';
 export const GH_ICON = GH;
 const GLOBE = '<svg class="eg-globe" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c1.8 1.9 2.6 4 2.6 6.4S9.8 12.5 8 14.4C6.2 12.5 5.4 10.4 5.4 8S6.2 3.5 8 1.6z"/></svg>';
 const CHECK = '<svg class="eg-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 /** The release shown beside the logo. */
 export const VERSION = '0.1';
-const GFI = `${REPO}/issues?q=${encodeURIComponent('is:open label:"good first issue"')}`;
-export const ZIP = `${REPO}/archive/refs/heads/main.zip`;
 
 /**
  * Link helpers for a page. `up` reaches the site root ('./' on /index.html, '../' on a home page,
@@ -89,44 +82,92 @@ const linker = (lang, up, home) => ({
 
 const curr = (on) => (on ? ' aria-current="page"' : '');
 
-/** The header. `current`: components | contribute | changelog | standard | null. */
+const ARROW = '<svg class="egh-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+const CROSS = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const MENU = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M9 14h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+/**
+ * The header, after the mega menu of yaltopiatech.com: a rounded bar with three words in the middle,
+ * each opening a panel of link rows, a featured card and two dark action cards. Menus are
+ * disclosure buttons (click, Enter, Escape; hover on a mouse), driven by egds-nav.js. On a phone the
+ * words fold into one sheet with the same links. `current`: components | design | whitepapers | null.
+ */
 export function nav(lang, { up, home = false, current = null }) {
   const l = linker(lang, up, home);
-  const stable = components.filter((c) => c.status === 'stable');
-  const byGroup = (g) => components.filter((c) => c.group === g);
-  const forms = byGroup('Forms');
-  const navFeedback = [...byGroup('Navigation'), ...byGroup('Feedback'), ...byGroup('Content')].filter((c) => c.status !== 'stable');
-  const link = (c) => mi(lang, l.cx(c.id), c.name);
+  const n = components.length;
+  const count = (g) => components.filter((c) => c.group === g).length;
+  const first = (g) => components.find((c) => c.group === g)?.id;
+  const row = (href, name, meta = '') =>
+    `<a class="egh-row" href="${href}"${enAttr(lang)}><span class="egh-row__t">${name}${meta ? (/^\d+$/.test(meta) ? `<small class="egh-count">${meta}</small>` : `<small class="egh-desc">${meta}</small>`) : ''}</span>${ARROW}</a>`;
+  const groupRows = groups.map((g) => row(l.cx(first(g)), g, String(count(g)))).join('');
+  const designRows = [
+    row(l.page('themes'), 'Theme generator', 'Your colour, checked'),
+    row(l.page('design-guide'), 'Design guide', 'Colour, type, layout'),
+    row(l.anchor('fonts'), 'Ethiopic typefaces', 'Self-hosted'),
+    row(l.anchor('languages'), 'Six languages', 'Two scripts'),
+  ].join('');
+  const darkCard = (href, title, label, { soft = false } = {}) =>
+    `<a class="egh-cta${soft ? ' egh-cta--soft' : ''}" href="${href}"${enAttr(lang)}><span class="egh-cta__t">${title}</span><span class="egh-cta__l">${label}${ARROW}</span></a>`;
+  const panel = (id, label, rows, more, feature, ctas) =>
+    `<div class="egh-panel" id="${id}" hidden><div class="egh-panel__in"><nav class="egh-panel__links" aria-label="${label}">${rows}<a class="egh-more" href="${more[0]}"${enAttr(lang)}>${more[1]} ${ARROW}</a></nav>${feature}<div class="egh-ctas">${ctas}</div></div></div>`;
 
-  const componentsMenu = `<div class="nav__menu"><div class="wrap grid">
-<div class="menu-col span-3"><p class="t-label">${en(lang, 'Stable, in @egds/react')}</p>${stable.slice(0, 4).map(link).join('')}<p class="t-label">${en(lang, 'Design')}</p>${mi(lang, l.page('themes'), 'Theme generator', 'Your colour, checked for contrast')}${mi(lang, l.page('design-guide'), 'Design guide', 'Colour, type, layout, trust')}</div>
-<div class="menu-col span-3"><p class="t-label">${en(lang, `Forms · ${forms.length}`)}</p>${forms.slice(0, 6).map(link).join('')}<a class="menu-more" href="${l.cx('text-input')}"${enAttr(lang)}>All ${forms.length} form components →</a></div>
-<div class="menu-col span-3"><p class="t-label">${en(lang, 'Navigation, feedback, content')}</p>${navFeedback.slice(0, 6).map(link).join('')}<a class="menu-more" href="${l.cx()}"${enAttr(lang)}>All ${components.length} components →</a></div>
-<a class="menu-card span-3" href="${l.cx('button')}"><div class="panel"><div class="menu-states" aria-hidden="true"><span class="ms ms--rest">${en(lang, 'Default')}</span><span class="ms ms--hover">${en(lang, 'Hover')}</span><span class="ms ms--focus">${en(lang, 'Focus')}</span><span class="ms ms--off">${en(lang, 'Disabled')}</span></div></div><span class="t-card">${en(lang, 'Every state, every component')}</span><span class="t-small muted">${en(lang, `${groups.length} groups, ${components.length} components, six languages`)}</span></a>
-</div></div>`;
+  const states = `<div class="egh-states" aria-hidden="true"><span class="ms ms--rest">Default</span><span class="ms ms--hover">Hover</span><span class="ms ms--focus">Focus</span><span class="ms ms--off">Disabled</span></div>`;
+  const swatches = `<div class="egh-swatches" aria-hidden="true">${['#056B26', '#0B6E6E', '#1D4ED8', '#8A1538', '#C2410C', '#334155'].map((c) => `<i style="--c:${c}"></i>`).join('')}</div>`;
+  const feature = (href, title, body, art, label) =>
+    `<a class="egh-feature" href="${href}"${enAttr(lang)}><span class="egh-feature__t">${title}</span><span class="egh-feature__b">${body}</span>${art}<span class="egh-feature__l">${label} ${ARROW}</span></a>`;
 
-  const contributeMenu = `<div class="nav__menu"><div class="wrap grid">
-<div class="menu-col span-3"><p class="t-label">${en(lang, 'Get involved')}</p>${mi(lang, l.page('contribute'), 'Contribution hub', 'Six ways to help, by time and skill')}${mi(lang, GFI, 'Good first issues', 'Small tasks with a guide')}${mi(lang, l.page('translations'), 'Translations', 'Status of each language')}${mi(lang, l.page('whitepapers'), 'Whitepapers', 'Studies of Ethiopian systems')}</div>
-<div class="menu-col span-3"><p class="t-label">${w(lang, 'rules')}</p>${mi(lang, l.page('contributing'), 'Contributing guide', 'Issues, sign-off, reviews')}${mi(lang, l.page('code-of-conduct'), 'Code of conduct', 'How we treat each other')}${mi(lang, l.page('governance'), 'Governance', 'Who decides, and how')}</div>
-<div class="menu-col span-3"><p class="t-label">${w(lang, 'project')}</p><a href="${l.page('changelog')}">${w(lang, 'changelog')}<span>${en(lang, 'Every change, by release')}</span></a>${mi(lang, l.page('security'), 'Security', 'Report a vulnerability privately')}<a href="${l.anchor('fonts')}">${w(lang, 'fonts')}<span>${en(lang, 'Ethiopic type, self-hosted')}</span></a></div>
-<a class="menu-card span-3" href="${l.page('accessibility-proposal')}"><div class="panel"><div class="menu-doc" aria-hidden="true"><b>${en(lang, 'Draft directive')}</b><span>${en(lang, 'Article 3. Technical standard')}</span><span>${en(lang, 'WCAG 2.2 Level AA for every public website and app.')}</span></div></div><span class="t-card">${en(lang, 'Accessibility proposal')}</span><span class="t-small muted">${en(lang, 'A suggested rule, open for comment')}</span></a>
-</div></div>`;
+  const componentsPanel = panel(
+    'egh-p-components',
+    plain(lang, 'components'),
+    groupRows,
+    [l.cx(), `All ${n} components`],
+    feature(l.cx('button'), 'Every state, every component', `${n} components with live previews in six languages, copy-ready HTML and a usage policy.`, states, 'Open the explorer'),
+    darkCard(`${REPO}/tree/main/packages/react#readme`, 'Install only what you use: <code>@egds/react/button</code>', 'React package') +
+      darkCard(`${REPO}/issues/new?template=component_proposal.yml`, 'Need a component for your service?', 'Propose one', { soft: true }),
+  );
+  const designPanel = panel(
+    'egh-p-design',
+    plain(lang, 'design'),
+    designRows,
+    [l.page('design-guide'), 'Read the design guide'],
+    feature(l.page('themes'), 'Your institution’s colour', 'Turn a brand colour into EGDS tokens that pass WCAG 2.2 AA, and preview every component in it.', swatches, 'Make a theme'),
+    darkCard(l.page('whitepapers'), 'Studies of Ethiopian script, calendar and services', 'Read the whitepapers') +
+      darkCard(l.page('get-started'), 'Set up EGDS in your project, with a prompt for AI assistants', 'Open the setup guide', { soft: true }),
+  );
 
   const here = LANG_NAMES.find(([code]) => code === lang) ?? LANG_NAMES[0];
   const langLink = ([code, name, english]) =>
     `<a href="${up}${code}/index.html" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="true"' : ''}><b>${name}</b><span lang="en">${english}</span>${code === lang ? CHECK : ''}</a>`;
-  const languagesMenu = `<div class="nav__menu eg-lang__menu"><div class="eg-lang__list">${LANG_NAMES.map(langLink).join('')}</div><a class="eg-lang__help" href="${l.page('translations')}"${enAttr(lang)}>Help translate EGDS →</a></div>`;
+  const langList = `<div class="egh-langs">${LANG_NAMES.map(langLink).join('')}</div><a class="egh-langs__help" href="${l.page('translations')}"${enAttr(lang)}>Help translate EGDS ${ARROW}</a>`;
 
-  const item = (href, label, { menu = '', on = false, cls = '' } = {}) =>
-    `<div class="nav__item"><a class="nav__link${cls}" href="${href}"${curr(on)}>${label}${menu ? `<!-- --> ${CHEV}` : ''}</a>${menu}</div>`;
+  const trigger = (key, id, on) =>
+    `<button class="egh-link" type="button" aria-expanded="false" aria-controls="${id}"${on ? ' data-current' : ''}>${w(lang, key)}${CHEV}</button>`;
+  const sheetGroup = (key, id, rows, more) =>
+    `<div class="egh-sheet__group"><button class="egh-sheet__head" type="button" aria-expanded="false" aria-controls="${id}">${w(lang, key)}${CHEV}</button><div class="egh-sheet__body" id="${id}" hidden>${rows}<a class="egh-more" href="${more[0]}"${enAttr(lang)}>${more[1]} ${ARROW}</a></div></div>`;
 
-  return `<header class="nav eg-nav"><div class="wrap nav__bar"><a class="skip-link" href="#top">${w(lang, 'skip')}</a><span class="eg-brand"><a class="nav__logo" href="${home ? '#top' : l.home}"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a><a class="eg-ver" href="${l.page('changelog')}" title="Version ${VERSION}: changelog">v${VERSION}</a></span><nav class="nav__links" aria-label="Main">${[
-    item(l.cx(), w(lang, 'components'), { menu: componentsMenu, on: current === 'components' }),
-    item(l.anchor('standard'), w(lang, 'standard')),
-    item(l.page('contribute'), w(lang, 'contribute'), { menu: contributeMenu, on: current === 'contribute' }),
-    item(l.page('changelog'), w(lang, 'changelog'), { on: current === 'changelog' }),
-    `<div class="nav__item eg-lang"><button class="nav__link eg-lang__btn" type="button" aria-label="${plain(lang, 'languages')}: ${here[1]}">${GLOBE}<span class="eg-lang__name">${here[1]}</span><span class="eg-lang__code" aria-hidden="true">${lang.toUpperCase()}</span> ${CHEV}</button>${languagesMenu}</div>`,
-  ].join('')}</nav><div class="nav__actions"><a class="nav__link eg-star" href="${REPO}"${enAttr(lang)}><span class="eg-star__l">${GH}Star<span class="sr-only"> EGDS on GitHub</span></span><span class="eg-star__n" data-stars hidden></span></a><a class="btn btn--primary" href="${ZIP}" download="">${w(lang, 'cta')}</a></div><button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">${BARS}</button></div></header>`;
+  return `<header class="nav eg-nav egh" data-egh><div class="wrap egh-wrap"><div class="egh-bar"><a class="skip-link" href="#top">${w(lang, 'skip')}</a>
+<a class="egh-logo" href="${home ? '#top' : l.home}"><span class="mark" data-mark="stack" aria-hidden="true"></span><span>EGDS</span><span class="egh-ver" aria-hidden="true">v${VERSION}</span></a>
+<nav class="egh-main" aria-label="Main"><ul role="list">
+<li class="egh-item">${trigger('components', 'egh-p-components', current === 'components')}${componentsPanel}</li>
+<li class="egh-item">${trigger('design', 'egh-p-design', current === 'design')}${designPanel}</li>
+<li class="egh-item"><a class="egh-link" href="${l.page('whitepapers')}"${curr(current === 'whitepapers')}>${w(lang, 'whitepapers')}</a></li>
+</ul></nav>
+<div class="egh-end">
+<div class="egh-lang"><button class="egh-link egh-lang__btn" type="button" aria-expanded="false" aria-controls="egh-p-lang" aria-label="${plain(lang, 'languages')}: ${here[1]}">${GLOBE}<span class="egh-lang__name">${here[1]}</span><span class="egh-lang__code" aria-hidden="true">${lang.toUpperCase()}</span>${CHEV}</button><div class="egh-pop" id="egh-p-lang" hidden>${langList}</div></div>
+<a class="egh-star" href="${REPO}"${enAttr(lang)}><span class="egh-star__l">${GH}<span class="egh-star__w">Star</span><span class="sr-only"> EGDS on GitHub</span></span><span class="eg-star__n egh-star__n" data-stars hidden></span></a>
+<a class="btn btn--primary egh-kit" href="${l.page('get-started')}"${curr(current === 'start')}>${w(lang, 'start')}</a>
+<button class="egh-toggle" type="button" aria-expanded="false" aria-controls="egh-sheet" data-open-label="${plain(lang, 'menu')}" data-close-label="${plain(lang, 'close')}" aria-label="${plain(lang, 'menu')}"><span class="egh-toggle__open">${MENU}</span><span class="egh-toggle__close">${CROSS}</span></button>
+</div></div></div>
+<div class="egh-sheet" id="egh-sheet" hidden><div class="egh-sheet__in wrap">
+<nav aria-label="${plain(lang, 'menu')}">
+${sheetGroup('components', 'egh-s-components', groupRows, [l.cx(), `All ${n} components`])}
+${sheetGroup('design', 'egh-s-design', designRows, [l.page('design-guide'), 'Read the design guide'])}
+<a class="egh-sheet__head" href="${l.page('whitepapers')}"${curr(current === 'whitepapers')}>${w(lang, 'whitepapers')}</a>
+${sheetGroup('languages', 'egh-s-lang', `<div class="egh-langs egh-langs--sheet">${LANG_NAMES.map(langLink).join('')}</div>`, [l.page('translations'), 'Help translate EGDS'])}
+</nav>
+<div class="egh-sheet__actions"><a class="btn btn--primary" href="${l.page('get-started')}"${curr(current === 'start')}>${w(lang, 'start')}</a><a class="egh-star egh-star--wide" href="${REPO}"${enAttr(lang)}><span class="egh-star__l">${GH}Star on GitHub</span><span class="eg-star__n egh-star__n" data-stars hidden></span></a></div>
+</div></div>
+<script type="module" src="${up}egds-nav.js"></script></header>`;
 }
 
 /** The footer directory: brand, three numbered link columns on a hairline grid, sponsor, legal row. */

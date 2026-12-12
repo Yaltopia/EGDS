@@ -11,7 +11,7 @@ import { MONTHS_AM, daysInEthMonth, ethToGregorian } from './calendar.mjs';
 
 export const EXTRA = {
   en: {
-    institution: 'Example Institution', serviceName: 'Apply for a business licence', menu: 'Menu',
+    institution: 'Example Institution', serviceName: 'Apply for a business licence', menu: 'Menu', signIn: 'Sign in', langLabel: 'Language',
     navApply: 'Apply', navTrack: 'Track an application', navPay: 'Pay a fee', navHelp: 'Help',
     footA11y: 'Accessibility statement', footPrivacy: 'Privacy', footContact: 'Contact', footTerms: 'Terms of use',
     footCopy: '© 2019 E.C. Example Institution. Content is available under an open licence unless stated otherwise.',
@@ -60,7 +60,7 @@ export const EXTRA = {
     task4: 'Pay the fee', task5: 'Check and send', completed: 'Completed', incomplete: 'Incomplete', cannotStart: 'Cannot start yet',
   },
   am: {
-    institution: 'የምሳሌ ተቋም', serviceName: 'የንግድ ፈቃድ ማመልከቻ', menu: 'ማውጫ',
+    institution: 'የምሳሌ ተቋም', serviceName: 'የንግድ ፈቃድ ማመልከቻ', menu: 'ማውጫ', signIn: 'ይግቡ', langLabel: 'ቋንቋ',
     navApply: 'ያመልክቱ', navTrack: 'ማመልከቻን ይከታተሉ', navPay: 'ክፍያ ይፈጽሙ', navHelp: 'እገዛ',
     footA11y: 'የተደራሽነት መግለጫ', footPrivacy: 'ግላዊነት', footContact: 'ያግኙን', footTerms: 'የአጠቃቀም ውሎች',
     footCopy: '© 2019 ዓ.ም. የምሳሌ ተቋም። ሌላ ካልተገለጸ በስተቀር ይዘቱ በክፍት ፈቃድ ይገኛል።', footNav: 'የድጋፍ አገናኞች',
@@ -111,13 +111,28 @@ const st = (state) => (state ? ` data-state="${state}"` : '');
 const errP = (id, msg) => `<p class="egds-error-message" id="${id}-error"><span class="egds-visually-hidden">Error:</span> ${msg}</p>`;
 
 // ---------------------------------------------------------------- navigation
-const headerMarkup = (t, { state, menu = true } = {}) => `<header class="egds-header">
+const MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+/**
+ * Header: the institution's name and the language links on top; the service name, its sections and
+ * an optional sign-in under them. On a phone the sections fold behind a disclosure button.
+ */
+const headerMarkup = (t, { id = 'cx-hd', state, menu = true, open = false, signIn = false, logoState } = {}) => {
+  const links = [t.navApply, t.navTrack, t.navPay, t.navHelp]
+    .map((l, i) => `<li><a href="#"${i === 0 ? ' aria-current="page"' : ''}${i === 1 && state ? st(state) : ''}>${l}</a></li>`)
+    .join('');
+  return `<header class="egds-header">
   <div class="egds-header__bar">
-    <a class="egds-header__logo" href="#"${st(state)}><span class="egds-header__mark" aria-hidden="true"></span><span>${t.institution}</span></a>
-    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+    <a class="egds-header__logo" href="#"${st(logoState)}><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">${t.institution}</span></a>
+    <nav class="egds-header__lang" aria-label="${t.langLabel}"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
   </div>
-  <div class="egds-header__service"><a href="#">${t.serviceName}</a>${menu ? `<button class="egds-header__menu" type="button" aria-expanded="false">${t.menu}</button>` : ''}</div>
+  <div class="egds-header__service${open ? ' is-open' : ''}">
+    <a class="egds-header__title" href="#">${t.serviceName}</a>
+    ${signIn ? `<a class="egds-header__signin" href="#">${t.signIn}</a>` : ''}
+    ${menu ? `<button class="egds-header__menu" type="button" aria-expanded="${open}" aria-controls="${id}-nav">${MENU_ICON}<span>${t.menu}</span></button>
+    <nav class="egds-header__nav" id="${id}-nav" aria-label="${t.menu}"><ul>${links}</ul></nav>` : ''}
+  </div>
 </header>`;
+};
 
 const serviceNavMarkup = (t, { on = 0, state } = {}) => `<nav class="egds-service-nav" aria-label="${t.menu}"><ul>${[t.navApply, t.navTrack, t.navPay, t.navHelp]
   .map((l, i) => `<li><a href="#"${i === on ? ' aria-current="page"' : ''}${i === 1 && state ? st(state) : ''}>${l}</a></li>`)
@@ -271,12 +286,18 @@ export const EXTRA_COMPONENTS = [
     id: 'header', name: 'Header', group: 'Navigation', status: 'draft', after: 'skip-link',
     summary: 'The top of every page: the institution’s name and logo, the language links and the name of the service.',
     preview: (t) => headerMarkup(t),
-    states: [{ label: 'Logo focus', html: (t) => headerMarkup(t, { state: 'focus' }) }, { label: 'Without a menu', html: (t) => headerMarkup(t, { menu: false }) }],
+    states: [
+      { label: 'Menu open on a phone', html: (t, p) => headerMarkup(t, { id: p, open: true }) },
+      { label: 'With sign-in', html: (t, p) => headerMarkup(t, { id: p, signIn: true }) },
+      { label: 'Section link hover', html: (t, p) => headerMarkup(t, { id: p, open: true, state: 'hover' }) },
+      { label: 'Logo focus', html: (t, p) => headerMarkup(t, { id: p, logoState: 'focus' }) },
+      { label: 'Without sections', html: (t, p) => headerMarkup(t, { id: p, menu: false }) },
+    ],
     policy: {
       use: ['Use on every page of a public website or service.'],
-      dont: ['Do not use the national emblem or flag unless your institution is allowed to by law.', 'Do not put a search box, a sign-in and a menu all in the header of a form page.'],
-      rules: ['The institution’s name links to its home page. The service name links to the start of the service.', 'Language links come first after the name, so a reader finds them before reading anything.'],
-      a11y: ['Inside `<header>`, after the skip link. The language links are a `<nav>` with its own label.'],
+      dont: ['Do not use the national emblem or flag unless your institution is allowed to by law.', 'Do not put a search box, a sign-in and a menu all in the header of a one-page form.', 'Do not hide the language links behind the menu button.'],
+      rules: ['The institution’s name links to its home page; the service name links to the start of the service.', 'Language links come first after the name, so a reader finds them before reading anything.', 'Four or five section links at most. On screens narrower than 48rem they fold behind the menu button; wider, they show in a row.', 'Sign-in goes last. With Fayda, the link starts the Fayda sign-in pattern.'],
+      a11y: ['Inside `<header>`, after the skip link. The language links and the sections are separate `<nav>`s, each with its own label.', 'The menu button is a `<button>` with `aria-expanded` and `aria-controls`; it keeps its visible word next to the icon.', 'The current section has `aria-current="page"` and a bar under it, not only a colour.'],
       content: ['Write the institution’s name in full in the page language. The service name says what people can do: “Apply for a business licence”.'],
     },
   },

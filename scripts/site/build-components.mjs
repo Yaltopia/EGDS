@@ -16,6 +16,7 @@ import { styles as reactStyles } from '../../packages/react/scripts/css.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
+import { setupPage } from './pages-setup.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -378,8 +379,7 @@ ${step(5, 'Open a pull request', `<p>The template lists what reviewers check: ac
 
 // ---------------------------------------------------------------- chrome on every page
 const CURRENT = {
-  components: 'components', changelog: 'changelog', contribute: 'contribute', contributing: 'contribute',
-  'code-of-conduct': 'contribute', governance: 'contribute', security: 'contribute', translations: 'contribute', whitepapers: 'contribute',
+  components: 'components', themes: 'design', 'design-guide': 'design', whitepapers: 'whitepapers', 'get-started': 'start',
 };
 const ON_PAGE = { en: 'On this page', am: 'በዚህ ገጽ', om: 'Fuula kana irratti', ti: 'ኣብዚ ገጽ', so: 'Boggan', aa: 'On this page' };
 const BACK_TOP = { en: 'Back to top', am: 'ወደ ላይ ይመለሱ', om: 'Gara olii deebi’i', ti: 'ናብ ላዕሊ ተመለስ', so: 'Ku noqo kor', aa: 'Back to top' };
@@ -471,6 +471,7 @@ for (const { code } of LANGS) {
   const egdsCss = ['vendor/egds/tokens.css', 'vendor/egds/styles.css', 'egds-drafts.css', 'components.css'].map((f) => `<link rel="stylesheet" href="../../${f}"/>`).join('\n');
   const th = shell(code, 'Theme generator', 'Turn your institution\'s brand colour into EGDS tokens that pass WCAG 2.2 AA, preview the components and copy the CSS.');
   sub('themes', themePage(code, { head: th.head.replace('</head>', `${egdsCss}\n</head>`), tail: th.tail }));
+  sub('get-started', setupPage(code, shell(code, 'Get started', 'Set up EGDS in a website: HTML, Laravel and other server templates, or React, with a prompt for AI coding assistants.')));
   sub('whitepapers', whitepapersIndex(code));
   for (const p of PAPERS)
     outputs.set(`site/${code}/whitepapers/${p.slug}/index.html`, applyChrome(whitepaperPage(code, p), code, { up: '../../../', section: 'whitepapers' }));
