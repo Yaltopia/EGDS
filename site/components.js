@@ -143,3 +143,59 @@ for (const demo of document.querySelectorAll('[data-cx-demo]')) {
   });
   canvas.addEventListener('submit', (e) => e.preventDefault());
 }
+
+/* Behaviour of draft components inside previews and states (delegated, so it survives a language
+   swap): tabs, show/hide password, live character count. Reference behaviour for implementers. */
+const inExplorer = (el) => el.closest('.cx-canvas');
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest?.('.egds-tabs [role="tab"]');
+  if (tab && inExplorer(tab)) selectEgdsTab(tab);
+  const pw = e.target.closest?.('[data-egds-password] button');
+  if (pw && inExplorer(pw)) {
+    const input = document.getElementById(pw.getAttribute('aria-controls'));
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    pw.setAttribute('aria-pressed', String(show));
+    pw.textContent = show ? pw.dataset.hide : pw.dataset.show;
+  }
+});
+document.addEventListener('keydown', (e) => {
+  const tab = e.target.closest?.('.egds-tabs [role="tab"]');
+  if (!tab || !inExplorer(tab) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(tab);
+  const rtl = getComputedStyle(tab).direction === 'rtl';
+  const step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
+  const next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs.at(-1) : tabs[(i + step + tabs.length) % tabs.length];
+  e.preventDefault();
+  selectEgdsTab(next);
+  next.focus();
+});
+function selectEgdsTab(tab) {
+  for (const t of tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(t.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !on;
+  }
+}
+let countTimer;
+document.addEventListener('input', (e) => {
+  const field = e.target.closest?.('[data-egds-count]');
+  if (!field || !inExplorer(field)) return;
+  const max = Number(field.dataset.egdsCount);
+  const n = [...e.target.value].length; // code points: an Ethiopic syllable counts once
+  const out = field.querySelector('.egds-count');
+  clearTimeout(countTimer);
+  countTimer = setTimeout(() => {
+    const left = max - n;
+    const amharic = (field.closest('[lang]')?.lang || 'en') === 'am';
+    out.textContent = left >= 0
+      ? (amharic ? `${left} ፊደላት ይቀራሉ` : `You have ${left} characters remaining`)
+      : (amharic ? `${-left} ፊደላት በላይ ጽፈዋል` : `You have ${-left} characters too many`);
+    out.classList.toggle('egds-count--over', left < 0);
+    field.classList.toggle('egds-field--error', left < 0);
+    e.target.toggleAttribute('aria-invalid', left < 0);
+  }, 400);
+});

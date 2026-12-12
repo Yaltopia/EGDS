@@ -10,6 +10,25 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: components and states
+
+- **17 new draft components** in the explorer, each with a usage policy:
+  - Navigation: back link, step indicator, tabs, pagination;
+  - Feedback: confirmation panel, warning text, tag;
+  - Forms: textarea with character count, password with show and hide, checkboxes, select, Ethiopian name (given, father's and grandfather's name), Ethiopian address (region to kebele, no postcode), amount in birr;
+  - Content (a new group): details, summary list, table.
+- **States for every interactive component.** A new "States" panel in the explorer shows each one at rest: default, hover, focus, pressed, filled, error, disabled, read-only, loading, selected and open, as they apply. `data-state="hover|focus|active"` draws a pointer or keyboard state without a pointer.
+- **Missing states added to the drafts:** hover, disabled and read-only fields; error states for radios, checkboxes, select and file upload; a chosen-file row; a conditional question under a radio; static focus rings for links in breadcrumbs, language switcher, error summary and pagination.
+- **`@egds/tokens`:** state tokens `color-action-secondary-hover`, `color-danger-hover`, `color-disabled`, `color-disabled-text` and `color-disabled-border`. Every new text pair is tested for WCAG 2.2 AA contrast.
+- **`@egds/react` Button:** hover for secondary and danger, a pressed state, readable disabled colours (no more 50% opacity), and a `loading` prop that keeps focus, sets `aria-busy` and ignores clicks.
+- New sample strings are in English and Amharic. Afaan Oromoo, Tigrinya, Somali and Afar show English until translated.
+
+### Changed: website navigation and footer
+
+- **One nav on every page**, generated from `scripts/site/chrome.mjs` into the home pages, the hand-written pages and the generated pages in all six languages. Doc pages and the explorer now have the full nav instead of three links.
+- **Mega menus:** Components (stable components, forms, navigation and feedback, and a card for the states), Contribute (get involved, rules, project, and the accessibility proposal) and Languages (six languages and a call for translators). The current section is marked with `aria-current`.
+- **New footer** on every page: a numbered three-column link grid on hairlines, the GitHub star button, the sponsor, the independence notice and one legal row. The home page drops the large "EGDS" word so the close and the directory share one screen.
+
 ### Added: project foundation
 
 - **Licensing:** code is under MIT (`LICENSE`, `LICENSES/MIT.txt`) and documentation under CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`). Third-party notices are in `NOTICE`. The decision is recorded in [ADR 0001](docs/adr/0001-licensing.md).
