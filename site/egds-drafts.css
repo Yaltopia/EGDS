@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: MIT */
+/* Draft EGDS components: reference CSS for components still in RFC. Tokens only, logical properties only.
+   When a draft is accepted it moves into packages/react/src/styles.css with tests. */
+
+.egds-visually-hidden {
+  position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* fields */
+.egds-field, .egds-fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; font-family: var(--egds-font-family-base); color: var(--egds-color-text); }
+.egds-field--error { padding-inline-start: var(--egds-space-4); border-inline-start: var(--egds-space-1) solid var(--egds-color-danger); }
+.egds-label { display: block; margin-block-end: var(--egds-space-1); font-size: var(--egds-font-size-md); font-weight: var(--egds-font-weight-bold); line-height: var(--egds-font-line-height-tight); padding: 0; }
+.egds-hint { margin: 0 0 var(--egds-space-2); color: var(--egds-color-text-secondary); font-size: var(--egds-font-size-sm); line-height: var(--egds-font-line-height-base); }
+.egds-error-message { margin: 0 0 var(--egds-space-2); color: var(--egds-color-danger); font-weight: var(--egds-font-weight-bold); font-size: var(--egds-font-size-sm); }
+.egds-input, .egds-select {
+  box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; min-block-size: var(--egds-touch-target-min);
+  padding: var(--egds-space-2); border: var(--egds-border-width-thick) solid var(--egds-color-text); border-radius: var(--egds-radius-none);
+  background: var(--egds-color-surface); color: var(--egds-color-text); font: inherit; font-size: var(--egds-font-size-md);
+}
+.egds-field--error .egds-input { border-color: var(--egds-color-danger); }
+.egds-input:focus-visible, .egds-select:focus-visible, .egds-file:focus-visible, .egds-radios__input:focus-visible,
+.egds-breadcrumbs a:focus-visible, .egds-lang a:focus-visible, .egds-error-summary a:focus-visible, .egds-banner summary:focus-visible {
+  outline: var(--egds-border-width-focus) solid var(--egds-color-focus); outline-offset: 0;
+  box-shadow: inset 0 0 0 var(--egds-border-width-thick) var(--egds-color-focus-text);
+}
+.egds-input--w2 { inline-size: 5ch; } .egds-input--w4 { inline-size: 7ch; }
+.egds-input--w12 { inline-size: 16ch; } .egds-input--w16 { inline-size: 22ch; }
+.egds-input--mono { font-family: var(--egds-font-family-mono); letter-spacing: 0.08em; }
+.egds-input-group { display: flex; align-items: stretch; }
+.egds-input-group__prefix { display: flex; align-items: center; padding-inline: var(--egds-space-3); border: var(--egds-border-width-thick) solid var(--egds-color-text); border-inline-end: 0; background: var(--egds-color-surface-muted); font-weight: var(--egds-font-weight-bold); }
+
+/* date */
+.egds-date__fields { display: flex; flex-wrap: wrap; gap: var(--egds-space-4); }
+.egds-date__item { display: flex; flex-direction: column; }
+.egds-date__label { font-size: var(--egds-font-size-sm); margin-block-end: var(--egds-space-1); }
+.egds-date .egds-select { inline-size: auto; }
+.egds-date__out { margin: var(--egds-space-3) 0 0; color: var(--egds-color-text-secondary); font-size: var(--egds-font-size-sm); min-block-size: 1.6em; }
+.egds-date__out b { color: var(--egds-color-text); }
+.egds-date__out--error { color: var(--egds-color-danger); font-weight: var(--egds-font-weight-bold); }
+
+/* radios */
+.egds-radios { display: grid; gap: var(--egds-space-2); }
+.egds-radios__item { display: flex; align-items: center; gap: var(--egds-space-3); min-block-size: var(--egds-touch-target-min); }
+.egds-radios__input { inline-size: 1.75rem; block-size: 1.75rem; margin: 0; accent-color: var(--egds-color-text); flex: none; }
+.egds-radios__label { font-size: var(--egds-font-size-md); cursor: pointer; }
+
+/* file */
+.egds-file { font: inherit; font-size: var(--egds-font-size-sm); max-inline-size: 100%; }
+.egds-file::file-selector-button { min-block-size: var(--egds-touch-target-min); margin-inline-end: var(--egds-space-3); padding: var(--egds-space-2) var(--egds-space-4); border: var(--egds-border-width-thick) solid var(--egds-color-border); background: var(--egds-color-action-secondary); color: var(--egds-color-action-secondary-text); font: inherit; font-weight: var(--egds-font-weight-bold); cursor: pointer; }
+
+/* search */
+.egds-search { display: flex; gap: 0; max-inline-size: 36rem; font-family: var(--egds-font-family-base); }
+.egds-search .egds-input { border-inline-end: 0; }
+.egds-search .egds-button { border-radius: var(--egds-radius-none); }
+
+/* error summary */
+.egds-error-summary { padding: var(--egds-space-5); border: var(--egds-space-1) solid var(--egds-color-danger); font-family: var(--egds-font-family-base); color: var(--egds-color-text); }
+.egds-error-summary:focus { outline: var(--egds-border-width-focus) solid var(--egds-color-focus); }
+.egds-error-summary__title { margin: 0 0 var(--egds-space-3); font-size: var(--egds-font-size-lg); line-height: var(--egds-font-line-height-tight); }
+.egds-error-summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--egds-space-2); }
+.egds-error-summary a { color: var(--egds-color-danger); font-weight: var(--egds-font-weight-bold); }
+
+/* breadcrumbs */
+.egds-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--egds-space-1) var(--egds-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--egds-font-family-base); font-size: var(--egds-font-size-sm); }
+.egds-breadcrumbs li { display: flex; align-items: center; gap: var(--egds-space-2); }
+.egds-breadcrumbs li + li::before { content: ""; inline-size: 0.4em; block-size: 0.4em; border-block-start: 1px solid currentColor; border-inline-end: 1px solid currentColor; transform: rotate(45deg); }
+.egds-breadcrumbs a { color: var(--egds-color-text); }
+.egds-breadcrumbs [aria-current] { color: var(--egds-color-text-secondary); }
+
+/* language switcher */
+.egds-lang ul { display: flex; flex-wrap: wrap; gap: var(--egds-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--egds-font-family-base); }
+.egds-lang a { display: inline-flex; align-items: center; min-block-size: var(--egds-touch-target-min); padding-inline: var(--egds-space-3); color: var(--egds-color-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.egds-lang a[aria-current] { color: var(--egds-color-text); font-weight: var(--egds-font-weight-bold); text-decoration: none; box-shadow: inset 0 calc(-1 * var(--egds-space-1)) var(--egds-color-action-primary); }
+
+/* public service banner: the tibeb edge is the only place the three flag colours meet */
+.egds-banner { font-family: var(--egds-font-family-base); background: var(--egds-color-surface-muted); color: var(--egds-color-text); font-size: var(--egds-font-size-sm); }
+.egds-banner__tibeb { block-size: 6px; background: repeating-linear-gradient(90deg, var(--egds-color-palette-green-500) 0 18px, var(--egds-color-palette-yellow-300) 18px 24px, var(--egds-color-palette-red-500) 24px 42px, var(--egds-color-palette-yellow-300) 42px 48px); }
+.egds-banner summary { display: flex; flex-wrap: wrap; gap: var(--egds-space-2); align-items: center; padding: var(--egds-space-3) var(--egds-space-4); cursor: pointer; list-style: none; min-block-size: var(--egds-touch-target-min); }
+.egds-banner summary::-webkit-details-marker { display: none; }
+.egds-banner__how { color: var(--egds-color-link); text-decoration: underline; }
+.egds-banner__body { display: grid; gap: var(--egds-space-2); padding: 0 var(--egds-space-4) var(--egds-space-4); }
+.egds-banner__body p { margin: 0; }

@@ -25,9 +25,14 @@ import { Button } from '@egds/react';
 
 ## Website
 
-The project website is in [`site/`](site). It is a static site in six languages (Amharic, Afaan Oromoo, Tigrinya, Somali, Afar, English) with no build step. It is deployed to GitHub Pages from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+**<https://egds.yaltopia.com>**: a static site in six languages (Amharic, Afaan Oromoo, Tigrinya, Somali, Afar, English), in [`site/`](site). It is deployed to Cloudflare Pages from `main` (see [docs/hosting.md](docs/hosting.md)).
 
-To preview it locally, run `npx serve site` or `python3 -m http.server -d site`.
+- **Component explorer:** `/<lang>/components/` gives a live preview, HTML and React code, a preview-language switch and the **usage policy** for every component. It is generated from [`scripts/site/registry.mjs`](scripts/site/registry.mjs). Add a component there and run `pnpm site:build`. CI fails if the pages are stale or a component has no usage policy.
+- **Local preview:** run `pnpm site:dev`.
+
+## PHP support
+
+Every component will get a server-side PHP port in a Composer package, `egds/php`, for WordPress, Drupal, Laravel and plain-PHP sites. See [RFC 0001](docs/rfcs/0001-php-port.md). There is one tracking issue per component, created with `node scripts/issues/create-port-issues.mjs --create`.
 
 ## What makes it different
 

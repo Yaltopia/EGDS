@@ -17,10 +17,13 @@
     "check:licenses": "node scripts/check-licenses.mjs",
     "check:headers": "node scripts/check-headers.mjs",
     "check:dco": "node scripts/check-dco.mjs",
-    "check": "pnpm format:check && pnpm lint && pnpm check:headers && pnpm typecheck && pnpm test && pnpm build && pnpm check:licenses",
+    "check": "pnpm format:check && pnpm lint && pnpm check:headers && pnpm typecheck && pnpm test && pnpm build && pnpm check:licenses && pnpm site:check && node scripts/site/check-links.mjs",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "site:build": "node scripts/site/build-components.mjs",
+    "site:check": "node scripts/site/build-components.mjs --check",
+    "site:dev": "npx --yes serve@14 site"
   },
   "simple-git-hooks": {
     "commit-msg": "node scripts/check-dco.mjs --file \"$1\" && pnpm exec commitlint --edit \"$1\"",

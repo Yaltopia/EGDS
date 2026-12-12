@@ -8,7 +8,7 @@ This is a living plan. Changes are proposed through issues and RFCs. Dates are t
 - [x] CI quality gates: lint, types, tests, WCAG contrast, axe-core, dependency-licence allowlist, CodeQL, Scorecard
 - [x] `@egds/tokens`: colour, typography, spacing, breakpoints
 - [x] `@egds/react`: Button, SkipLink, Alert
-- [ ] Documentation website: guidance, live examples, Amharic and English
+- [x] Website in six languages, with a component explorer (live preview, code, usage policy for every component)
 - [ ] Recruit founding maintainers, language reviewers and accessibility reviewers, and form the Steering Group
 - [ ] Set up the GitHub org: teams for CODEOWNERS, branch protection, private vulnerability reporting, Discussions
 - [ ] Publish `0.1.0` to npm with provenance
@@ -29,6 +29,7 @@ Most government services are forms. Each component needs an RFC.
 
 - [ ] Service patterns: ask for a name (Ethiopian naming conventions), ask for an address (kebele/woreda/zone/region), check answers, confirmation page, Fayda national ID entry
 - [ ] Framework-agnostic HTML/CSS distribution (no React required)
+- [ ] **PHP package `egds/php`** with a port of every component ([RFC 0001](docs/rfcs/0001-php-port.md)), then WordPress, Drupal, Twig and Blade integrations
 - [ ] Figma community library, mirroring the tokens
 - [ ] Pilot with at least one public service, and publish a case study
 - [ ] Independent accessibility audit

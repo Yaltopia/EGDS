@@ -1,0 +1,33 @@
+name: Framework port
+description: Port an EGDS component to another stack (PHP, WordPress, Drupal, Twig, Blade, Vue, …).
+labels: [port, needs-triage]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: Button
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target
+      options: [PHP (egds/php), WordPress, Drupal, Twig, Blade, Vue, Svelte, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: API you propose, and anything that differs from the reference HTML.
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Definition of done
+      options:
+        - label: Output is identical to the reference HTML in the component explorer (snapshot test)
+        - label: All text arguments are escaped (tested with hostile input)
+        - label: No hard-coded user-facing strings; tested with Ethiopic and Latin text
+        - label: axe-core passes on the rendered output; keyboard behaviour matches the reference
+        - label: The component's usage policy is linked from the port's docs

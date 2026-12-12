@@ -38,6 +38,8 @@ jobs:
         run: pnpm build
       - name: Dependency licence allowlist
         run: pnpm check:licenses
+      - name: Component explorer is in sync with the registry
+        run: pnpm site:check
 
   changeset:
     name: Changeset present

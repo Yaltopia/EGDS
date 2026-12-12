@@ -1,0 +1,2375 @@
+<!DOCTYPE html><html lang="ti" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion=""><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><link rel="preload" href="../../fonts/instrument-sans-latin-standard-normal.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="../../assets/system.css" as="style"/><link rel="preload" href="../../assets/ui/cards.css" as="style"/><link rel="preload" href="../../assets/motion/motion.css" as="style"/><link rel="preload" href="../../assets/backgrounds/backgrounds.css" as="style"/><link rel="preload" href="../../assets/layout/layout.css" as="style"/><link rel="preload" href="../../assets/icons/icon.css" as="style"/><link rel="preload" href="../../assets/ui/base.css" as="style"/><link rel="preload" href="../../assets/ui/window/fragment.css" as="style"/><link rel="preload" href="../../assets/ui/doc/fragment.css" as="style"/><link rel="preload" href="../../assets/ui/stat/fragment.css" as="style"/><link rel="preload" href="../../assets/ui/checklist/fragment.css" as="style"/><link rel="preload" href="../../assets/moments/marquee-row/moment.css" as="style"/><link rel="preload" href="../../egds.css" as="style"/><link rel="modulepreload" href="../../assets/moments/moments.js"/><link rel="modulepreload" href="../../assets/moments/lib.js"/><link rel="modulepreload" href="../../assets/moments/marquee-row/moment.js"/><meta name="theme-color" content="#f6f3ec"/><link rel="preload" href="../../fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin=""/><link rel="modulepreload" href="../../assets/moments/moments.js"/><link rel="modulepreload" href="../../assets/moments/lib.js"/><link rel="modulepreload" href="../../assets/moments/marquee-row/moment.js"/><title>ክፋላት: EGDS</title><meta name="description" content="Every EGDS component with a live preview, code and usage policy, in six languages."/><meta name="site-kind" content="software"/><meta name="page-type" content="software"/><meta property="og:title" content="EGDS: open-source design system for Ethiopian government websites"/><meta property="og:description" content="Free components, page templates and a website standard for ministries, regional bureaus and city offices, in Amharic, Afaan Oromoo, Tigrinya, Somali, Afar and English."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="EGDS: open-source design system for Ethiopian government websites"/><meta name="twitter:description" content="Free components, page templates and a website standard for ministries, regional bureaus and city offices, in Amharic, Afaan Oromoo, Tigrinya, Somali, Afar and English."/><link rel="icon" href="../../favicon.svg"/><link rel="stylesheet" href="../../assets/system.css"/><link rel="stylesheet" href="../../assets/ui/cards.css"/><link rel="stylesheet" href="../../assets/motion/motion.css"/><link rel="stylesheet" href="../../assets/backgrounds/backgrounds.css"/><link rel="stylesheet" href="../../assets/layout/layout.css"/><link rel="stylesheet" href="../../assets/icons/icon.css"/><link rel="stylesheet" href="../../assets/ui/base.css"/><link rel="stylesheet" href="../../assets/ui/window/fragment.css"/><link rel="stylesheet" href="../../assets/ui/doc/fragment.css"/><link rel="stylesheet" href="../../assets/ui/stat/fragment.css"/><link rel="stylesheet" href="../../assets/ui/checklist/fragment.css"/><link rel="stylesheet" href="../../assets/moments/marquee-row/moment.css"/><link rel="stylesheet" href="../../egds.css"/><link rel="stylesheet" href="../../vendor/egds/tokens.css"/><link rel="stylesheet" href="../../vendor/egds/styles.css"/><link rel="stylesheet" href="../../egds-drafts.css"/><link rel="stylesheet" href="../../components.css"/><script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script><script src="../../assets/backgrounds/backgrounds.js"></script><script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script></head><body><div hidden=""><!--$--><!--/$--></div><header class="nav"><div class="wrap nav__bar"><a class="skip-link" href="#top" lang="ti">ናብ ትሕዝቶ ሕለፍ</a><a class="nav__logo" href="../../ti/index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a></div></header><main id="top" class="cx" data-cx-lang-default="ti">
+<div class="wrap cx__wrap">
+<aside class="cx__side" aria-label="Component list">
+<div class="cx__filter"><label class="egds-visually-hidden" for="cx-filter">Filter components</label><input id="cx-filter" type="search" placeholder="Filter components" autocomplete="off" spellcheck="false" data-cx-filter><kbd aria-hidden="true">/</kbd></div>
+<nav class="cx__nav" aria-label="Components">
+<p class="cx__group">Foundations</p>
+<ul>
+<li><a href="#c-colour" data-cx-link="colour"><span>Colour</span><i class="cx-dot cx-dot--stable" aria-label="stable"></i></a></li>
+<li><a href="#c-typography" data-cx-link="typography"><span>Typography</span><i class="cx-dot cx-dot--stable" aria-label="stable"></i></a></li>
+</ul>
+<p class="cx__group">Actions</p>
+<ul>
+<li><a href="#c-button" data-cx-link="button"><span>Button</span><i class="cx-dot cx-dot--stable" aria-label="stable"></i></a></li>
+</ul>
+<p class="cx__group">Navigation</p>
+<ul>
+<li><a href="#c-skip-link" data-cx-link="skip-link"><span>Skip link</span><i class="cx-dot cx-dot--stable" aria-label="stable"></i></a></li>
+<li><a href="#c-breadcrumbs" data-cx-link="breadcrumbs"><span>Breadcrumbs</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-language-switcher" data-cx-link="language-switcher"><span>Language switcher</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+</ul>
+<p class="cx__group">Feedback</p>
+<ul>
+<li><a href="#c-alert" data-cx-link="alert"><span>Alert</span><i class="cx-dot cx-dot--stable" aria-label="stable"></i></a></li>
+<li><a href="#c-error-summary" data-cx-link="error-summary"><span>Error summary</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-public-service-banner" data-cx-link="public-service-banner"><span>Public service banner</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+</ul>
+<p class="cx__group">Forms</p>
+<ul>
+<li><a href="#c-text-input" data-cx-link="text-input"><span>Text input</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-phone-number" data-cx-link="phone-number"><span>Phone number</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-ethiopian-date-input" data-cx-link="ethiopian-date-input"><span>Ethiopian date input</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-fayda-id" data-cx-link="fayda-id"><span>Fayda ID field</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-radios" data-cx-link="radios"><span>Radios</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-file-upload" data-cx-link="file-upload"><span>File upload</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+<li><a href="#c-search" data-cx-link="search"><span>Search</span><i class="cx-dot cx-dot--draft" aria-label="draft"></i></a></li>
+</ul>
+<p class="cx__empty" data-cx-empty hidden>No component matches.</p>
+</nav>
+<p class="cx__legend"><span><i class="cx-dot cx-dot--stable"></i> Stable, in <code>@egds/react</code></span><span><i class="cx-dot cx-dot--draft"></i> Draft, reference HTML</span></p>
+</aside>
+<div class="cx__content" lang="en">
+<header class="cx__intro">
+<h1 lang="ti">ክፋላት</h1>
+<p class="cx__lead">Every EGDS component with a live preview, copy-ready code and its usage policy. Switch the preview language to test it in Ethiopic and Latin script.</p>
+<ul class="cx__stats"><li><b>5</b> stable</li><li><b>11</b> draft</li><li><b>6</b> preview languages</li></ul>
+<p class="cx__notice">Sample text in Afaan Oromoo, ትግርኛ, Af-Soomaali awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=translation.yml">Suggest a better translation</a></p>
+</header>
+<section class="cx-item" id="c-colour" aria-labelledby="c-colour-h" data-cx-item="colour">
+<p class="cx-item__crumb">Foundations</p>
+<div class="cx-item__head"><h2 id="c-colour-h">Colour</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">Semantic colour tokens from @egds/tokens. Every text and UI pairing is tested in CI against WCAG 2.2 AA.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Colour views">
+<button type="button" role="tab" id="c-colour-tab-preview" aria-controls="c-colour-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-colour-tab-html" aria-controls="c-colour-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-colour-preview" aria-labelledby="c-colour-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-colour-html" aria-labelledby="c-colour-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-swatches&quot;&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)&quot;&gt;&lt;b&gt;Primary action&lt;/b&gt;&lt;code&gt;--egds-color-action-primary&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)&quot;&gt;&lt;b&gt;Primary hover&lt;/b&gt;&lt;code&gt;--egds-color-action-primary-hover&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-link);color:var(--egds-color-text-inverse)&quot;&gt;&lt;b&gt;Link&lt;/b&gt;&lt;code&gt;--egds-color-link&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-danger);color:var(--egds-color-danger-text)&quot;&gt;&lt;b&gt;Danger&lt;/b&gt;&lt;code&gt;--egds-color-danger&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-warning-surface);color:var(--egds-color-text)&quot;&gt;&lt;b&gt;Warning surface&lt;/b&gt;&lt;code&gt;--egds-color-warning-surface&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-info-surface);color:var(--egds-color-text)&quot;&gt;&lt;b&gt;Info surface&lt;/b&gt;&lt;code&gt;--egds-color-info-surface&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-success-surface);color:var(--egds-color-text)&quot;&gt;&lt;b&gt;Success surface&lt;/b&gt;&lt;code&gt;--egds-color-success-surface&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-focus);color:var(--egds-color-focus-text)&quot;&gt;&lt;b&gt;Focus&lt;/b&gt;&lt;code&gt;--egds-color-focus&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-text);color:var(--egds-color-text-inverse)&quot;&gt;&lt;b&gt;Text&lt;/b&gt;&lt;code&gt;--egds-color-text&lt;/code&gt;&lt;/div&gt;
+  &lt;div class=&quot;cx-swatch&quot; style=&quot;background:var(--egds-color-surface-muted);color:var(--egds-color-text)&quot;&gt;&lt;b&gt;Muted surface&lt;/b&gt;&lt;code&gt;--egds-color-surface-muted&lt;/code&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use the semantic tokens (<code>--egds-color-action-primary</code>, <code>--egds-color-text</code>) in every component and page.</li>
+<li>Use the palette tokens only to build new semantic tokens, through an RFC.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not write raw hex values in component CSS. Lint and review reject them.</li>
+<li>Do not combine the flag colours with the national emblem or a ministry logo to imitate an official site.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Every new foreground/background pair is added to <code>contrast.test.ts</code> and must reach 4.5:1 for text, 3:1 for UI.</li>
+<li>Flag yellow (<code>--egds-color-focus</code>) is for focus states only. It fails contrast as text on white.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Never convey meaning by colour alone: pair it with text, an icon or a border (WCAG 1.4.1).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Name colours by purpose (&quot;danger&quot;), not by hue (&quot;red&quot;), in code and in guidance.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/tokens/src/tokens.json">packages/tokens/src/tokens.json</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Colour%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Colour%22">PHP · planned</a></p>
+<p class="cx-pager"><span></span><a href="#c-typography" rel="next">Typography →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-typography" aria-labelledby="c-typography-h" data-cx-item="typography">
+<p class="cx-item__crumb">Foundations</p>
+<div class="cx-item__head"><h2 id="c-typography-h">Typography</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">An Ethiopic-first type stack and scale. Ge’ez script gets its own leading and is never faux-bolded or italicised.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Typography views">
+<button type="button" role="tab" id="c-typography-tab-preview" aria-controls="c-typography-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-typography-tab-html" aria-controls="c-typography-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-typography-preview" aria-labelledby="c-typography-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">መመልከቲኹም በጺሑና</p>
+  <p class="cx-type__md">ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-typography-html" aria-labelledby="c-typography-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-type&quot;&gt;
+  &lt;p class=&quot;cx-type__xl&quot; lang=&quot;am&quot;&gt;ኢትዮጵያ&lt;/p&gt;
+  &lt;p class=&quot;cx-type__lg&quot;&gt;መመልከቲኹም በጺሑና&lt;/p&gt;
+  &lt;p class=&quot;cx-type__md&quot;&gt;ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።&lt;/p&gt;
+  &lt;p class=&quot;cx-type__sm&quot;&gt;&lt;code&gt;--egds-font-family-base&lt;/code&gt; · &lt;code&gt;--egds-font-line-height-base: 1.6&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">ማመልከቻዎ ደርሶናል</p>
+  <p class="cx-type__md">የማጣቀሻ ቁጥርዎ በሚቀጥለው ገጽ ላይ ይታያል።</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">Iyyannoon keessan nu ga'eera</p>
+  <p class="cx-type__md">Lakkoofsi ragaa keessanii fuula itti aanu irratti mul’ata.</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">መመልከቲኹም በጺሑና</p>
+  <p class="cx-type__md">ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">Codsigaaga waa la helay</p>
+  <p class="cx-type__md">Lambarka tixraacaaga waxaa lagu muujin doonaa bogga xiga.</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">We received your application</p>
+  <p class="cx-type__md">Your reference number is shown on the next page.</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">We received your application</p>
+  <p class="cx-type__md">Your reference number is shown on the next page.</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use <code>--egds-font-family-base</code> for all interface text. It loads Noto Sans Ethiopic first, then system fonts.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use italics for Ethiopic text. The script has no italic form.</li>
+<li>Do not set body text below 16px. Ethiopic glyphs are dense and become illegible.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Line height is at least 1.6 for running text in Ethiopic script.</li>
+<li>Keep Ethiopic punctuation (<code>።</code> <code>፣</code> <code>፤</code>). Never replace it with Latin punctuation.</li>
+<li>Content must stay readable if web fonts fail to load.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Text must reflow at 200% zoom and 320px width without loss of content (WCAG 1.4.4, 1.4.10).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Set <code>lang</code> on every element whose language differs from the page, so screen readers switch voice.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/tokens/src/tokens.json">packages/tokens/src/tokens.json</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Typography%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Typography%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-colour" rel="prev">← Colour</a><a href="#c-button" rel="next">Button →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-button" aria-labelledby="c-button-h" data-cx-item="button">
+<p class="cx-item__crumb">Actions</p>
+<div class="cx-item__head"><h2 id="c-button-h">Button</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">Starts an action: submits a form, continues a journey, deletes something. Never used for navigation.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Button views">
+<button type="button" role="tab" id="c-button-tab-preview" aria-controls="c-button-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-button-tab-html" aria-controls="c-button-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+<button type="button" role="tab" id="c-button-tab-react" aria-controls="c-button-react" aria-selected="false" tabindex="-1" data-cx-tab="react">React</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-button-preview" aria-labelledby="c-button-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">ቀጽል</button>
+  <button type="button" class="egds-button egds-button--secondary">ተመለስ</button>
+  <button type="button" class="egds-button egds-button--danger">መመልከቲ ሰርዝ</button>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-button-html" aria-labelledby="c-button-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-row&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;egds-button egds-button--primary&quot;&gt;ቀጽል&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;egds-button egds-button--secondary&quot;&gt;ተመለስ&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;egds-button egds-button--danger&quot;&gt;መመልከቲ ሰርዝ&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-button-react" aria-labelledby="c-button-tab-react" data-cx-panel="react">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-react>import { Button } from '@egds/react';
+
+&lt;Button&gt;ቀጽል&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;ተመለስ&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;መመልከቲ ሰርዝ&lt;/Button&gt;</code></pre>
+</div>
+<template data-cx-tpl="am"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">ቀጥል</button>
+  <button type="button" class="egds-button egds-button--secondary">ተመለስ</button>
+  <button type="button" class="egds-button egds-button--danger">ማመልከቻውን ሰርዝ</button>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">Itti fufi</button>
+  <button type="button" class="egds-button egds-button--secondary">Deebi'i</button>
+  <button type="button" class="egds-button egds-button--danger">Iyyannoo haqi</button>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">ቀጽል</button>
+  <button type="button" class="egds-button egds-button--secondary">ተመለስ</button>
+  <button type="button" class="egds-button egds-button--danger">መመልከቲ ሰርዝ</button>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">Sii wad</button>
+  <button type="button" class="egds-button egds-button--secondary">Dib u noqo</button>
+  <button type="button" class="egds-button egds-button--danger">Tirtir codsiga</button>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">Continue</button>
+  <button type="button" class="egds-button egds-button--secondary">Back</button>
+  <button type="button" class="egds-button egds-button--danger">Delete application</button>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">Continue</button>
+  <button type="button" class="egds-button egds-button--secondary">Back</button>
+  <button type="button" class="egds-button egds-button--danger">Delete application</button>
+</div></template>
+<template data-cx-react-tpl="am">import { Button } from '@egds/react';
+
+&lt;Button&gt;ቀጥል&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;ተመለስ&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;ማመልከቻውን ሰርዝ&lt;/Button&gt;</template>
+<template data-cx-react-tpl="om">import { Button } from '@egds/react';
+
+&lt;Button&gt;Itti fufi&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;Deebi'i&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;Iyyannoo haqi&lt;/Button&gt;</template>
+<template data-cx-react-tpl="ti">import { Button } from '@egds/react';
+
+&lt;Button&gt;ቀጽል&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;ተመለስ&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;መመልከቲ ሰርዝ&lt;/Button&gt;</template>
+<template data-cx-react-tpl="so">import { Button } from '@egds/react';
+
+&lt;Button&gt;Sii wad&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;Dib u noqo&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;Tirtir codsiga&lt;/Button&gt;</template>
+<template data-cx-react-tpl="aa">import { Button } from '@egds/react';
+
+&lt;Button&gt;Continue&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;Back&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;Delete application&lt;/Button&gt;</template>
+<template data-cx-react-tpl="en">import { Button } from '@egds/react';
+
+&lt;Button&gt;Continue&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot;&gt;Back&lt;/Button&gt;
+&lt;Button variant=&quot;danger&quot;&gt;Delete application&lt;/Button&gt;</template>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use a button to make something happen: submit, save, continue, delete.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use a button to go to another page. Use a link.</li>
+<li>Do not disable a button to signal missing input. Let people submit and show an error summary.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>One primary button per page section, for the main action.</li>
+<li>Danger buttons are only for destructive actions, and are followed by a confirmation step.</li>
+<li>Buttons default to <code>type=&quot;button&quot;</code>. Set <code>type=&quot;submit&quot;</code> explicitly in forms.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Minimum target size 44×44px (WCAG 2.5.5). Do not shrink it with custom CSS.</li>
+<li>The yellow focus style must remain visible. Never remove the outline.</li>
+<li>Icon-only buttons need an accessible name (<code>aria-label</code>).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Start with a verb and say what happens: &quot;Submit application&quot;, not &quot;OK&quot; or &quot;Click here&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/react/src/components/Button/Button.tsx">packages/react/src/components/Button/Button.tsx</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Button%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">React</span><span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Button%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-typography" rel="prev">← Typography</a><a href="#c-skip-link" rel="next">Skip link →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-skip-link" aria-labelledby="c-skip-link-h" data-cx-item="skip-link">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-skip-link-h">Skip link</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">The first focusable element on every page. Lets keyboard users jump past the header to the content.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Skip link views">
+<button type="button" role="tab" id="c-skip-link-tab-preview" aria-controls="c-skip-link-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-skip-link-tab-html" aria-controls="c-skip-link-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+<button type="button" role="tab" id="c-skip-link-tab-react" aria-controls="c-skip-link-react" aria-selected="false" tabindex="-1" data-cx-tab="react">React</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-skip-link-preview" aria-labelledby="c-skip-link-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">ናብ ቀንዲ ትሕዝቶ ኺድ</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-skip-link-html" aria-labelledby="c-skip-link-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-skip-demo&quot;&gt;
+  &lt;a href=&quot;#cx-main-demo&quot; class=&quot;egds-skip-link cx-skip-visible&quot;&gt;ናብ ቀንዲ ትሕዝቶ ኺድ&lt;/a&gt;
+  &lt;p class=&quot;cx-note&quot;&gt;Press Tab on any EGDS page to reveal it.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-skip-link-react" aria-labelledby="c-skip-link-tab-react" data-cx-panel="react">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-react>import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;ናብ ቀንዲ ትሕዝቶ ኺድ&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</code></pre>
+</div>
+<template data-cx-tpl="am"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">ወደ ዋናው ይዘት ይዝለሉ</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">Gara qabiyyee ijootti darbi</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">ናብ ቀንዲ ትሕዝቶ ኺድ</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">U gudub nuxurka ugu muhiimsan</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">Skip to main content</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">Skip to main content</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+</div></template>
+<template data-cx-react-tpl="am">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;ወደ ዋናው ይዘት ይዝለሉ&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+<template data-cx-react-tpl="om">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;Gara qabiyyee ijootti darbi&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+<template data-cx-react-tpl="ti">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;ናብ ቀንዲ ትሕዝቶ ኺድ&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+<template data-cx-react-tpl="so">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;U gudub nuxurka ugu muhiimsan&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+<template data-cx-react-tpl="aa">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;Skip to main content&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+<template data-cx-react-tpl="en">import { SkipLink } from '@egds/react';
+
+&lt;SkipLink&gt;Skip to main content&lt;/SkipLink&gt;
+&lt;main id=&quot;main-content&quot;&gt;…&lt;/main&gt;</template>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on every page, as the first element inside <code>&lt;body&gt;</code>.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not hide it permanently with <code>display:none</code>. It must appear on focus.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>It links to the <code>&lt;main&gt;</code> element, which has <code>id=&quot;main-content&quot;</code>.</li>
+<li>Translate the text into the page language.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Required by WCAG 2.4.1 Bypass Blocks. It must be visible on focus and not covered by a fixed header.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Keep the wording &quot;Skip to main content&quot;, translated.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/react/src/components/SkipLink/SkipLink.tsx">packages/react/src/components/SkipLink/SkipLink.tsx</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Skip%20link%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">React</span><span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Skip%20link%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-button" rel="prev">← Button</a><a href="#c-breadcrumbs" rel="next">Breadcrumbs →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-breadcrumbs" aria-labelledby="c-breadcrumbs-h" data-cx-item="breadcrumbs">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-breadcrumbs-h">Breadcrumbs</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Shows where a page sits in the site, on sites with more than two levels.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Breadcrumbs views">
+<button type="button" role="tab" id="c-breadcrumbs-tab-preview" aria-controls="c-breadcrumbs-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-breadcrumbs-tab-html" aria-controls="c-breadcrumbs-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-breadcrumbs-preview" aria-labelledby="c-breadcrumbs-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መእተዊ</a></li>
+    <li><a href="#">ኣገልግሎታት</a></li>
+    <li><span aria-current="page">ፍቓድ ንግዲ</span></li>
+  </ol>
+</nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-breadcrumbs-html" aria-labelledby="c-breadcrumbs-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-breadcrumbs&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;መእተዊ&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;ኣገልግሎታት&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;ፍቓድ ንግዲ&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መነሻ</a></li>
+    <li><a href="#">አገልግሎቶች</a></li>
+    <li><span aria-current="page">የንግድ ፈቃዶች</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="om"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Fuula jalqabaa</a></li>
+    <li><a href="#">Tajaajiloota</a></li>
+    <li><span aria-current="page">Hayyama daldalaa</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="ti"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መእተዊ</a></li>
+    <li><a href="#">ኣገልግሎታት</a></li>
+    <li><span aria-current="page">ፍቓድ ንግዲ</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="so"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Bogga hore</a></li>
+    <li><a href="#">Adeegyada</a></li>
+    <li><span aria-current="page">Ruqsadaha ganacsiga</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="aa"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><span aria-current="page">Business licences</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="en"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><span aria-current="page">Business licences</span></li>
+  </ol>
+</nav></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on sites with three or more levels of hierarchy.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use in a transaction (a form journey). Use a back link there.</li>
+<li>Do not use as the only navigation.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>The current page is the last item, not a link, and carries <code>aria-current=&quot;page&quot;</code>.</li>
+<li>Items wrap on narrow screens. They never truncate.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Wrap in <code>&lt;nav aria-label=&quot;Breadcrumb&quot;&gt;</code> with an ordered list.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Use the page titles exactly as they appear in each page’s <code>&lt;h1&gt;</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Breadcrumbs">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Breadcrumbs%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Breadcrumbs%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-skip-link" rel="prev">← Skip link</a><a href="#c-language-switcher" rel="next">Language switcher →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-language-switcher" aria-labelledby="c-language-switcher-h" data-cx-item="language-switcher">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-language-switcher-h">Language switcher</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people read the same page in another working language. Each language is named in its own script.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Language switcher views">
+<button type="button" role="tab" id="c-language-switcher-tab-preview" aria-controls="c-language-switcher-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-language-switcher-tab-html" aria-controls="c-language-switcher-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-language-switcher-preview" aria-labelledby="c-language-switcher-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<nav class="egds-lang" aria-label="ቋንቋ">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-language-switcher-html" aria-labelledby="c-language-switcher-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-lang&quot; aria-label=&quot;ቋንቋ&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;am&quot; hreflang=&quot;am&quot; aria-current=&quot;true&quot;&gt;አማርኛ&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;om&quot; hreflang=&quot;om&quot;&gt;Afaan Oromoo&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;ti&quot; hreflang=&quot;ti&quot;&gt;ትግርኛ&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;so&quot; hreflang=&quot;so&quot;&gt;Af-Soomaali&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;aa&quot; hreflang=&quot;aa&quot;&gt;Qafaraf&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;en&quot; hreflang=&quot;en&quot;&gt;English&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-lang" aria-label="ቋንቋ">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="om"><nav class="egds-lang" aria-label="Afaan">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="ti"><nav class="egds-lang" aria-label="ቋንቋ">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="so"><nav class="egds-lang" aria-label="Luqadda">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="aa"><nav class="egds-lang" aria-label="Language">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="en"><nav class="egds-lang" aria-label="Language">
+  <ul>
+    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
+    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
+    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
+    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
+    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
+    <li><a href="#" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use in the header of every page of a multilingual service.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use flags. A flag stands for a country, and all these languages belong to one.</li>
+<li>Do not auto-redirect by browser language without a visible way back.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English.</li>
+<li>Link to the same page in the other language, not to its home page.</li>
+<li>Only list a language when the page really exists in it.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Set <code>lang</code> and <code>hreflang</code> on each link so screen readers pronounce the names correctly.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Translate the &quot;Language&quot; label. Do not translate the language names.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Language%20switcher">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Language%20switcher%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Language%20switcher%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-breadcrumbs" rel="prev">← Breadcrumbs</a><a href="#c-alert" rel="next">Alert →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-alert" aria-labelledby="c-alert-h" data-cx-item="alert">
+<p class="cx-item__crumb">Feedback</p>
+<div class="cx-item__head"><h2 id="c-alert-h">Alert</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">A message box for information, success, warnings and errors. Tone is shown by text and border, not colour alone.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Alert views">
+<button type="button" role="tab" id="c-alert-tab-preview" aria-controls="c-alert-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-alert-tab-html" aria-controls="c-alert-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+<button type="button" role="tab" id="c-alert-tab-react" aria-controls="c-alert-react" aria-selected="false" tabindex="-1" data-cx-tab="react">React</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-alert-preview" aria-labelledby="c-alert-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">መመልከቲኹም በጺሑና</p><div class="egds-alert__body">ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ</p></div>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-alert-html" aria-labelledby="c-alert-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-stack&quot;&gt;
+  &lt;div class=&quot;egds-alert egds-alert--success&quot; role=&quot;status&quot; aria-labelledby=&quot;cx-a1&quot;&gt;&lt;p id=&quot;cx-a1&quot; class=&quot;egds-alert__title&quot;&gt;መመልከቲኹም በጺሑና&lt;/p&gt;&lt;div class=&quot;egds-alert__body&quot;&gt;ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;egds-alert egds-alert--warning&quot; aria-labelledby=&quot;cx-a2&quot;&gt;&lt;p id=&quot;cx-a2&quot; class=&quot;egds-alert__title&quot;&gt;ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-alert-react" aria-labelledby="c-alert-tab-react" data-cx-panel="react">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-react>import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;መመልከቲኹም በጺሑና&quot; live&gt;
+  ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ&quot; /&gt;</code></pre>
+</div>
+<template data-cx-tpl="am"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">ማመልከቻዎ ደርሶናል</p><div class="egds-alert__body">የማጣቀሻ ቁጥርዎ በሚቀጥለው ገጽ ላይ ይታያል።</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">ፈቃድዎ በ3 ቀናት ውስጥ ያበቃል</p></div>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">Iyyannoon keessan nu ga'eera</p><div class="egds-alert__body">Lakkoofsi ragaa keessanii fuula itti aanu irratti mul’ata.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Hayyamni keessan guyyaa 3 keessatti xumurama</p></div>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">መመልከቲኹም በጺሑና</p><div class="egds-alert__body">ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ</p></div>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">Codsigaaga waa la helay</p><div class="egds-alert__body">Lambarka tixraacaaga waxaa lagu muujin doonaa bogga xiga.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Ruqsaddaadu waxay dhacaysaa 3 maalmood gudahood</p></div>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div></template>
+<template data-cx-react-tpl="am">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;ማመልከቻዎ ደርሶናል&quot; live&gt;
+  የማጣቀሻ ቁጥርዎ በሚቀጥለው ገጽ ላይ ይታያል።
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;ፈቃድዎ በ3 ቀናት ውስጥ ያበቃል&quot; /&gt;</template>
+<template data-cx-react-tpl="om">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;Iyyannoon keessan nu ga'eera&quot; live&gt;
+  Lakkoofsi ragaa keessanii fuula itti aanu irratti mul’ata.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Hayyamni keessan guyyaa 3 keessatti xumurama&quot; /&gt;</template>
+<template data-cx-react-tpl="ti">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;መመልከቲኹም በጺሑና&quot; live&gt;
+  ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ&quot; /&gt;</template>
+<template data-cx-react-tpl="so">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;Codsigaaga waa la helay&quot; live&gt;
+  Lambarka tixraacaaga waxaa lagu muujin doonaa bogga xiga.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Ruqsaddaadu waxay dhacaysaa 3 maalmood gudahood&quot; /&gt;</template>
+<template data-cx-react-tpl="aa">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;We received your application&quot; live&gt;
+  Your reference number is shown on the next page.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Your permit expires in 3 days&quot; /&gt;</template>
+<template data-cx-react-tpl="en">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;We received your application&quot; live&gt;
+  Your reference number is shown on the next page.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Your permit expires in 3 days&quot; /&gt;</template>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use to confirm an action, warn about a deadline or explain why something cannot be done.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for form validation errors. Use the error summary and inline messages.</li>
+<li>Do not stack more than one alert at the top of a page.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Set <code>live</code> only when the alert appears after the page has loaded.</li>
+<li>Errors use <code>role=&quot;alert&quot;</code>, everything else <code>role=&quot;status&quot;</code>. The component chooses.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The title is always text. An icon alone never carries the tone (WCAG 1.4.1).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say what happened and what to do next, in one or two sentences.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/react/src/components/Alert/Alert.tsx">packages/react/src/components/Alert/Alert.tsx</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Alert%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">React</span><span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Alert%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-language-switcher" rel="prev">← Language switcher</a><a href="#c-error-summary" rel="next">Error summary →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-error-summary" aria-labelledby="c-error-summary-h" data-cx-item="error-summary">
+<p class="cx-item__crumb">Feedback</p>
+<div class="cx-item__head"><h2 id="c-error-summary-h">Error summary</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lists every error in a form at the top of the page, each linking to its field.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Error summary views">
+<button type="button" role="tab" id="c-error-summary-tab-preview" aria-controls="c-error-summary-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-error-summary-tab-html" aria-controls="c-error-summary-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-error-summary-preview" aria-labelledby="c-error-summary-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">ጸገም ኣሎ</h2>
+  <ul>
+    <li><a href="#cx-dob-day">ዕለተ ልደትኩም ኣእትዉ</a></li>
+    <li><a href="#cx-phone">ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567</a></li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-error-summary-html" aria-labelledby="c-error-summary-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-error-summary&quot; role=&quot;alert&quot; tabindex=&quot;-1&quot; aria-labelledby=&quot;cx-es&quot;&gt;
+  &lt;h2 class=&quot;egds-error-summary__title&quot; id=&quot;cx-es&quot;&gt;ጸገም ኣሎ&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#cx-dob-day&quot;&gt;ዕለተ ልደትኩም ኣእትዉ&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#cx-phone&quot;&gt;ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">ችግር አለ</h2>
+  <ul>
+    <li><a href="#cx-dob-day">የትውልድ ቀንዎን ያስገቡ</a></li>
+    <li><a href="#cx-phone">የስልክ ቁጥር ያስገቡ፣ ለምሳሌ 0911 234 567</a></li>
+  </ul>
+</div></template>
+<template data-cx-tpl="om"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">Rakkoon jira</h2>
+  <ul>
+    <li><a href="#cx-dob-day">Guyyaa dhalootaa galchi</a></li>
+    <li><a href="#cx-phone">Lakkoofsa bilbilaa galchi, fkn 0911 234 567</a></li>
+  </ul>
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">ጸገም ኣሎ</h2>
+  <ul>
+    <li><a href="#cx-dob-day">ዕለተ ልደትኩም ኣእትዉ</a></li>
+    <li><a href="#cx-phone">ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567</a></li>
+  </ul>
+</div></template>
+<template data-cx-tpl="so"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">Dhib baa jira</h2>
+  <ul>
+    <li><a href="#cx-dob-day">Geli taariikhda dhalashadaada</a></li>
+    <li><a href="#cx-phone">Geli lambar taleefan, tusaale 0911 234 567</a></li>
+  </ul>
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">There is a problem</h2>
+  <ul>
+    <li><a href="#cx-dob-day">Enter your date of birth</a></li>
+    <li><a href="#cx-phone">Enter a phone number, like 0911 234 567</a></li>
+  </ul>
+</div></template>
+<template data-cx-tpl="en"><div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">There is a problem</h2>
+  <ul>
+    <li><a href="#cx-dob-day">Enter your date of birth</a></li>
+    <li><a href="#cx-phone">Enter a phone number, like 0911 234 567</a></li>
+  </ul>
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use whenever a form submission has one or more validation errors.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not show it before the person has submitted the form.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Move focus to the summary when the page reloads with errors.</li>
+<li>Each item links to the field with the error, and uses the same words as the inline message.</li>
+<li>Prefix the page <code>&lt;title&gt;</code> with &quot;Error:&quot; (translated).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Uses <code>role=&quot;alert&quot;</code> and receives focus, so screen readers announce it immediately (WCAG 3.3.1).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say how to fix the error: &quot;Enter your date of birth&quot;, not &quot;Invalid input&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Error%20summary">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Error%20summary%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Error%20summary%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-alert" rel="prev">← Alert</a><a href="#c-public-service-banner" rel="next">Public service banner →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-public-service-banner" aria-labelledby="c-public-service-banner-h" data-cx-item="public-service-banner">
+<p class="cx-item__crumb">Feedback</p>
+<div class="cx-item__head"><h2 id="c-public-service-banner-h">Public service banner</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Tells people how to recognise a genuine public-service website before they enter personal details.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Public service banner views">
+<button type="button" role="tab" id="c-public-service-banner-tab-preview" aria-controls="c-public-service-banner-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-public-service-banner-tab-html" aria-controls="c-public-service-banner-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-public-service-banner-preview" aria-labelledby="c-public-service-banner-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<section class="egds-banner" aria-label="እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ።">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ። <span class="egds-banner__how">ብኸመይ ከም እተረጋግጹ</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-public-service-banner-html" aria-labelledby="c-public-service-banner-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;section class=&quot;egds-banner&quot; aria-label=&quot;እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ።&quot;&gt;
+  &lt;div class=&quot;egds-banner__tibeb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;details class=&quot;egds-banner__details&quot;&gt;
+    &lt;summary&gt;እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ። &lt;span class=&quot;egds-banner__how&quot;&gt;ብኸመይ ከም እተረጋግጹ&lt;/span&gt;&lt;/summary&gt;
+    &lt;div class=&quot;egds-banner__body&quot;&gt;
+      &lt;p&gt;&lt;b&gt;.gov.et&lt;/b&gt; — Look for .gov.et at the end of the address before you type personal details.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;https://&lt;/b&gt; — The lock means your connection to the site is encrypted.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><section class="egds-banner" aria-label="ይህ በ.gov.et አድራሻ ላይ ያለ የሕዝብ አገልግሎት ድረ-ገጽ ነው።">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>ይህ በ.gov.et አድራሻ ላይ ያለ የሕዝብ አገልግሎት ድረ-ገጽ ነው። <span class="egds-banner__how">እንዴት እንደሚያረጋግጡ</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+<template data-cx-tpl="om"><section class="egds-banner" aria-label="Kun marsariitii tajaajila uummataa teessoo .gov.et irra jiruudha.">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>Kun marsariitii tajaajila uummataa teessoo .gov.et irra jiruudha. <span class="egds-banner__how">Akkamitti mirkaneessita</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+<template data-cx-tpl="ti"><section class="egds-banner" aria-label="እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ።">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>እዚ ኣብ .gov.et ኣድራሻ ዘሎ ናይ ህዝቢ ኣገልግሎት መርበብ እዩ። <span class="egds-banner__how">ብኸመይ ከም እተረጋግጹ</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+<template data-cx-tpl="so"><section class="egds-banner" aria-label="Kani waa bog adeeg dadweyne oo ku yaal cinwaan .gov.et.">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>Kani waa bog adeeg dadweyne oo ku yaal cinwaan .gov.et. <span class="egds-banner__how">Sida loo hubiyo</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+<template data-cx-tpl="aa"><section class="egds-banner" aria-label="This is a public-service website on a .gov.et address.">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>This is a public-service website on a .gov.et address. <span class="egds-banner__how">How to check</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+<template data-cx-tpl="en"><section class="egds-banner" aria-label="This is a public-service website on a .gov.et address.">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>This is a public-service website on a .gov.et address. <span class="egds-banner__how">How to check</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use only on websites that are actually run by a public body on a <code>.gov.et</code> domain.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use on demos, prototypes, vendor sites or this documentation site.</li>
+<li>Do not add the national emblem to it.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Place it above the header, on every page.</li>
+<li>Misusing the banner to imitate a government site is a breach of the Code of Conduct and the brand policy.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Built on <code>&lt;details&gt;</code>, so it opens with Enter or Space and works without JavaScript.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Keep the wording exact, translated. People learn to trust it because it never changes.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Public%20service%20banner">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Public%20service%20banner%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Public%20service%20banner%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-error-summary" rel="prev">← Error summary</a><a href="#c-text-input" rel="next">Text input →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-text-input" aria-labelledby="c-text-input-h" data-cx-item="text-input">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-text-input-h">Text input</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">A single-line field with a visible label and optional hint. The base for every other field.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Text input views">
+<button type="button" role="tab" id="c-text-input-tab-preview" aria-controls="c-text-input-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-text-input-tab-html" aria-controls="c-text-input-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-text-input-preview" aria-labelledby="c-text-input-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="egds-field">
+  <label class="egds-label" for="cx-name">ምሉእ ስም</label>
+  <p class="egds-hint" id="cx-name-hint">ከምቲ ኣብ መንነት ወረቐትኩም ዘሎ</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-text-input-html" aria-labelledby="c-text-input-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-field&quot;&gt;
+  &lt;label class=&quot;egds-label&quot; for=&quot;cx-name&quot;&gt;ምሉእ ስም&lt;/label&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-name-hint&quot;&gt;ከምቲ ኣብ መንነት ወረቐትኩም ዘሎ&lt;/p&gt;
+  
+  &lt;input class=&quot;egds-input&quot; id=&quot;cx-name&quot; name=&quot;name&quot; type=&quot;text&quot; autocomplete=&quot;name&quot; spellcheck=&quot;false&quot; aria-describedby=&quot;cx-name-hint&quot;&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-field">
+  <label class="egds-label" for="cx-name">ሙሉ ስም</label>
+  <p class="egds-hint" id="cx-name-hint">በመታወቂያዎ ላይ እንዳለው</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+<template data-cx-tpl="om"><div class="egds-field">
+  <label class="egds-label" for="cx-name">Maqaa guutuu</label>
+  <p class="egds-hint" id="cx-name-hint">Akkuma waraqaa eenyummaa irratti barreeffame</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-field">
+  <label class="egds-label" for="cx-name">ምሉእ ስም</label>
+  <p class="egds-hint" id="cx-name-hint">ከምቲ ኣብ መንነት ወረቐትኩም ዘሎ</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+<template data-cx-tpl="so"><div class="egds-field">
+  <label class="egds-label" for="cx-name">Magaca oo buuxa</label>
+  <p class="egds-hint" id="cx-name-hint">Sida uu ugu qoran yahay aqoonsigaaga</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-field">
+  <label class="egds-label" for="cx-name">Full name</label>
+  <p class="egds-hint" id="cx-name-hint">As it appears on your ID</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+<template data-cx-tpl="en"><div class="egds-field">
+  <label class="egds-label" for="cx-name">Full name</label>
+  <p class="egds-hint" id="cx-name-hint">As it appears on your ID</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for short answers of one line: a name, a reference number, a town.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use placeholders as labels. They disappear when people type.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Every input has a visible <code>&lt;label&gt;</code>. Hints go between label and input and are linked with <code>aria-describedby</code>.</li>
+<li>Set <code>autocomplete</code> for personal data (name, tel, email, address).</li>
+<li>Size the field to the expected answer length.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Labels are visible and programmatically linked (WCAG 1.3.1, 3.3.2).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Ask for one thing per field. Accept names in any script and of any length.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Text%20input">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Text%20input%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Text%20input%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-public-service-banner" rel="prev">← Public service banner</a><a href="#c-phone-number" rel="next">Phone number →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-phone-number" aria-labelledby="c-phone-number-h" data-cx-item="phone-number">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-phone-number-h">Phone number</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">An Ethiopian phone number field that opens the phone keypad and accepts any common format.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Phone number views">
+<button type="button" role="tab" id="c-phone-number-tab-preview" aria-controls="c-phone-number-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-phone-number-tab-html" aria-controls="c-phone-number-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-phone-number-preview" aria-labelledby="c-phone-number-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">ቁጽሪ ስልኪ</label>
+  <p class="egds-hint" id="cx-phone-hint">ብዛዕባ እዚ መመልከቲ ሓበሬታ ንምልኣኽ ጥራይ ኢና እንጥቀመሉ።</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-phone-number-html" aria-labelledby="c-phone-number-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-field egds-field--error&quot;&gt;
+  &lt;label class=&quot;egds-label&quot; for=&quot;cx-phone&quot;&gt;ቁጽሪ ስልኪ&lt;/label&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-phone-hint&quot;&gt;ብዛዕባ እዚ መመልከቲ ሓበሬታ ንምልኣኽ ጥራይ ኢና እንጥቀመሉ።&lt;/p&gt;
+  &lt;p class=&quot;egds-error-message&quot; id=&quot;cx-phone-error&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Error:&lt;/span&gt; ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567&lt;/p&gt;
+  &lt;div class=&quot;egds-input-group&quot;&gt;&lt;span class=&quot;egds-input-group__prefix&quot; aria-hidden=&quot;true&quot;&gt;+251&lt;/span&gt;&lt;input class=&quot;egds-input egds-input--w12&quot; id=&quot;cx-phone&quot; name=&quot;phone&quot; type=&quot;tel&quot; inputmode=&quot;tel&quot; autocomplete=&quot;tel-national&quot; aria-describedby=&quot;cx-phone-hint cx-phone-error&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">ስልክ ቁጥር</label>
+  <p class="egds-hint" id="cx-phone-hint">ስለዚህ ማመልከቻ መረጃ ለመላክ ብቻ እንጠቀምበታለን።</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> የስልክ ቁጥር ያስገቡ፣ ለምሳሌ 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+<template data-cx-tpl="om"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">Lakkoofsa bilbilaa</label>
+  <p class="egds-hint" id="cx-phone-hint">Odeeffannoo iyyannoo kanaa siif erguuf qofa itti fayyadamna.</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> Lakkoofsa bilbilaa galchi, fkn 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">ቁጽሪ ስልኪ</label>
+  <p class="egds-hint" id="cx-phone-hint">ብዛዕባ እዚ መመልከቲ ሓበሬታ ንምልኣኽ ጥራይ ኢና እንጥቀመሉ።</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> ቁጽሪ ስልኪ ኣእትዉ፣ ንኣብነት 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+<template data-cx-tpl="so"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">Lambarka taleefanka</label>
+  <p class="egds-hint" id="cx-phone-hint">Waxaan u isticmaalnaa oo keliya inaan kuugu soo dirno warar ku saabsan codsigan.</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> Geli lambar taleefan, tusaale 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">Phone number</label>
+  <p class="egds-hint" id="cx-phone-hint">We only use it to send you updates about this application.</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> Enter a phone number, like 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+<template data-cx-tpl="en"><div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">Phone number</label>
+  <p class="egds-hint" id="cx-phone-hint">We only use it to send you updates about this application.</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> Enter a phone number, like 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when you need to contact the person by phone or SMS.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not ask for a phone number you will not use.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Accept <code>09…</code>, <code>07…</code>, <code>+2519…</code>, <code>+2517…</code>, with or without spaces and dashes. Normalise on the server.</li>
+<li>Use <code>type=&quot;tel&quot;</code> and <code>autocomplete=&quot;tel-national&quot;</code>.</li>
+<li>Never reject a number only because of its formatting.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The +251 prefix is decorative. The label and hint carry the meaning.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say why you need the number and how you will use it.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Phone%20number">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Phone%20number%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Phone%20number%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-text-input" rel="prev">← Text input</a><a href="#c-ethiopian-date-input" rel="next">Ethiopian date input →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-ethiopian-date-input" aria-labelledby="c-ethiopian-date-input-h" data-cx-item="ethiopian-date-input">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-ethiopian-date-input-h">Ethiopian date input</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Day, month and year in the Ethiopian calendar, with the Gregorian equivalent shown as people type.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Ethiopian date input views">
+<button type="button" role="tab" id="c-ethiopian-date-input-tab-preview" aria-controls="c-ethiopian-date-input-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-ethiopian-date-input-tab-html" aria-controls="c-ethiopian-date-input-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-ethiopian-date-input-preview" aria-labelledby="c-ethiopian-date-input-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">ዕለተ ልደት</legend>
+  <p class="egds-hint" id="cx-dob-hint">ንኣብነት፣ ታሕሳስ 3 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">መዓልቲ</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">ወርሒ</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">ዓ.ም.</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-ethiopian-date-input-html" aria-labelledby="c-ethiopian-date-input-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;fieldset class=&quot;egds-fieldset egds-date&quot; data-egds-date role=&quot;group&quot; aria-describedby=&quot;cx-dob-hint&quot;&gt;
+  &lt;legend class=&quot;egds-label&quot;&gt;ዕለተ ልደት&lt;/legend&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-dob-hint&quot;&gt;ንኣብነት፣ ታሕሳስ 3 2019&lt;/p&gt;
+  &lt;div class=&quot;egds-date__fields&quot;&gt;
+    &lt;div class=&quot;egds-date__item&quot;&gt;&lt;label class=&quot;egds-date__label&quot; for=&quot;cx-dob-day&quot;&gt;መዓልቲ&lt;/label&gt;&lt;input class=&quot;egds-input egds-input--w2&quot; id=&quot;cx-dob-day&quot; name=&quot;dob-day&quot; inputmode=&quot;numeric&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-date__item&quot;&gt;&lt;label class=&quot;egds-date__label&quot; for=&quot;cx-dob-month&quot;&gt;ወርሒ&lt;/label&gt;&lt;select class=&quot;egds-select&quot; id=&quot;cx-dob-month&quot; name=&quot;dob-month&quot;&gt;
+      &lt;option value=&quot;1&quot; lang=&quot;am&quot;&gt;መስከረም&lt;/option&gt;
+      &lt;option value=&quot;2&quot; lang=&quot;am&quot;&gt;ጥቅምት&lt;/option&gt;
+      &lt;option value=&quot;3&quot; lang=&quot;am&quot;&gt;ኅዳር&lt;/option&gt;
+      &lt;option value=&quot;4&quot; lang=&quot;am&quot; selected&gt;ታኅሣሥ&lt;/option&gt;
+      &lt;option value=&quot;5&quot; lang=&quot;am&quot;&gt;ጥር&lt;/option&gt;
+      &lt;option value=&quot;6&quot; lang=&quot;am&quot;&gt;የካቲት&lt;/option&gt;
+      &lt;option value=&quot;7&quot; lang=&quot;am&quot;&gt;መጋቢት&lt;/option&gt;
+      &lt;option value=&quot;8&quot; lang=&quot;am&quot;&gt;ሚያዝያ&lt;/option&gt;
+      &lt;option value=&quot;9&quot; lang=&quot;am&quot;&gt;ግንቦት&lt;/option&gt;
+      &lt;option value=&quot;10&quot; lang=&quot;am&quot;&gt;ሰኔ&lt;/option&gt;
+      &lt;option value=&quot;11&quot; lang=&quot;am&quot;&gt;ሐምሌ&lt;/option&gt;
+      &lt;option value=&quot;12&quot; lang=&quot;am&quot;&gt;ነሐሴ&lt;/option&gt;
+      &lt;option value=&quot;13&quot; lang=&quot;am&quot;&gt;ጳጉሜ&lt;/option&gt;
+    &lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-date__item&quot;&gt;&lt;label class=&quot;egds-date__label&quot; for=&quot;cx-dob-year&quot;&gt;ዓ.ም.&lt;/label&gt;&lt;input class=&quot;egds-input egds-input--w4&quot; id=&quot;cx-dob-year&quot; name=&quot;dob-year&quot; inputmode=&quot;numeric&quot; value=&quot;2019&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;egds-date__out&quot; data-egds-date-out aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">የትውልድ ቀን</legend>
+  <p class="egds-hint" id="cx-dob-hint">ለምሳሌ፣ ታኅሣሥ 3 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">ቀን</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">ወር</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">ዓ.ም.</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+<template data-cx-tpl="om"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">Guyyaa dhalootaa</legend>
+  <p class="egds-hint" id="cx-dob-hint">Fakkeenyaaf, 3 Tahsaas 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">Guyyaa</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">Ji'a</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">Waggaa</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+<template data-cx-tpl="ti"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">ዕለተ ልደት</legend>
+  <p class="egds-hint" id="cx-dob-hint">ንኣብነት፣ ታሕሳስ 3 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">መዓልቲ</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">ወርሒ</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">ዓ.ም.</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+<template data-cx-tpl="so"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">Taariikhda dhalashada</legend>
+  <p class="egds-hint" id="cx-dob-hint">Tusaale ahaan, 3 Tahsaas 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">Maalin</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">Bil</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">Sanad</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+<template data-cx-tpl="aa"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">Date of birth</legend>
+  <p class="egds-hint" id="cx-dob-hint">For example, 3 Tahsas 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">Day</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">Month</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">Year</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+<template data-cx-tpl="en"><fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">Date of birth</legend>
+  <p class="egds-hint" id="cx-dob-hint">For example, 3 Tahsas 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">Day</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">Month</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">Year</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for dates people know without looking them up, in the Ethiopian calendar: date of birth, a past event.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use a calendar picker for dates of birth.</li>
+<li>Do not force the Gregorian calendar on people who think in the Ethiopian one.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Months 1–12 have 30 days. Pagume has 5, or 6 in the year before a Gregorian leap year. Validate accordingly.</li>
+<li>Store dates in ISO 8601 (Gregorian) on the server, and record which calendar the person used.</li>
+<li>Show the other calendar’s equivalent when it helps, as text that updates politely.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Group the fields in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>. Each field has its own visible label.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Give an example in the hint, written in the same calendar.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Ethiopian%20date%20input">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Ethiopian%20date%20input%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Ethiopian%20date%20input%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-phone-number" rel="prev">← Phone number</a><a href="#c-fayda-id" rel="next">Fayda ID field →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-fayda-id" aria-labelledby="c-fayda-id-h" data-cx-item="fayda-id">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-fayda-id-h">Fayda ID field</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Collects a Fayda national ID number, grouped for reading and validated for length only.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Fayda ID field views">
+<button type="button" role="tab" id="c-fayda-id-tab-preview" aria-controls="c-fayda-id-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-fayda-id-tab-html" aria-controls="c-fayda-id-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-fayda-id-preview" aria-labelledby="c-fayda-id-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="egds-field">
+  <label class="egds-label" for="cx-fayda">ቁጽሪ ፋይዳ</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 ኣሃዛት፣ ኣብ ትሕቲ ስእልኹም</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-fayda-id-html" aria-labelledby="c-fayda-id-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-field&quot;&gt;
+  &lt;label class=&quot;egds-label&quot; for=&quot;cx-fayda&quot;&gt;ቁጽሪ ፋይዳ&lt;/label&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-fayda-hint&quot;&gt;12 ኣሃዛት፣ ኣብ ትሕቲ ስእልኹም&lt;/p&gt;
+  
+  &lt;input class=&quot;egds-input egds-input--w16 egds-input--mono&quot; id=&quot;cx-fayda&quot; name=&quot;fayda&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; aria-describedby=&quot;cx-fayda-hint&quot;&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">የፋይዳ ቁጥር</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 አሃዝ፣ ከፎቶዎ ስር የታተመ</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+<template data-cx-tpl="om"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">Lakkoofsa Faayidaa</label>
+  <p class="egds-hint" id="cx-fayda-hint">Dijiitii 12, suuraa kee jala</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">ቁጽሪ ፋይዳ</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 ኣሃዛት፣ ኣብ ትሕቲ ስእልኹም</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+<template data-cx-tpl="so"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">Lambarka Fayda</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 god, oo ku qoran sawirkaaga hoostiisa</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">Fayda number</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 digits, printed under your photo</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+<template data-cx-tpl="en"><div class="egds-field">
+  <label class="egds-label" for="cx-fayda">Fayda number</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 digits, printed under your photo</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use only when the service legally needs to verify identity through Fayda.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not ask for an ID number &quot;just in case&quot;. Collecting it creates privacy obligations.</li>
+<li>Do not show real ID numbers in examples, tests or screenshots.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Accept spaces and dashes; strip them before validating length.</li>
+<li>Mask the number when you show it back to the person (only the last 4 digits visible).</li>
+<li>Follow the Personal Data Protection Proclamation for storage and retention.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Use <code>inputmode=&quot;numeric&quot;</code>, not <code>type=&quot;number&quot;</code>. Number inputs drop leading zeros and add spinners.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Tell people where to find the number on their card.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Fayda%20ID%20field">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Fayda%20ID%20field%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Fayda%20ID%20field%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-ethiopian-date-input" rel="prev">← Ethiopian date input</a><a href="#c-radios" rel="next">Radios →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-radios" aria-labelledby="c-radios-h" data-cx-item="radios">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-radios-h">Radios</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people choose exactly one option from a short list.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Radios views">
+<button type="button" role="tab" id="c-radios-tab-preview" aria-controls="c-radios-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-radios-tab-html" aria-controls="c-radios-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-radios-preview" aria-labelledby="c-radios-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">ምስክር ወረቐትኩም ብኸመይ ክትቅበሉ ትደልዩ?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">ብፖስታ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">ካብ ቤት ጽሕፈት ቀበሌ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">ብኢመይል</label></div>
+  </div>
+</fieldset>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-radios-html" aria-labelledby="c-radios-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;fieldset class=&quot;egds-fieldset&quot;&gt;
+  &lt;legend class=&quot;egds-label&quot;&gt;ምስክር ወረቐትኩም ብኸመይ ክትቅበሉ ትደልዩ?&lt;/legend&gt;
+  &lt;div class=&quot;egds-radios&quot;&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r1&quot; name=&quot;cx-r&quot; value=&quot;post&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r1&quot;&gt;ብፖስታ&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r2&quot; name=&quot;cx-r&quot; value=&quot;office&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r2&quot;&gt;ካብ ቤት ጽሕፈት ቀበሌ&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r3&quot; name=&quot;cx-r&quot; value=&quot;email&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r3&quot;&gt;ብኢመይል&lt;/label&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><fieldset class="egds-fieldset">
+  <legend class="egds-label">የምስክር ወረቀትዎን እንዴት መቀበል ይፈልጋሉ?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">በፖስታ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">ከቀበሌ ጽሕፈት ቤት</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">በኢሜይል</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="om"><fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">Imeeliin</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="ti"><fieldset class="egds-fieldset">
+  <legend class="egds-label">ምስክር ወረቐትኩም ብኸመይ ክትቅበሉ ትደልዩ?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">ብፖስታ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">ካብ ቤት ጽሕፈት ቀበሌ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">ብኢመይል</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="so"><fieldset class="egds-fieldset">
+  <legend class="egds-label">Sideed rabtaa inaad shahaadadaada ku hesho?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">Boosto</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Ka qaado xafiiska kebelaha</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">Iimayl</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="aa"><fieldset class="egds-fieldset">
+  <legend class="egds-label">How do you want to receive your certificate?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">By post</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Collect it from a kebele office</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">By email</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="en"><fieldset class="egds-fieldset">
+  <legend class="egds-label">How do you want to receive your certificate?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">By post</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Collect it from a kebele office</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">By email</label></div>
+  </div>
+</fieldset></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when people must choose one option from up to about 7.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not pre-select an option unless most people choose it and a wrong default does no harm.</li>
+<li>Do not use for yes/no questions with a single checkbox meaning.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Wrap in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> that asks the question.</li>
+<li>Order options logically (alphabetically or by frequency), never randomly.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The whole label is clickable and the target is at least 44px tall.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Write options so they are mutually exclusive and cover every case, or add &quot;Other&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Radios">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Radios%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Radios%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-fayda-id" rel="prev">← Fayda ID field</a><a href="#c-file-upload" rel="next">File upload →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-file-upload" aria-labelledby="c-file-upload-h" data-cx-item="file-upload">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-file-upload-h">File upload</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people attach a document, with the accepted types and size limit stated up front.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="File upload views">
+<button type="button" role="tab" id="c-file-upload-tab-preview" aria-controls="c-file-upload-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-file-upload-tab-html" aria-controls="c-file-upload-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-file-upload-preview" aria-labelledby="c-file-upload-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="egds-field">
+  <label class="egds-label" for="cx-file">ሰነድ ጸዓኑ</label>
+  <p class="egds-hint" id="cx-file-hint">PDF ወይ JPG፣ ክሳብ 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-file-upload-html" aria-labelledby="c-file-upload-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-field&quot;&gt;
+  &lt;label class=&quot;egds-label&quot; for=&quot;cx-file&quot;&gt;ሰነድ ጸዓኑ&lt;/label&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-file-hint&quot;&gt;PDF ወይ JPG፣ ክሳብ 5 MB&lt;/p&gt;
+  
+  &lt;input class=&quot;egds-file&quot; id=&quot;cx-file&quot; name=&quot;document&quot; type=&quot;file&quot; accept=&quot;.pdf,.jpg,.jpeg&quot; aria-describedby=&quot;cx-file-hint&quot;&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-field">
+  <label class="egds-label" for="cx-file">ሰነድ ይጫኑ</label>
+  <p class="egds-hint" id="cx-file-hint">PDF ወይም JPG፣ እስከ 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+<template data-cx-tpl="om"><div class="egds-field">
+  <label class="egds-label" for="cx-file">Sanada olkaa'i</label>
+  <p class="egds-hint" id="cx-file-hint">PDF yookaan JPG, hanga 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-field">
+  <label class="egds-label" for="cx-file">ሰነድ ጸዓኑ</label>
+  <p class="egds-hint" id="cx-file-hint">PDF ወይ JPG፣ ክሳብ 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+<template data-cx-tpl="so"><div class="egds-field">
+  <label class="egds-label" for="cx-file">Soo geli dukumenti</label>
+  <p class="egds-hint" id="cx-file-hint">PDF ama JPG, ilaa 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-field">
+  <label class="egds-label" for="cx-file">Upload a document</label>
+  <p class="egds-hint" id="cx-file-hint">PDF or JPG, up to 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+<template data-cx-tpl="en"><div class="egds-field">
+  <label class="egds-label" for="cx-file">Upload a document</label>
+  <p class="egds-hint" id="cx-file-hint">PDF or JPG, up to 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use only when the document cannot be replaced by answering questions.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not ask for scans of documents the government already holds.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>State accepted formats and the maximum size in the hint.</li>
+<li>Check type and size on the server, and give a specific error when they fail.</li>
+<li>Keep size limits low enough for slow mobile connections (5 MB or less).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Use the native file input. Custom drop zones still need a keyboard-operable button.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say which document you need, not just &quot;a file&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20File%20upload">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=File%20upload%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20File%20upload%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-radios" rel="prev">← Radios</a><a href="#c-search" rel="next">Search →</a></p>
+</div>
+</section>
+<section class="cx-item" id="c-search" aria-labelledby="c-search-h" data-cx-item="search">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-search-h">Search</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Site search that accepts Ethiopic and Latin input. Works as a plain GET form without JavaScript.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Search views">
+<button type="button" role="tab" id="c-search-tab-preview" aria-controls="c-search-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-search-tab-html" aria-controls="c-search-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-search-preview" aria-labelledby="c-search-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">ኣብዚ መርበብ ድለዩ</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="ኣብዚ መርበብ ድለዩ">
+  <button class="egds-button egds-button--primary" type="submit">ድለ</button>
+</form>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-search-html" aria-labelledby="c-search-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;form class=&quot;egds-search&quot; role=&quot;search&quot; action=&quot;#&quot; method=&quot;get&quot;&gt;
+  &lt;label class=&quot;egds-visually-hidden&quot; for=&quot;cx-search&quot;&gt;ኣብዚ መርበብ ድለዩ&lt;/label&gt;
+  &lt;input class=&quot;egds-input&quot; id=&quot;cx-search&quot; name=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;ኣብዚ መርበብ ድለዩ&quot;&gt;
+  &lt;button class=&quot;egds-button egds-button--primary&quot; type=&quot;submit&quot;&gt;ድለ&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">በዚህ ድረ-ገጽ ይፈልጉ</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="በዚህ ድረ-ገጽ ይፈልጉ">
+  <button class="egds-button egds-button--primary" type="submit">ፈልግ</button>
+</form></template>
+<template data-cx-tpl="om"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">Marsariitii kana keessa barbaadi</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="Marsariitii kana keessa barbaadi">
+  <button class="egds-button egds-button--primary" type="submit">Barbaadi</button>
+</form></template>
+<template data-cx-tpl="ti"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">ኣብዚ መርበብ ድለዩ</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="ኣብዚ መርበብ ድለዩ">
+  <button class="egds-button egds-button--primary" type="submit">ድለ</button>
+</form></template>
+<template data-cx-tpl="so"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">Ka raadi boggan</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="Ka raadi boggan">
+  <button class="egds-button egds-button--primary" type="submit">Raadi</button>
+</form></template>
+<template data-cx-tpl="aa"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">Search this site</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="Search this site">
+  <button class="egds-button egds-button--primary" type="submit">Search</button>
+</form></template>
+<template data-cx-tpl="en"><form class="egds-search" role="search" action="#" method="get">
+  <label class="egds-visually-hidden" for="cx-search">Search this site</label>
+  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="Search this site">
+  <button class="egds-button egds-button--primary" type="submit">Search</button>
+</form></template>
+
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on sites with more than about 20 pages of content.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not make search the only way to find content.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Submit with GET so results can be bookmarked and shared.</li>
+<li>Match Ethiopic text regardless of fidel variants where possible (ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The label may be visually hidden here only, because the button and <code>role=&quot;search&quot;</code> give context.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Show the number of results and the query on the results page.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Search">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Search%3A%20">Report a problem</a></p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aissue%20label%3Aphp-port%20%22PHP%20port%3A%20Search%22">PHP · planned</a></p>
+<p class="cx-pager"><a href="#c-file-upload" rel="prev">← File upload</a></p>
+</div>
+</section>
+</div>
+</div>
+</main><!--$--><!--/$--><script type="module" src="../../assets/system.js"></script><script type="module" src="../../assets/motion/motion.js"></script><script type="module" src="../../assets/layout/layout.js"></script><script type="module" src="../../components.js"></script></body></html>

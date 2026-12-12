@@ -1,0 +1,51 @@
+name: Website
+
+# Deploys site/ to Cloudflare Pages (project "egds", custom domain egds.yaltopia.com).
+# Needs repository secrets CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and
+# CLOUDFLARE_ACCOUNT_ID. See docs/hosting.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        'site/**',
+        'scripts/site/**',
+        'packages/tokens/src/**',
+        'packages/react/src/styles.css',
+        '.github/workflows/website.yml',
+      ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: production
+      url: https://egds.yaltopia.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Explorer in sync and every link resolves
+        run: pnpm site:check && node scripts/site/check-links.mjs
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=egds --branch=main --commit-dirty=true
