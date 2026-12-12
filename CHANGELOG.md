@@ -10,6 +10,12 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Changed: the site header, and a setup guide
+
+- **New header** on every page, after the mega menu of yaltopiatech.com: a rounded bar with three words only (Components, Design, Whitepapers), the language menu, the GitHub star button and **Get started**. Changelog, Contribute and Standard move to the footer. Each menu opens a panel of link rows, a featured card and two action cards. Menus are buttons with `aria-expanded`: they open by click, keyboard or hover, close on Escape, on a click outside or when focus leaves, and return focus. On a phone everything folds into one sheet with accordions, a locked page behind it and Tab kept inside.
+- **Setup guide** (`/get-started/`): a prompt to paste into an AI coding assistant at the top, then the setup by hand (styles, language and fonts, components, Laravel Blade, React, a theme, checks). It replaces the starter-kit download everywhere.
+- **Header component** (draft): the menu button now works. The service's sections sit inline on a wide header and fold behind a disclosure button on a narrow one (a container query, so it also works in a side column); sections stay visible without JavaScript. New sign-in option and states: menu open, sign-in, section hover, logo focus.
+
 ### Added: modular install
 
 - **`@egds/react` per-component entry points and stylesheets.** `import { Button } from '@egds/react/button'` with `@egds/react/css/button.css` loads only the button; each component stylesheet carries what it needs. Styles are now one source file per part in `packages/react/src/css/`, and the website builds its copy from them. A test checks that every component has a subpath export and a stylesheet.
