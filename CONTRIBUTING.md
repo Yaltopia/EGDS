@@ -193,8 +193,10 @@ Every page has an **Edit this page on GitHub** link that goes to the right file.
 
 ```
 packages/react/src/components/Name/Name.tsx   SPDX header, all strings as props
-packages/react/src/styles.css                 .egds-name classes, tokens only — no raw colours
+packages/react/src/css/name.css               .egds-name classes, tokens only — no raw colours
+packages/react/scripts/css.mjs                add the part to PARTS and the component to COMPONENT_CSS
 packages/react/src/index.ts                   export
+packages/react/package.json                   a subpath export, "./name", for modular installs
 packages/react/test/…test.tsx                 behaviour + keyboard + expectNoA11yViolations + Ethiopic text
 docs/components/name.md                       when to use / when not to use / accessibility notes
 scripts/site/registry.mjs                     explorer entry with preview, code and usage policy

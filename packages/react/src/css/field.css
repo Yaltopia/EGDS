@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: MIT */
+/* ---------------------------------------------------------------- fields */
+.egds-field {
+  display: grid;
+  gap: var(--egds-space-1);
+  margin: 0;
+  font-family: var(--egds-font-family-base);
+  color: var(--egds-color-text);
+}
+.egds-field--error {
+  padding-inline-start: var(--egds-space-4);
+  border-inline-start: 3px solid var(--egds-color-danger);
+}
+.egds-label {
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+}
+.egds-hint {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  color: var(--egds-color-text-secondary);
+}
+.egds-error-message {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+  color: var(--egds-color-danger);
+}
+.egds-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--egds-touch-target-min);
+  padding: var(--egds-space-2) var(--egds-space-3);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-input);
+  border-radius: var(--egds-radius-md);
+  background: var(--egds-color-surface);
+  box-shadow: var(--egds-shadow-sm);
+  color: var(--egds-color-text);
+  font: inherit;
+  font-size: var(--egds-font-size-sm);
+}
+.egds-input:hover {
+  border-color: var(--egds-color-text);
+}
+.egds-input:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--egds-color-text);
+}
+.egds-input[aria-invalid='true'] {
+  border-color: var(--egds-color-danger);
+}
+.egds-input--w16 {
+  inline-size: 22ch;
+}

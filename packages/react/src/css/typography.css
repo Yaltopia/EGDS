@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+/* ---------------------------------------------------------------- typography
+   Ethiopic script needs more line height than Latin: :lang() raises it for Amharic, Tigrinya and Ge'ez. */
+.egds-heading {
+  margin: 0 0 var(--egds-space-4);
+  font-family: var(--egds-font-family-base);
+  font-weight: var(--egds-font-weight-bold);
+  line-height: var(--egds-font-line-height-tight);
+  color: var(--egds-color-text);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.egds-heading--xl {
+  font-size: clamp(var(--egds-font-size-xl), 5vw, var(--egds-font-size-3xl));
+}
+.egds-heading--lg {
+  font-size: clamp(var(--egds-font-size-lg), 3.4vw, var(--egds-font-size-xl));
+}
+.egds-heading--md {
+  font-size: var(--egds-font-size-lg);
+}
+.egds-heading--sm {
+  font-size: var(--egds-font-size-md);
+}
+.egds-heading__caption {
+  display: block;
+  margin-block-end: var(--egds-space-1);
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-medium);
+  color: var(--egds-color-text-secondary);
+  letter-spacing: 0;
+}
+.egds-text {
+  margin: 0 0 var(--egds-space-4);
+  font-family: var(--egds-font-family-base);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+  max-inline-size: 70ch;
+}
+.egds-text--lead {
+  font-size: var(--egds-font-size-lg);
+  line-height: var(--egds-font-line-height-base);
+}
+.egds-text--body {
+  font-size: var(--egds-font-size-md);
+}
+.egds-text--small {
+  font-size: var(--egds-font-size-xs);
+}
+.egds-text--muted {
+  color: var(--egds-color-text-secondary);
+}
+:is(.egds-text, .egds-list):is(:lang(am), :lang(ti), :lang(gez)) {
+  line-height: var(--egds-font-line-height-relaxed);
+}
+.egds-link {
+  color: var(--egds-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.egds-link:hover {
+  color: var(--egds-color-link-hover);
+  text-decoration-thickness: 2px;
+}
+.egds-link:visited {
+  color: var(--egds-color-link-visited);
+}
+.egds-link:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--egds-radius-sm);
+}
+.egds-list {
+  margin: 0 0 var(--egds-space-4);
+  padding-inline-start: var(--egds-space-5);
+  font-family: var(--egds-font-family-base);
+  font-size: var(--egds-font-size-md);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+}
+.egds-list > li + li {
+  margin-block-start: var(--egds-space-2);
+}
+.egds-list--plain {
+  padding-inline-start: 0;
+  list-style: none;
+}

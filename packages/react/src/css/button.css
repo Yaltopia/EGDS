@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: MIT */
+/* Button. Needs @egds/tokens/tokens.css. */
+.egds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--egds-space-2);
+  min-block-size: var(--egds-touch-target-min);
+  min-inline-size: var(--egds-touch-target-min);
+  padding: var(--egds-space-2) var(--egds-space-5);
+  border: var(--egds-border-width-thin) solid transparent;
+  border-radius: var(--egds-radius-md);
+  font-family: var(--egds-font-family-base);
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+  line-height: var(--egds-font-line-height-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--egds-motion-duration-fast) var(--egds-motion-easing),
+    border-color var(--egds-motion-duration-fast) var(--egds-motion-easing),
+    box-shadow var(--egds-motion-duration-fast) var(--egds-motion-easing);
+}
+/* States: hover, pressed, disabled and loading. [data-state] shows a state statically (documentation, visual tests). */
+.egds-button--primary {
+  background: var(--egds-color-action-primary);
+  color: var(--egds-color-action-primary-text);
+  box-shadow: var(--egds-shadow-sm);
+}
+.egds-button--primary:is(:hover, [data-state~='hover']) {
+  background: var(--egds-color-action-primary-hover);
+}
+/* secondary: an outline button on the surface, the shadcn "outline" variant */
+.egds-button--secondary {
+  background: var(--egds-color-surface);
+  color: var(--egds-color-action-secondary-text);
+  border-color: var(--egds-color-border-input);
+  box-shadow: var(--egds-shadow-sm);
+}
+.egds-button--secondary:is(:hover, [data-state~='hover']) {
+  background: var(--egds-color-action-secondary);
+}
+.egds-button--danger {
+  background: var(--egds-color-danger);
+  color: var(--egds-color-danger-text);
+  box-shadow: var(--egds-shadow-sm);
+}
+.egds-button--danger:is(:hover, [data-state~='hover']) {
+  background: var(--egds-color-danger-hover);
+}
+.egds-button:is(:active, [data-state~='active']):not(:disabled, [aria-disabled='true']) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+/* Disabled uses its own colours, not opacity, so the label stays readable (4.5:1). */
+.egds-button:is(:disabled, [aria-disabled='true']):not(.egds-button--loading) {
+  background: var(--egds-color-disabled);
+  color: var(--egds-color-disabled-text);
+  border-color: var(--egds-color-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.egds-button--loading {
+  cursor: progress;
+}
+.egds-button__spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--egds-radius-full);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .egds-button__spinner {
+    animation: egds-spin 0.8s linear infinite;
+  }
+}
+@keyframes egds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.egds-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--egds-space-3) var(--egds-space-4);
+}
+
+/* Focus: a 2px ring in the focus colour, 2px off the control (3:1 or more on any surface). */
+.egds-button:is(:focus-visible, [data-state~='focus']) {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+}

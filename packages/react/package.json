@@ -14,13 +14,39 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./button": {
+      "types": "./dist/components/Button/Button.d.ts",
+      "default": "./dist/components/Button/Button.js"
+    },
+    "./skip-link": {
+      "types": "./dist/components/SkipLink/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink/SkipLink.js"
+    },
+    "./alert": {
+      "types": "./dist/components/Alert/Alert.d.ts",
+      "default": "./dist/components/Alert/Alert.js"
+    },
+    "./typography": {
+      "types": "./dist/components/Typography/Typography.d.ts",
+      "default": "./dist/components/Typography/Typography.js"
+    },
+    "./ethiopian-date-picker": {
+      "types": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.d.ts",
+      "default": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.js"
+    },
+    "./ethiopian-calendar": {
+      "types": "./dist/lib/ethiopian-calendar.d.ts",
+      "default": "./dist/lib/ethiopian-calendar.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./css/*.css": "./dist/css/*.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('src/styles.css','dist/styles.css')\"",
+    "build": "tsc -p tsconfig.build.json && node scripts/css.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

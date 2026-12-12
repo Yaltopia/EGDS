@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Draft EGDS components: reference CSS for components still in RFC. Tokens only, logical properties only.
-   When a draft is accepted it moves into packages/react/src/styles.css with tests. */
+   When a draft is accepted it moves into packages/react/src/css/ with tests. */
 
 .egds-visually-hidden {
   position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;

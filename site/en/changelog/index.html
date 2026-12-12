@@ -14,6 +14,10 @@
 <p>Each entry uses one of these headings: <strong>Added</strong>, <strong>Changed</strong>, <strong>Deprecated</strong>, <strong>Removed</strong>, <strong>Fixed</strong> and <strong>Security</strong>. Draft components are marked <em>(draft)</em>: their markup can still change before 1.0.</p>
 <h2 id="unreleased"><a href="https://github.com/Yaltopia/EGDS/commits/main">Unreleased</a></h2>
 <p>Nothing has been published to npm yet. Every package is at <code>0.0.0</code> until the first release.</p>
+<h3 id="added-modular-install">Added: modular install</h3>
+<ul>
+<li><strong><code>@egds/react</code> per-component entry points and stylesheets.</strong> <code>import { Button } from &#39;@egds/react/button&#39;</code> with <code>@egds/react/css/button.css</code> loads only the button; each component stylesheet carries what it needs. Styles are now one source file per part in <code>packages/react/src/css/</code>, and the website builds its copy from them. A test checks that every component has a subpath export and a stylesheet.</li>
+</ul>
 <h3 id="added-whitepapers">Added: whitepapers</h3>
 <ul>
 <li><strong>Whitepapers section</strong> (<code>/whitepapers/</code>) for studies of Ethiopian systems: script, calendar and time, languages, identity and public services. Each paper is a Markdown or MDX file in <code>content/whitepapers/</code> with front matter (title, summary, authors, date, status, topics); the build lists them, gives each its own page with a citation line and licence, and stops with a clear message on missing fields or MDX components it cannot render yet.</li>
