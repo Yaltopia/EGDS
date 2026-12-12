@@ -91,6 +91,7 @@ The full set runs with `pnpm check` locally and in CI.
 - **Partner credits:** the Yaltopia Tech logo (sponsor) and the Font.et mark (Ethiopic typography) appear on the attribution pages and in the home-page footer.
 - **Changelog page:** this file, published as a page on the site.
 - **Repository links:** links to [github.com/Yaltopia/EGDS](https://github.com/Yaltopia/EGDS) in the header, the footer and every documentation page.
+- **GitHub star count:** shown next to the GitHub link in the menu and on documentation pages. It reads "Star" until the first star. The count is fetched at deploy time into `site/stars.json` by `scripts/site/update-stars.mjs`, so visitors' browsers never contact GitHub.
 - **Self-hosted fonts:** Noto Sans Ethiopic, Abyssinica SIL and Instrument Sans, all under the SIL Open Font License 1.1. No third-party font requests are made.
 
 ### Added: hosting

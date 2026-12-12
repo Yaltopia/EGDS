@@ -284,5 +284,10 @@ select.eg-date__in { padding-right: 4px; }
 .changelog li::marker { color: var(--muted, #5f5a52); }
 @media (max-width: 1279px) {
   .nav__links .eg-gh { font-size: 0; gap: 0; min-width: 44px; justify-content: center; }
-  .nav__links .eg-gh svg { width: 20px; height: 20px; }
+  .nav__links .eg-gh > svg { width: 20px; height: 20px; }
+  .nav__links .eg-gh .eg-stars { display: none; }
 }
+
+/* GitHub star count (filled by egds-stars.js from /stars.json) */
+.eg-stars { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--line, #d9d3c7); border-radius: 999px; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--ink, inherit); }
+.eg-stars svg { color: #9a6b00; }

@@ -43,6 +43,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Explorer in sync and every link resolves
         run: pnpm site:check && node scripts/site/check-links.mjs
+      - name: GitHub star count for the site (site/stars.json)
+        run: node scripts/site/update-stars.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
