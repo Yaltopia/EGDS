@@ -14,6 +14,7 @@ import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
+import { guidePage, themePage } from './pages-theme.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = join(ROOT, 'site');
@@ -286,7 +287,7 @@ const WAYS = [
 
 function contributePage(lang) {
   const title = LABELS.contribute[lang];
-  const { head, tail } = shell(lang, title, 'How to contribute to the Ethiopian Government Design System: good first issues, translation, accessibility testing, PHP ports and docs.');
+  const { head, tail } = shell(lang, title, 'How to contribute to the Ethiopian Government Design System: good first issues, translation, accessibility testing, starter templates and docs.');
   const stat = (k, label, href) => `<a class="ct-stat" href="${href}" data-community="${k}"><span class="ct-stat__n" aria-hidden="true">–</span><span class="ct-stat__l">${label}</span></a>`;
   const ways = WAYS.map(
     (w) => `<li class="ct-way" id="way-${w.key}"><span class="ct-way__icon" aria-hidden="true">${w.icon}</span><h3>${w.title}</h3><p>${w.body}</p>
@@ -430,6 +431,10 @@ for (const { code } of LANGS) {
   sub('components', page(code));
   for (const d of DOCS) sub(d.page, docPage(code, d));
   sub('contribute', contributePage(code));
+  const egdsCss = ['vendor/egds/tokens.css', 'vendor/egds/styles.css', 'egds-drafts.css', 'components.css'].map((f) => `<link rel="stylesheet" href="../../${f}"/>`).join('\n');
+  const th = shell(code, 'Theme generator', 'Turn your institution\'s brand colour into EGDS tokens that pass WCAG 2.2 AA, preview the components and copy the CSS.');
+  sub('themes', themePage(code, { head: th.head.replace('</head>', `${egdsCss}\n</head>`), tail: th.tail }));
+  sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
 }
 
 let stale = 0;

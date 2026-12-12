@@ -10,6 +10,12 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: theme generator and design guide
+
+- **Theme generator** (`/themes/`): an institution picks its brand colour (or one of eight example themes), its corners and its link colour. The generator darkens a colour that is too light for white text, checks six contrast pairs against WCAG 2.2 AA, previews a header, service navigation, banner, form, buttons, tags and footer in the theme, and gives the CSS variables and tokens JSON to copy.
+- **Design guide** (`/design-guide/`): recommendations on the user need, writing, colour (a 60/30/10 split, colour never alone), type for Ethiopic, layout, speed and trust, with links to the GOV.UK, USWDS and Singapore design systems, Radix and shadcn/ui.
+- Both are linked from the Components menu. They are in English for now.
+
 ### Added: third batch of components, a modern look and typography
 
 - **18 new draft components** (51 in all), covering the patterns of the GOV.UK, USWDS and Singapore design systems that EGDS lacked, written for Ethiopian services:
