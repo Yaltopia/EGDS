@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: New here? Find a first issue
+    url: https://egds.yaltopia.com/en/contribute/
+    about: Ways to help, starter issues and a 5-step guide to your first pull request.
   - name: Security vulnerability
     url: https://github.com/Yaltopia/EGDS/security/advisories/new
     about: Report vulnerabilities privately — never in a public issue.
