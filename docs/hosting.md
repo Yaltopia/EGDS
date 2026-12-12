@@ -1,81 +1,116 @@
-# Hosting the website on egds.yaltopia.com (Cloudflare Pages)
+# Host the EGDS website on Cloudflare Pages
 
-The site in `site/` is static, so Cloudflare Pages serves it as-is. `site/_headers` sets the security headers and `site/_redirects` sets the redirects. Every push to `main` that touches the site is deployed by `.github/workflows/website.yml`.
+This guide is for anyone who wants to run their own copy of the EGDS website: a fork, a translation mirror, or an institution's internal copy. You'll need a Cloudflare account, and a domain on Cloudflare if you want a custom address.
 
-## One-time setup
+`site/` is a static site, so Cloudflare Pages serves it as it is: there's no build step on Cloudflare. Two files in `site/` configure Pages:
 
-You need access to the Cloudflare account that holds the `yaltopia.com` zone.
+- `site/_headers` sets the security headers, including a strict Content-Security-Policy with no third-party origins.
+- `site/_redirects` sets the redirects.
 
-### 1. Create an API token
+Throughout this guide, replace these placeholders with your own values:
 
-In Cloudflare, go to **My Profile → API Tokens → Create Token → Create Custom Token**, and give it these permissions:
+| Placeholder      | What it is                              | Example              |
+| ---------------- | --------------------------------------- | -------------------- |
+| `<project>`      | Name of the Cloudflare Pages project    | `egds-docs`          |
+| `<domain>`       | Your custom address (optional)          | `design.example.org` |
+| `<subdomain>`    | The part of `<domain>` before your zone | `design`             |
+| `<owner>/<repo>` | Your GitHub repository                  | `your-org/EGDS`      |
 
-| Scope                                 | Permission             |
-| ------------------------------------- | ---------------------- |
-| Account › Cloudflare Pages            | Edit                   |
-| Zone › DNS (zone `yaltopia.com` only) | Edit — only for step 4 |
+## 1. Create an API token
 
-Copy the token. Also copy the **Account ID**, which is on the right of the account's Overview page, and the **Zone ID** of `yaltopia.com`.
+In Cloudflare, go to **My Profile → API Tokens → Create Token → Create Custom Token**, and give it:
 
-### 2. Create the Pages project and make the first deploy
+| Scope                                | Permission | Needed for                         |
+| ------------------------------------ | ---------- | ---------------------------------- |
+| Account › Cloudflare Pages           | Edit       | Creating the project and deploying |
+| Zone › DNS (only your domain's zone) | Edit       | Step 4, only if you use the API    |
+
+Then note your **Account ID**, shown on the right of the account's **Overview** page. If you use a custom domain, also note your domain's **Zone ID**.
+
+Treat the token like a password. Keep it out of the repository, out of issues and out of chat. Use it in your own shell or as a GitHub secret.
+
+## 2. Create the project and deploy once
+
+From the repository root:
 
 ```sh
-export CLOUDFLARE_API_TOKEN=…   # from step 1
+export CLOUDFLARE_API_TOKEN=…    # from step 1
 export CLOUDFLARE_ACCOUNT_ID=…
 
-npx wrangler pages project create egds --production-branch main
-npx wrangler pages deploy site --project-name egds --branch main
+npx wrangler pages project create <project> --production-branch main
+node scripts/site/update-community.mjs     # optional: GitHub numbers for the contribute page
+npx wrangler pages deploy site --project-name <project> --branch main
 ```
 
-The site is now live at `https://egds.pages.dev`.
+The site is now live at `https://<project>.pages.dev`.
 
-### 3. Attach the custom domain
+> If Wrangler stops with "application detection … in the root of a workspace", add `--force` to the `project create` command. Recent Wrangler versions try to turn Pages projects into Workers projects and don't recognise this monorepo layout. You only need `--force` once: after the project exists, later deploys work normally.
+
+## 3. Attach your domain (optional)
+
+**Dashboard (easiest):** go to **Workers & Pages → `<project>` → Custom domains → Set up a custom domain** and enter `<domain>`. If the domain's zone is in the same Cloudflare account, this also creates the DNS record, so you can skip step 4.
+
+**API:**
 
 ```sh
-curl -sX POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/egds/domains" \
+curl -sX POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/<project>/domains" \
   -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
-  --data '{"name":"egds.yaltopia.com"}'
+  --data '{"name":"<domain>"}'
 ```
 
-Alternatively, in the dashboard go to **Workers & Pages → egds → Custom domains → Set up a custom domain** and enter `egds.yaltopia.com`. If the zone is in the same account, this also creates the DNS record, so you can skip step 4.
+## 4. Point DNS at Pages
 
-### 4. Point DNS at Pages (API route only)
+Skip this if the dashboard created the record in step 3. **Until this record exists, the domain doesn't resolve,** even though the domain shows as attached in Pages.
+
+| Type  | Name          | Target                | Proxy            |
+| ----- | ------------- | --------------------- | ---------------- |
+| CNAME | `<subdomain>` | `<project>.pages.dev` | Proxied (orange) |
+
+Add it under **your zone → DNS → Records → Add record**, or with the API:
 
 ```sh
-export CLOUDFLARE_ZONE_ID=…     # yaltopia.com
+export CLOUDFLARE_ZONE_ID=…      # your domain's zone
 curl -sX POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/dns_records" \
   -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
-  --data '{"type":"CNAME","name":"egds","content":"egds.pages.dev","proxied":true}'
+  --data '{"type":"CNAME","name":"<subdomain>","content":"<project>.pages.dev","proxied":true}'
 ```
 
-Cloudflare issues the TLS certificate automatically. This usually takes a few minutes.
+If your DNS is hosted somewhere other than Cloudflare, create the same CNAME there, and finish the domain verification that the Pages dashboard shows. Cloudflare then issues the HTTPS certificate on its own, usually within a few minutes.
 
-### 5. Let GitHub deploy on every push
+## 5. Deploy from GitHub on every push (optional)
+
+`.github/workflows/website.yml` deploys `site/` whenever `main` changes. In your repository, set:
 
 ```sh
-gh secret set CLOUDFLARE_API_TOKEN  -R Yaltopia/EGDS   # paste the token
-gh secret set CLOUDFLARE_ACCOUNT_ID -R Yaltopia/EGDS
+gh secret   set CLOUDFLARE_API_TOKEN     -R <owner>/<repo>    # paste the token
+gh secret   set CLOUDFLARE_ACCOUNT_ID    -R <owner>/<repo>
+gh variable set CLOUDFLARE_PAGES_PROJECT -R <owner>/<repo> --body <project>
+gh variable set SITE_URL                 -R <owner>/<repo> --body https://<domain>   # optional
 ```
 
-Then go to **Settings → Environments → production** and add yourself as a required reviewer if you want to approve each deploy.
+The deploy job stays off until `CLOUDFLARE_PAGES_PROJECT` is set, so a fork that doesn't deploy never fails. To approve each deploy yourself, go to **Settings → Environments → production → Required reviewers**.
 
 ## Check it
 
 ```sh
-curl -sI https://egds.yaltopia.com/en/ | grep -iE 'HTTP/|content-security-policy|strict-transport'
+dig +short <domain>                                    # should print Cloudflare addresses
+curl -sI https://<domain>/en/ | grep -iE 'HTTP/|content-security-policy|strict-transport'
 ```
 
-## GitHub star count
+| Symptom                                             | Cause and fix                                                                                   |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| "Server not found" or `NXDOMAIN`                    | The CNAME from step 4 is missing                                                                |
+| Certificate error in the first minutes              | The certificate is still being issued. Wait 5–15 minutes                                        |
+| `*.pages.dev` works but the domain shows 522 or 404 | The domain isn't attached to the project. Repeat step 3                                         |
+| "Star" instead of numbers on the contribute page    | `site/community.json` is missing. Run `node scripts/site/update-community.mjs` before deploying |
 
-The site shows the repository's star count from `site/community.json`. The deploy workflow refreshes that file before each deploy. When deploying by hand, run this first:
+## Community numbers
 
-```sh
-node scripts/site/update-community.mjs
-```
+The contribute page and the GitHub links show stars, open issues and contributor counts. These come from `site/community.json`, which `scripts/site/update-community.mjs` writes at deploy time. The visitor's browser never contacts GitHub, so the privacy page's promise holds. For a fork, set `EGDS_REPO=<owner>/<repo>` to count your own repository. The GitHub workflow does this automatically.
 
 ## Local preview
 
 ```sh
-pnpm site:build   # regenerate the component explorer from scripts/site/registry.mjs
+pnpm site:build   # regenerate the generated pages (explorer, docs, contribute hub)
 pnpm site:dev     # serve site/ on http://localhost:3000
 ```
