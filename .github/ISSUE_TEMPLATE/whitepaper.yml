@@ -1,0 +1,39 @@
+name: Whitepaper proposal
+description: Propose a study of an Ethiopian system (script, calendar, languages, identity, services) for the Whitepapers section.
+title: 'Whitepaper: '
+labels: [whitepaper, documentation]
+body:
+  - type: markdown
+    attributes:
+      value: Whitepapers are Markdown or MDX files in `content/whitepapers/`. Read the [guide](https://github.com/Yaltopia/EGDS/blob/main/content/whitepapers/README.md) first.
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What the paper studies, in one line.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for EGDS
+      description: Which components, patterns or guidance it could change.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources and method
+      description: Laws, standards, research or data you will use, and how you will do your own research if any.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the paper
+      options: [English, Amharic, Afaan Oromoo, Tigrinya, Somali, Afar]
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: The paper will contain no personal data and will cite its sources.
+          required: true
