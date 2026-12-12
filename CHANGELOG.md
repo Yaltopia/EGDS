@@ -10,6 +10,11 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: whitepapers
+
+- **Whitepapers section** (`/whitepapers/`) for studies of Ethiopian systems: script, calendar and time, languages, identity and public services. Each paper is a Markdown or MDX file in `content/whitepapers/` with front matter (title, summary, authors, date, status, topics); the build lists them, gives each its own page with a citation line and licence, and stops with a clear message on missing fields or MDX components it cannot render yet.
+- A contributor guide, a template, a "Whitepaper proposal" issue form, and a first draft paper: _Ethiopic script on the web for public services_.
+
 ### Added: theme generator and design guide
 
 - **Theme generator** (`/themes/`): an institution picks its brand colour (or one of eight example themes), its corners and its link colour. The generator darkens a colour that is too light for white text, checks six contrast pairs against WCAG 2.2 AA, previews a header, service navigation, banner, form, buttons, tags and footer in the theme, and gives the CSS variables and tokens JSON to copy.

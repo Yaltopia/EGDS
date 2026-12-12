@@ -15,6 +15,7 @@ import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
+import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = join(ROOT, 'site');
@@ -274,6 +275,41 @@ function docPage(lang, { file, title }) {
 ${note}${html}${editBar(file)}</article></div></main>${tail}`;
 }
 
+// ---------------------------------------------------------------- whitepapers
+const PAPERS = loadPapers(ROOT);
+const enNote = (lang, up) => (lang === 'en' || lang === 'aa' ? '' : `<p class="doc-note">This page is in English. <a href="${up}translations/index.html">Help translate EGDS</a>.</p>`);
+const fmtDate = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+const paperMeta = (p) =>
+  `<span class="wp-status wp-status--${p.status}">${STATUSES[p.status]}</span><span>${esc(p.authors.join(', '))}</span><span><time datetime="${p.date}">${fmtDate(p.date)}</time></span>`;
+
+function whitepapersIndex(lang) {
+  const { head, tail } = shell(lang, 'Whitepapers', 'Studies of Ethiopian systems that inform EGDS: script, calendar, languages, identity and public services.');
+  const topics = [...new Set(PAPERS.flatMap((p) => p.topics))].sort();
+  const cards = PAPERS.map(
+    (p) => `<li class="wp-card"><a class="wp-card__link" href="${p.slug}/index.html"><h2 class="wp-card__title">${esc(p.title)}</h2></a><p class="wp-card__meta">${paperMeta(p)}</p><p class="wp-card__sum">${esc(p.summary)}</p><p class="wp-card__topics">${p.topics.map((t) => `<span class="wp-topic">${esc(t)}</span>`).join('')}</p></li>`,
+  ).join('\n');
+  return `${head}<main id="top" class="doc-page wp"><div class="wrap" lang="en">
+<header class="wp-head"><p class="ct-eyebrow">Research</p><h1>Whitepapers</h1>
+<p class="wp-lede">Studies of Ethiopian systems that shape how EGDS works: the Ethiopic script, the Ethiopian calendar and time, the working languages, digital identity and how people use public services. Anyone can write one, as a Markdown or MDX file, through a pull request.</p>
+<p class="wp-actions"><a class="btn btn--primary" href="${REPO}/blob/main/${WP_DIR}/README.md">Write a whitepaper</a> <a class="btn btn--ghost" href="${REPO}/issues/new?template=whitepaper.yml">Propose a topic</a></p></header>
+${enNote(lang, '../')}
+${topics.length ? `<p class="wp-topics-all"><span class="t-label">Topics</span> ${topics.map((t) => `<span class="wp-topic">${esc(t)}</span>`).join('')}</p>` : ''}
+<ul class="wp-list" role="list">${cards}</ul>
+</div></main>${tail}`;
+}
+
+function whitepaperPage(lang, p) {
+  const t = shell(lang, p.title, p.summary);
+  const deeper = (h) => h.replaceAll('="../../', '="../../../');
+  const html = renderMarkdown(p.body, p.file);
+  return `${deeper(t.head)}<main id="top" class="doc-page wp-paper"><div class="wrap"><article class="prose doc-md" lang="${p.language}">
+<p class="wp-back"><a href="../index.html">← All whitepapers</a></p><h1>${esc(p.title)}</h1>
+<p class="wp-card__meta">${paperMeta(p)}</p><p class="wp-abstract"><strong>Summary.</strong> ${esc(p.summary)}</p>
+${enNote(lang, '../../')}${html}
+<p class="wp-licence">Licence: ${esc(p.licence)}. Cite as: ${esc(p.authors.join(', '))} (${p.date.slice(0, 4)}). <em>${esc(p.title)}</em>. Ethiopian Government Design System.</p>
+${editBar(p.file)}</article></div></main>${deeper(t.tail)}`;
+}
+
 // ---------------------------------------------------------------- contribute hub
 const ISSUES = (q) => `${REPO}/issues?q=${encodeURIComponent(`is:open ${q}`)}`;
 const WAYS = [
@@ -342,7 +378,7 @@ ${step(5, 'Open a pull request', `<p>The template lists what reviewers check: ac
 // ---------------------------------------------------------------- chrome on every page
 const CURRENT = {
   components: 'components', changelog: 'changelog', contribute: 'contribute', contributing: 'contribute',
-  'code-of-conduct': 'contribute', governance: 'contribute', security: 'contribute', translations: 'contribute',
+  'code-of-conduct': 'contribute', governance: 'contribute', security: 'contribute', translations: 'contribute', whitepapers: 'contribute',
 };
 const ON_PAGE = { en: 'On this page', am: 'በዚህ ገጽ', om: 'Fuula kana irratti', ti: 'ኣብዚ ገጽ', so: 'Boggan', aa: 'On this page' };
 const BACK_TOP = { en: 'Back to top', am: 'ወደ ላይ ይመለሱ', om: 'Gara olii deebi’i', ti: 'ናብ ላዕሊ ተመለስ', so: 'Ku noqo kor', aa: 'Back to top' };
@@ -434,6 +470,9 @@ for (const { code } of LANGS) {
   const egdsCss = ['vendor/egds/tokens.css', 'vendor/egds/styles.css', 'egds-drafts.css', 'components.css'].map((f) => `<link rel="stylesheet" href="../../${f}"/>`).join('\n');
   const th = shell(code, 'Theme generator', 'Turn your institution\'s brand colour into EGDS tokens that pass WCAG 2.2 AA, preview the components and copy the CSS.');
   sub('themes', themePage(code, { head: th.head.replace('</head>', `${egdsCss}\n</head>`), tail: th.tail }));
+  sub('whitepapers', whitepapersIndex(code));
+  for (const p of PAPERS)
+    outputs.set(`site/${code}/whitepapers/${p.slug}/index.html`, applyChrome(whitepaperPage(code, p), code, { up: '../../../', section: 'whitepapers' }));
   sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
 }
 
