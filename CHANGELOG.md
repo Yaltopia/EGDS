@@ -91,7 +91,13 @@ The full set runs with `pnpm check` locally and in CI.
 - **Partner credits:** the Yaltopia Tech logo (sponsor) and the Font.et mark (Ethiopic typography) appear on the attribution pages and in the home-page footer.
 - **Changelog page:** this file, published as a page on the site.
 - **Repository links:** links to [github.com/Yaltopia/EGDS](https://github.com/Yaltopia/EGDS) in the header, the footer and every documentation page.
-- **GitHub star count:** shown next to the GitHub link in the menu and on documentation pages. It reads "Star" until the first star. The count is fetched at deploy time into `site/stars.json` by `scripts/site/update-stars.mjs`, so visitors' browsers never contact GitHub.
+- **Contribution hub:** `/<lang>/contribute/` covers six ways to help, with who each suits and how long it takes. It also has live counts of good first issues, help wanted, open issues, contributors and stars, a first pull request in 5 steps, and a Codespaces button.
+- **Documentation pages generated from the repository's Markdown:** contributing, code of conduct, governance, security, translations and the changelog are rendered from `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `SECURITY.md`, `docs/translations.md` and `CHANGELOG.md`. Each page has "Edit this page on GitHub" and "Report a problem with this page" links.
+- **Dev container:** `.devcontainer/` gives a ready-made environment in GitHub Codespaces or VS Code, with dependencies installed and the site preview opened.
+- **Newcomer guide:** "New here? Start in 10 minutes" in `CONTRIBUTING.md`, plus a "Working on the website" table showing which file to edit for each change.
+- **Translations guide:** `docs/translations.md` gives the status of each language, where the text lives, and how to send corrections without Git.
+- **Starter issues:** issues labelled `good first issue` and `help wanted`, including native-speaker reviews for Afaan Oromoo, Tigrinya, Somali and Amharic, and a call for an Afar translator. GitHub Discussions and private vulnerability reporting are turned on.
+- **GitHub star count:** shown next to the GitHub link in the menu and on documentation pages. It reads "Star" until the first star. The count is fetched at deploy time into `site/community.json` by `scripts/site/update-community.mjs`, so visitors' browsers never contact GitHub. Community numbers are kept in `site/community.json`.
 - **Self-hosted fonts:** Noto Sans Ethiopic, Abyssinica SIL and Instrument Sans, all under the SIL Open Font License 1.1. No third-party font requests are made.
 
 ### Added: hosting
@@ -115,11 +121,16 @@ The full set runs with `pnpm check` locally and in CI.
   - a locked-down permissions policy.
 - **Pinned toolchain:** Node 22.12 or later, pnpm 9.15.9, and a frozen lockfile in CI.
 
+### Fixed
+
+- The site's contributing and translations pages pointed to files that don't exist (`lib/i18n.ts`, `content/`) and to the wrong build command. They are now generated from the repository's real Markdown.
+- The security page now gives GitHub private vulnerability reporting as the contact, from `SECURITY.md`, instead of the `security@egds.example` placeholder.
+- The skip-link preview in the component explorer now has a target to jump to.
+
 ### Known issues
 
 - The sample text in Afaan Oromoo, Tigrinya and Somali awaits review by native-speaker language reviewers.
 - The Font.et typefaces are not bundled yet. Noto Sans Ethiopic and Abyssinica SIL stand in for them.
-- The security page lists the placeholder contact `security@egds.example` until a real address is set.
 - Decorative screenshots in the home-page hero contain small text below 4.5:1 contrast. They are pictures with a text alternative, not readable content.
 
 [Unreleased]: https://github.com/Yaltopia/EGDS/commits/main
