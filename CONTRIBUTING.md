@@ -176,15 +176,16 @@ LICENSES/         Full licence texts
 
 The site in `site/` is static HTML, so you can preview it without building anything: run `pnpm site:dev` and open <http://localhost:3000>.
 
-| To change                                                                          | Edit                                                                             |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| A component in the explorer (preview, code, usage policy)                          | `scripts/site/registry.mjs`, then `pnpm site:build`                              |
-| A component's states, or a component added after the first sixteen                 | `scripts/site/registry-states.mjs`, then `pnpm site:build`                       |
-| A component of the third batch (header, sign-in, date picker, map and others)      | `scripts/site/registry-extra.mjs`, then `pnpm site:build`                        |
-| The nav, its mega menus or the footer, on every page                               | `scripts/site/chrome.mjs`, then `pnpm site:build`                                |
-| Contributing, governance, security, code of conduct, translations, changelog pages | The Markdown file (this file, `GOVERNANCE.md` and so on), then `pnpm site:build` |
-| A home page, in any language (not its nav or footer)                               | `site/<lang>/index.html`, then `pnpm site:build`                                 |
-| Site styles and interactive cards                                                  | `site/egds.css`, `site/egds-site.js`, `site/components.css`                      |
+| To change                                                                          | Edit                                                                                                              |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| A component in the explorer (preview, code, usage policy)                          | `scripts/site/registry.mjs`, then `pnpm site:build`                                                               |
+| A component's states, or a component added after the first sixteen                 | `scripts/site/registry-states.mjs`, then `pnpm site:build`                                                        |
+| A component of the third batch (header, sign-in, date picker, map and others)      | `scripts/site/registry-extra.mjs`, then `pnpm site:build`                                                         |
+| A whitepaper (a study of an Ethiopian system)                                      | a `.md` or `.mdx` file in `content/whitepapers/` ([guide](content/whitepapers/README.md)), then `pnpm site:build` |
+| The nav, its mega menus or the footer, on every page                               | `scripts/site/chrome.mjs`, then `pnpm site:build`                                                                 |
+| Contributing, governance, security, code of conduct, translations, changelog pages | The Markdown file (this file, `GOVERNANCE.md` and so on), then `pnpm site:build`                                  |
+| A home page, in any language (not its nav or footer)                               | `site/<lang>/index.html`, then `pnpm site:build`                                                                  |
+| Site styles and interactive cards                                                  | `site/egds.css`, `site/egds-site.js`, `site/components.css`                                                       |
 
 Every page has an **Edit this page on GitHub** link that goes to the right file. CI fails if the generated pages are stale or if a link is broken.
 
