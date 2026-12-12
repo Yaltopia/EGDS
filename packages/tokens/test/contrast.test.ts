@@ -56,6 +56,10 @@ const pairs: Array<[fg: string, bg: string, min: number]> = [
   ['color-focus-text', 'color-focus', TEXT],
   ['color-border', 'color-surface', NON_TEXT],
   ['color-focus-text', 'color-surface', NON_TEXT],
+  ['color-focus-ring', 'color-surface', NON_TEXT],
+  ['color-focus-ring', 'color-surface-muted', NON_TEXT],
+  ['color-border-input', 'color-surface', NON_TEXT],
+  ['color-border-input', 'color-surface-muted', NON_TEXT],
 ];
 
 describe('WCAG 2.2 AA colour contrast', () => {
