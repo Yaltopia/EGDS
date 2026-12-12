@@ -30,6 +30,10 @@ import { Button } from '@egds/react';
 - **Component explorer:** `/<lang>/components/` gives a live preview, HTML and React code, a preview-language switch and the **usage policy** for every component. It is generated from [`scripts/site/registry.mjs`](scripts/site/registry.mjs). Add a component there and run `pnpm site:build`. CI fails if the pages are stale or a component has no usage policy.
 - **Local preview:** run `pnpm site:dev`.
 
+## Changelog
+
+Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md). The same file is also published at <https://egds.yaltopia.com/en/changelog/>. Each package also gets its own changelog from Changesets when it is released.
+
 ## PHP support
 
 Every component will get a server-side PHP port in a Composer package, `egds/php`, for WordPress, Drupal, Laravel and plain-PHP sites. See [RFC 0001](docs/rfcs/0001-php-port.md). There is one tracking issue per component, created with `node scripts/issues/create-port-issues.mjs --create`.

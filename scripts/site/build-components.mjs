@@ -2,6 +2,7 @@
 /**
  * Builds the component explorer, site/<lang>/components/index.html, from scripts/site/registry.mjs,
  * and syncs the real package CSS into site/vendor/egds/ so previews use exactly what ships.
+ * Also renders CHANGELOG.md as site/<lang>/changelog/index.html.
  *
  *   node scripts/site/build-components.mjs           write the pages
  *   node scripts/site/build-components.mjs --check   fail if any page is missing or stale (CI)
@@ -180,6 +181,87 @@ function page(lang) {
   );
 }
 
+// ---------------------------------------------------------------- changelog page, rendered from CHANGELOG.md
+const CHANGELOG_LABEL = { en: 'Changelog', am: 'የለውጥ መዝገብ', om: 'Galmee jijjiiramaa', ti: 'መዝገብ ለውጥታት', so: 'Diiwaanka isbeddelka', aa: 'Changelog' };
+
+/** A small Markdown renderer for the subset CHANGELOG.md uses: headings, nested lists, paragraphs, links, bold, italic, code. */
+function markdown(md) {
+  const refs = {};
+  md = md.replace(/^\[([^\]]+)\]:\s*(\S+)\s*$/gm, (_, k, u) => ((refs[k.toLowerCase()] = u), ''));
+  const url = (u) => (/^(https?:|mailto:|#)/.test(u) ? u : `${REPO}/blob/main/${u.replace(/^\.\//, '')}`);
+  const span = (t) =>
+    esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, x, u) => `<a href="${url(u.replace(/&amp;/g, '&'))}">${x}</a>`)
+      .replace(/\[([^\]]+)\](?!\()/g, (m, x) => (refs[x.toLowerCase()] ? `<a href="${refs[x.toLowerCase()]}">${x}</a>` : m))
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])_([^_]+)_(?=[\s).,:;]|$)/g, '$1<em>$2</em>');
+  const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const out = [];
+  const stack = []; // open list depths
+  let para = [];
+  const flushPara = () => {
+    if (!para.length) return;
+    out.push(`<p>${span(para.join(' '))}</p>`);
+    para = [];
+  };
+  const closeLists = (depth = -1) => {
+    while (stack.length && stack.at(-1) > depth) {
+      out.push('</li></ul>');
+      stack.pop();
+    }
+  };
+  for (const line of md.split('\n')) {
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    const li = line.match(/^(\s*)-\s+(.*)$/);
+    if (h) {
+      flushPara();
+      closeLists();
+      const lvl = h[1].length;
+      const text = span(h[2]);
+      out.push(lvl === 1 ? '' : `<h${lvl} id="${slug(h[2])}">${text}</h${lvl}>`);
+    } else if (li) {
+      flushPara();
+      const d = li[1].length;
+      if (!stack.length || d > stack.at(-1)) {
+        out.push('<ul><li>');
+        stack.push(d);
+      } else {
+        closeLists(d);
+        out.push('</li><li>');
+      }
+      out.push(span(li[2]));
+    } else if (/^\s+\S/.test(line) && stack.length) out.push(' ' + span(line.trim()));
+    else if (!line.trim()) flushPara();
+    else {
+      closeLists();
+      para.push(line.trim());
+    }
+  }
+  flushPara();
+  closeLists();
+  return out.join('\n');
+}
+
+function changelogPage(lang) {
+  const tpl = readFileSync(join(SITE, lang, 'attribution', 'index.html'), 'utf8');
+  const head = tpl.slice(0, tpl.indexOf('<main'));
+  const tail = tpl.slice(tpl.indexOf('</main>') + '</main>'.length);
+  const label = CHANGELOG_LABEL[lang];
+  const md = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+  const h1 = lang === 'en' || lang === 'aa' ? '' : ` lang="${lang}"`;
+  return (
+    head
+      .replace(/<title>[^<]*<\/title>/, `<title>${label}: EGDS</title>`)
+      .replace(/<meta name="description" content="[^"]*"\/>/, '<meta name="description" content="Every notable change to the Ethiopian Government Design System, newest first."/>') +
+    `<main id="top" class="doc-page"><div class="wrap"><article class="prose changelog" lang="en"><h1${h1}>${label}</h1>
+<p class="changelog__src">Rendered from <a href="${REPO}/blob/main/CHANGELOG.md">CHANGELOG.md</a> in <a href="${REPO}">github.com/Yaltopia/EGDS</a>. Release history: <a href="${REPO}/releases">GitHub releases</a>.</p>
+${markdown(md.slice(md.indexOf('\n')))}
+</article></div></main>` +
+    tail
+  );
+}
+
 // ---------------------------------------------------------------- outputs
 const outputs = new Map();
 const header = '/* Synced from packages/ by scripts/site/build-components.mjs. Do not edit. SPDX-License-Identifier: MIT */\n';
@@ -189,7 +271,10 @@ outputs.set(
   `${header}:root {\n${Object.entries(flat).map(([n, v]) => `  --egds-${n}: ${v};`).join('\n')}\n}\n`,
 );
 outputs.set('site/vendor/egds/styles.css', header + readFileSync(join(ROOT, 'packages/react/src/styles.css'), 'utf8'));
-for (const { code } of LANGS) outputs.set(`site/${code}/components/index.html`, page(code));
+for (const { code } of LANGS) {
+  outputs.set(`site/${code}/components/index.html`, page(code));
+  outputs.set(`site/${code}/changelog/index.html`, changelogPage(code));
+}
 
 let stale = 0;
 for (const [rel, content] of outputs) {
