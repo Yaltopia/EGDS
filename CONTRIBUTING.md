@@ -46,6 +46,7 @@ Signed-off-by: Your Name <you@example.com>
 2.3 Use your real name or a consistent, identifiable pseudonym. Anonymous contributions are not accepted.
 2.4 Fix missing sign-offs with `git commit --amend -s --no-edit` or `git rebase --signoff origin/main`.
 2.5 Pull requests with unsigned commits **cannot be merged** (`DCO` check).
+2.6 Commits authored by GitHub's own automation (Dependabot and GitHub Actions) cannot certify the DCO and are exempt. Their pull requests still need the same reviews and checks.
 
 ### Rule 3. Commit and pull request format — _enforced by CI_
 

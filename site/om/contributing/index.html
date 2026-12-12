@@ -42,7 +42,8 @@
 <p>2.2 Use <code>git commit -s</code>. The sign-off email must match the commit author email.
 2.3 Use your real name or a consistent, identifiable pseudonym. Anonymous contributions are not accepted.
 2.4 Fix missing sign-offs with <code>git commit --amend -s --no-edit</code> or <code>git rebase --signoff origin/main</code>.
-2.5 Pull requests with unsigned commits <strong>cannot be merged</strong> (<code>DCO</code> check).</p>
+2.5 Pull requests with unsigned commits <strong>cannot be merged</strong> (<code>DCO</code> check).
+2.6 Commits authored by GitHub&#39;s own automation (Dependabot and GitHub Actions) cannot certify the DCO and are exempt. Their pull requests still need the same reviews and checks.</p>
 <h3 id="rule-3-commit-and-pull-request-format-enforced-by-ci">Rule 3. Commit and pull request format — <em>enforced by CI</em></h3>
 <p>3.1 Commit messages and PR titles follow <a href="https://www.conventionalcommits.org">Conventional Commits</a>: <code>type(scope): summary</code>.
 Types: <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>.
