@@ -342,6 +342,47 @@ const CURRENT = {
   components: 'components', changelog: 'changelog', contribute: 'contribute', contributing: 'contribute',
   'code-of-conduct': 'contribute', governance: 'contribute', security: 'contribute', translations: 'contribute',
 };
+const ON_PAGE = { en: 'On this page', am: 'በዚህ ገጽ', om: 'Fuula kana irratti', ti: 'ኣብዚ ገጽ', so: 'Boggan', aa: 'On this page' };
+const BACK_TOP = { en: 'Back to top', am: 'ወደ ላይ ይመለሱ', om: 'Gara olii deebi’i', ti: 'ናብ ላዕሊ ተመለስ', so: 'Ku noqo kor', aa: 'Back to top' };
+/**
+ * A documentation page (main.doc-page with one article): the article on the left, a sticky
+ * "On this page" list of its h2s on the right. Idempotent: an existing list is rebuilt.
+ */
+function docLayout(html, lang) {
+  if (!html.includes('<main id="top" class="doc-page">')) return html;
+  html = html.replace(/<aside class="doc-toc"[\s\S]*?<\/aside>/, '').replace('<main id="top" class="doc-page"><div class="wrap doc-grid">', '<main id="top" class="doc-page"><div class="wrap">');
+  const a = html.indexOf('<article');
+  const b = html.indexOf('</article>', a);
+  if (a < 0 || b < 0) return html;
+  const article = html.slice(a, b);
+  const used = new Set([...article.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const slug = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+  const items = [];
+  const withIds = article.replace(/<h([23])( id="([^"]*)")?([^>]*)>([\s\S]*?)<\/h\1>/g, (m, level, _i, id, rest, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').replace(/\s+—\s+enforced.*$/, '').trim();
+    let hid = id;
+    if (!hid) {
+      hid = slug(text);
+      let n = 2;
+      while (used.has(hid)) hid = `${slug(text)}-${n++}`;
+      used.add(hid);
+    }
+    if (level === '2') items.push([hid, text, []]);
+    else items.at(-1)?.[2].push([hid, text]);
+    return `<h${level} id="${hid}"${rest}>${inner}</h${level}>`;
+  });
+  html = html.slice(0, a) + withIds + html.slice(b);
+  if (items.length < 3) return html;
+  const artLang = (article.match(/^<article[^>]*\slang="([^"]+)"/) ?? [])[1];
+  const listLang = artLang && artLang !== lang ? ` lang="${artLang}"` : '';
+  const toc = `<aside class="doc-toc"><nav aria-labelledby="toc-h"><p class="t-label" id="toc-h">${ON_PAGE[lang] ?? ON_PAGE.en}</p><ol${listLang}>${items
+    .map(([id, t, subs]) => `<li><a href="#${id}">${t}</a>${subs.length && subs.length <= 16 ? `<ol>${subs.map(([sid, st]) => `<li><a href="#${sid}">${st}</a></li>`).join('')}</ol>` : ''}</li>`)
+    .join('')}</ol><a class="doc-toc__top" href="#top">${BACK_TOP[lang] ?? BACK_TOP.en} ↑</a></nav></aside>`;
+  html = html.replace('<main id="top" class="doc-page"><div class="wrap">', '<main id="top" class="doc-page"><div class="wrap doc-grid">');
+  const end = html.indexOf('</article>') + '</article>'.length;
+  return html.slice(0, end) + toc + html.slice(end);
+}
+
 /** Writes the shared nav and footer into a page (idempotent: run it on a page as often as you like). */
 function applyChrome(html, lang, { up, home = false, section = null }) {
   const start = html.indexOf('<header class="nav');
@@ -356,6 +397,7 @@ function applyChrome(html, lang, { up, home = false, section = null }) {
     const b2 = html.indexOf('</footer>', a2);
     return `${html.slice(0, a2)}<div class="closing__links">${directory(lang, { up, home })}</div></div>${html.slice(b2)}`;
   }
+  html = docLayout(html, lang);
   const f = html.indexOf('<footer');
   const block = footer(lang, { up });
   if (f >= 0) return html.slice(0, f) + block + html.slice(html.indexOf('</footer>', f) + '</footer>'.length);
