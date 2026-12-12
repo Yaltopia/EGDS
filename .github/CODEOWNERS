@@ -1,14 +1,5 @@
 # Every change needs approval from a code owner (enforced by branch protection on `main`).
-# Replace these team handles once the teams exist in the Yaltopia GitHub organisation.
+# Kerod Fresenbet Gebremedhin reviews every change for now. When the EGDS teams exist in the
+# Yaltopia GitHub organisation (maintainers, design, accessibility, steering), give each its paths here.
 
-*                               @Yaltopia/egds-maintainers
-/packages/tokens/               @Yaltopia/egds-maintainers @Yaltopia/egds-design
-/packages/react/                @Yaltopia/egds-maintainers @Yaltopia/egds-accessibility
-/docs/                          @Yaltopia/egds-maintainers
-/LICENSE                        @Yaltopia/egds-steering
-/LICENSES/                      @Yaltopia/egds-steering
-/GOVERNANCE.md                  @Yaltopia/egds-steering
-/CODE_OF_CONDUCT.md             @Yaltopia/egds-steering
-/CONTRIBUTING.md                @Yaltopia/egds-steering
-/scripts/check-licenses.mjs     @Yaltopia/egds-steering
-/.github/                       @Yaltopia/egds-maintainers
+*                               @Kerod-Fresenbet-Gebremedhin2660
