@@ -99,7 +99,7 @@ export function nav(lang, { up, home = false, current = null }) {
   const link = (c) => mi(lang, l.cx(c.id), c.name);
 
   const componentsMenu = `<div class="nav__menu"><div class="wrap grid">
-<div class="menu-col span-3"><p class="t-label">${en(lang, 'Stable, in @egds/react')}</p>${stable.map(link).join('')}</div>
+<div class="menu-col span-3"><p class="t-label">${en(lang, 'Stable, in @egds/react')}</p>${stable.slice(0, 4).map(link).join('')}<p class="t-label">${en(lang, 'Design')}</p>${mi(lang, l.page('themes'), 'Theme generator', 'Your colour, checked for contrast')}${mi(lang, l.page('design-guide'), 'Design guide', 'Colour, type, layout, trust')}</div>
 <div class="menu-col span-3"><p class="t-label">${en(lang, `Forms · ${forms.length}`)}</p>${forms.slice(0, 6).map(link).join('')}<a class="menu-more" href="${l.cx('text-input')}"${enAttr(lang)}>All ${forms.length} form components →</a></div>
 <div class="menu-col span-3"><p class="t-label">${en(lang, 'Navigation, feedback, content')}</p>${navFeedback.slice(0, 6).map(link).join('')}<a class="menu-more" href="${l.cx()}"${enAttr(lang)}>All ${components.length} components →</a></div>
 <a class="menu-card span-3" href="${l.cx('button')}"><div class="panel"><div class="menu-states" aria-hidden="true"><span class="ms ms--rest">${en(lang, 'Default')}</span><span class="ms ms--hover">${en(lang, 'Hover')}</span><span class="ms ms--focus">${en(lang, 'Focus')}</span><span class="ms ms--off">${en(lang, 'Disabled')}</span></div></div><span class="t-card">${en(lang, 'Every state, every component')}</span><span class="t-small muted">${en(lang, `${groups.length} groups, ${components.length} components, six languages`)}</span></a>
