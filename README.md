@@ -43,9 +43,9 @@ Contributions are welcome from developers, designers, translators, accessibility
 
 Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md). The same file is also published at <https://egds.yaltopia.com/en/changelog/>. Each package also gets its own changelog from Changesets when it is released.
 
-## PHP support
+## Laravel, PHP and other server templates
 
-Every component will get a server-side PHP port in a Composer package, `egds/php`, for WordPress, Drupal, Laravel and plain-PHP sites. See [RFC 0001](docs/rfcs/0001-php-port.md). There is one tracking issue per component, created with `node scripts/issues/create-port-issues.mjs --create`.
+EGDS components are plain HTML and CSS. Copy a component's HTML from the explorer into a Laravel Blade view, a WordPress or Drupal theme, a Django or Rails template, or a static page, and load `tokens.css` and `styles.css`. No port or package is needed: escape the text you put in, as your template engine already does. A separate PHP package is not planned ([RFC 0001](docs/rfcs/0001-php-port.md), withdrawn).
 
 ## What makes it different
 

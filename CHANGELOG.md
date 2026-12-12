@@ -10,6 +10,27 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: third batch of components, a modern look and typography
+
+- **18 new draft components** (51 in all), covering the patterns of the GOV.UK, USWDS and Singapore design systems that EGDS lacked, written for Ethiopian services:
+  - Actions: exit this page (one tap or Shift three times, to a neutral site);
+  - Navigation: header, service navigation, side navigation (a tree of nested pages, three levels), footer;
+  - Feedback: notification banner, phase banner, cookie banner, error message, inset text, page feedback;
+  - Forms: fieldset, one-time code (SMS, resend with a wait, Ethiopic digits accepted), sign in with Fayda (what the service receives, redirecting, cancelled), Ethiopian date picker (13 months, Pagume, the Gregorian day under each date, full keyboard support);
+  - Content: accordion (works without scripts, "Show all"), task list, location map (Gebeta Maps, loads only when asked).
+- **`@egds/react`:** `Heading`, `Text`, `Link` and `List` typography components, with Ethiopic line height; `EthiopianDatePicker` and the Ethiopian calendar functions (`toGregorian`, `toEthiopian`, `daysInEthiopianMonth` and more), tested against known dates such as Enkutatash and Genna.
+- **`@egds/tokens`:** radius scale (4 to 12px and full), shadows, `font-weight-medium` and `-semibold`, motion durations, `color-focus-ring` and `color-border-input`, both contrast-tested.
+- Credits: the date picker's calendar follows ethiopian-datepicker-shadcn by Henaorth16 (MIT); listed in NOTICE and on the attribution page.
+
+### Changed: look of every component
+
+- Components take the look of Radix and shadcn primitives with the plainness of public-service design: 6px corners on controls, 8 to 12px on cards, 1px borders that pass 3:1, outline secondary buttons, pill tags, segmented tabs, table cards, and one blue focus ring (2px, 2px off the control) instead of the yellow fill. Targets stay 44px.
+- The header has a language dropdown and a GitHub star button; the home hero is centred; documentation pages have an "On this page" list.
+
+### Removed
+
+- The PHP port. Laravel Blade, WordPress, Drupal and other server templates use the HTML as it is; RFC 0001 is withdrawn and the explorer says so on every component.
+
 ### Added: components and states
 
 - **17 new draft components** in the explorer, each with a usage policy:

@@ -17,15 +17,16 @@ Draft text must never be presented as final. A pull request that changes text in
 
 ## Where the text lives
 
-| What                                                              | File                                                                                                                 |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Home page of each language                                        | `site/<code>/index.html`, for example `site/om/index.html`                                                           |
-| Sample text in the component explorer previews                    | The `S` table in [`scripts/site/registry.mjs`](../scripts/site/registry.mjs), one block per language                 |
-| Sample text added with the newer components and states            | `MORE` in [`scripts/site/registry-states.mjs`](../scripts/site/registry-states.mjs). English and Amharic only so far |
-| Nav, mega menus and footer words                                  | `L` in [`scripts/site/chrome.mjs`](../scripts/site/chrome.mjs)                                                       |
-| Page labels such as "Changelog" and "Contribute"                  | `LABELS` in [`scripts/site/build-components.mjs`](../scripts/site/build-components.mjs)                              |
-| Contributing, governance, security, code of conduct and this page | The Markdown files in the repository. These pages are English only for now                                           |
-| React components                                                  | None. Every user-facing string is a prop, passed in by the service that uses the component                           |
+| What                                                              | File                                                                                                                                               |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home page of each language                                        | `site/<code>/index.html`, for example `site/om/index.html`                                                                                         |
+| Sample text in the component explorer previews                    | The `S` table in [`scripts/site/registry.mjs`](../scripts/site/registry.mjs), one block per language                                               |
+| Sample text added with the newer components and states            | `MORE` in [`scripts/site/registry-states.mjs`](../scripts/site/registry-states.mjs). English and Amharic only so far                               |
+| Sample text of the third batch of components                      | `EXTRA` in [`scripts/site/registry-extra.mjs`](../scripts/site/registry-extra.mjs). English and Amharic; the Amharic needs a native-speaker review |
+| Nav, mega menus and footer words                                  | `L` in [`scripts/site/chrome.mjs`](../scripts/site/chrome.mjs)                                                                                     |
+| Page labels such as "Changelog" and "Contribute"                  | `LABELS` in [`scripts/site/build-components.mjs`](../scripts/site/build-components.mjs)                                                            |
+| Contributing, governance, security, code of conduct and this page | The Markdown files in the repository. These pages are English only for now                                                                         |
+| React components                                                  | None. Every user-facing string is a prop, passed in by the service that uses the component                                                         |
 
 After you change `registry.mjs` or a Markdown page, run `pnpm site:build` to regenerate the site pages. CI fails if you forget.
 

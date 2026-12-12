@@ -151,3 +151,9 @@ a.cx-port:hover { color: var(--ink); border-style: solid; }
 .cx-state__label { margin: 0; font: 600 13px/1.3 var(--font-text); letter-spacing: .02em; color: var(--muted); }
 .cx-state__canvas { width: 100%; padding: clamp(16px, 2vw, 24px); }
 .cx-skip { position: relative; min-height: 96px; padding-top: 56px; }
+
+/* draft behaviour in the explorer (components.js runs): closed accordion sections hide, "Show all" shows */
+.cx-js .egds-accordion__content[data-closed] { display: none; }
+.cx-js .egds-accordion__all[hidden] { display: inline-flex; }
+.cx-credit { font-size: 14px; color: var(--muted); }
+.cx-port-note { font-size: 13px; color: var(--muted); }

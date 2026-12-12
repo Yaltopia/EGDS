@@ -29,7 +29,7 @@ Most government services are forms. Each component needs an RFC.
 
 - [ ] Service patterns: ask for a name (Ethiopian naming conventions), ask for an address (kebele/woreda/zone/region), check answers, confirmation page, Fayda national ID entry
 - [ ] Framework-agnostic HTML/CSS distribution (no React required)
-- [ ] **PHP package `egds/php`** with a port of every component ([RFC 0001](docs/rfcs/0001-php-port.md)), then WordPress, Drupal, Twig and Blade integrations
+- [x] **Laravel, WordPress, Drupal and other server templates** use the HTML directly; no PHP port is needed ([RFC 0001](docs/rfcs/0001-php-port.md), withdrawn)
 - [ ] Figma community library, mirroring the tokens
 - [ ] Pilot with at least one public service, and publish a case study
 - [ ] Independent accessibility audit

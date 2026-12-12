@@ -1,6 +1,8 @@
 /* Synced from packages/ by scripts/site/build-components.mjs. Do not edit. SPDX-License-Identifier: MIT */
 /* SPDX-License-Identifier: MIT */
-/* Requires @egds/tokens/tokens.css to be loaded first. */
+/* Requires @egds/tokens/tokens.css to be loaded first.
+   Look: Radix and shadcn primitives (6px corners, 1px borders, a ring for focus) with the plainness of
+   public-service design systems: large type, 44px targets, words before colour. */
 
 .egds-button {
   display: inline-flex;
@@ -9,47 +11,57 @@
   gap: var(--egds-space-2);
   min-block-size: var(--egds-touch-target-min);
   min-inline-size: var(--egds-touch-target-min);
-  padding: var(--egds-space-2) var(--egds-space-4);
-  border: var(--egds-border-width-thick) solid transparent;
+  padding: var(--egds-space-2) var(--egds-space-5);
+  border: var(--egds-border-width-thin) solid transparent;
   border-radius: var(--egds-radius-md);
   font-family: var(--egds-font-family-base);
-  font-size: var(--egds-font-size-md);
-  font-weight: var(--egds-font-weight-bold);
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
   line-height: var(--egds-font-line-height-tight);
+  text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--egds-motion-duration-fast) var(--egds-motion-easing),
+    border-color var(--egds-motion-duration-fast) var(--egds-motion-easing),
+    box-shadow var(--egds-motion-duration-fast) var(--egds-motion-easing);
 }
 /* States: hover, pressed, disabled and loading. [data-state] shows a state statically (documentation, visual tests). */
 .egds-button--primary {
   background: var(--egds-color-action-primary);
   color: var(--egds-color-action-primary-text);
+  box-shadow: var(--egds-shadow-sm);
 }
 .egds-button--primary:is(:hover, [data-state~='hover']) {
   background: var(--egds-color-action-primary-hover);
 }
+/* secondary: an outline button on the surface, the shadcn "outline" variant */
 .egds-button--secondary {
-  background: var(--egds-color-action-secondary);
+  background: var(--egds-color-surface);
   color: var(--egds-color-action-secondary-text);
-  border-color: var(--egds-color-border);
+  border-color: var(--egds-color-border-input);
+  box-shadow: var(--egds-shadow-sm);
 }
 .egds-button--secondary:is(:hover, [data-state~='hover']) {
-  background: var(--egds-color-action-secondary-hover);
+  background: var(--egds-color-action-secondary);
 }
 .egds-button--danger {
   background: var(--egds-color-danger);
   color: var(--egds-color-danger-text);
+  box-shadow: var(--egds-shadow-sm);
 }
 .egds-button--danger:is(:hover, [data-state~='hover']) {
   background: var(--egds-color-danger-hover);
 }
 .egds-button:is(:active, [data-state~='active']):not(:disabled, [aria-disabled='true']) {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.25);
+  box-shadow: none;
 }
 /* Disabled uses its own colours, not opacity, so the label stays readable (4.5:1). */
 .egds-button:is(:disabled, [aria-disabled='true']):not(.egds-button--loading) {
   background: var(--egds-color-disabled);
   color: var(--egds-color-disabled-text);
   border-color: var(--egds-color-disabled-border);
+  box-shadow: none;
   cursor: not-allowed;
 }
 .egds-button--loading {
@@ -60,7 +72,7 @@
   block-size: 1em;
   border: 2px solid currentColor;
   border-inline-end-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--egds-radius-full);
 }
 @media (prefers-reduced-motion: no-preference) {
   .egds-button__spinner {
@@ -72,24 +84,31 @@
     transform: rotate(360deg);
   }
 }
+.egds-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--egds-space-3) var(--egds-space-4);
+}
 
-/* Shared high-visibility focus style: yellow fill + dark underline bar, visible on any background. */
+/* Focus: a 2px ring in the focus colour, 2px off the control, on every interactive element (3:1 or more on any surface). */
 .egds-button:is(:focus-visible, [data-state~='focus']),
 .egds-skip-link:is(:focus-visible, [data-state~='focus']) {
-  outline: var(--egds-border-width-focus) solid transparent; /* kept for Windows High Contrast */
-  background: var(--egds-color-focus);
-  color: var(--egds-color-focus-text);
-  box-shadow:
-    0 -2px var(--egds-color-focus),
-    0 4px var(--egds-color-focus-text);
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
 }
 
 .egds-skip-link {
   position: absolute;
   inset-inline-start: var(--egds-space-2);
   inset-block-start: var(--egds-space-2);
+  z-index: 100;
   padding: var(--egds-space-2) var(--egds-space-4);
+  border-radius: var(--egds-radius-md);
+  background: var(--egds-color-surface);
+  box-shadow: var(--egds-shadow-md);
   font-family: var(--egds-font-family-base);
+  font-weight: var(--egds-font-weight-semibold);
   color: var(--egds-color-text);
   transform: translateY(-200%);
 }
@@ -98,18 +117,21 @@
 }
 
 .egds-alert {
-  padding: var(--egds-space-4);
-  border-inline-start: var(--egds-space-2) solid;
+  padding: var(--egds-space-4) var(--egds-space-5);
+  border: var(--egds-border-width-thin) solid;
+  border-inline-start-width: var(--egds-space-1);
+  border-radius: var(--egds-radius-lg);
   font-family: var(--egds-font-family-base);
   line-height: var(--egds-font-line-height-base);
   color: var(--egds-color-text);
 }
 .egds-alert__title {
   margin: 0;
-  font-weight: var(--egds-font-weight-bold);
+  font-weight: var(--egds-font-weight-semibold);
 }
 .egds-alert__body {
-  margin-block-start: var(--egds-space-2);
+  margin-block-start: var(--egds-space-1);
+  color: var(--egds-color-text-secondary);
 }
 .egds-alert--info {
   border-color: var(--egds-color-info);
@@ -130,6 +152,281 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .egds-skip-link {
-    transition: transform 120ms ease-out;
+    transition: transform var(--egds-motion-duration-fast) ease-out;
   }
+}
+
+.egds-visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- typography
+   Ethiopic script needs more line height than Latin: :lang() raises it for Amharic, Tigrinya and Ge'ez. */
+.egds-heading {
+  margin: 0 0 var(--egds-space-4);
+  font-family: var(--egds-font-family-base);
+  font-weight: var(--egds-font-weight-bold);
+  line-height: var(--egds-font-line-height-tight);
+  color: var(--egds-color-text);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.egds-heading--xl {
+  font-size: clamp(var(--egds-font-size-xl), 5vw, var(--egds-font-size-3xl));
+}
+.egds-heading--lg {
+  font-size: clamp(var(--egds-font-size-lg), 3.4vw, var(--egds-font-size-xl));
+}
+.egds-heading--md {
+  font-size: var(--egds-font-size-lg);
+}
+.egds-heading--sm {
+  font-size: var(--egds-font-size-md);
+}
+.egds-heading__caption {
+  display: block;
+  margin-block-end: var(--egds-space-1);
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-medium);
+  color: var(--egds-color-text-secondary);
+  letter-spacing: 0;
+}
+.egds-text {
+  margin: 0 0 var(--egds-space-4);
+  font-family: var(--egds-font-family-base);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+  max-inline-size: 70ch;
+}
+.egds-text--lead {
+  font-size: var(--egds-font-size-lg);
+  line-height: var(--egds-font-line-height-base);
+}
+.egds-text--body {
+  font-size: var(--egds-font-size-md);
+}
+.egds-text--small {
+  font-size: var(--egds-font-size-xs);
+}
+.egds-text--muted {
+  color: var(--egds-color-text-secondary);
+}
+:is(.egds-text, .egds-list):is(:lang(am), :lang(ti), :lang(gez)) {
+  line-height: var(--egds-font-line-height-relaxed);
+}
+.egds-link {
+  color: var(--egds-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.egds-link:hover {
+  color: var(--egds-color-link-hover);
+  text-decoration-thickness: 2px;
+}
+.egds-link:visited {
+  color: var(--egds-color-link-visited);
+}
+.egds-link:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--egds-radius-sm);
+}
+.egds-list {
+  margin: 0 0 var(--egds-space-4);
+  padding-inline-start: var(--egds-space-5);
+  font-family: var(--egds-font-family-base);
+  font-size: var(--egds-font-size-md);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+}
+.egds-list > li + li {
+  margin-block-start: var(--egds-space-2);
+}
+.egds-list--plain {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- fields */
+.egds-field {
+  display: grid;
+  gap: var(--egds-space-1);
+  margin: 0;
+  font-family: var(--egds-font-family-base);
+  color: var(--egds-color-text);
+}
+.egds-field--error {
+  padding-inline-start: var(--egds-space-4);
+  border-inline-start: 3px solid var(--egds-color-danger);
+}
+.egds-label {
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+}
+.egds-hint {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  color: var(--egds-color-text-secondary);
+}
+.egds-error-message {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+  color: var(--egds-color-danger);
+}
+.egds-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--egds-touch-target-min);
+  padding: var(--egds-space-2) var(--egds-space-3);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-input);
+  border-radius: var(--egds-radius-md);
+  background: var(--egds-color-surface);
+  box-shadow: var(--egds-shadow-sm);
+  color: var(--egds-color-text);
+  font: inherit;
+  font-size: var(--egds-font-size-sm);
+}
+.egds-input:hover {
+  border-color: var(--egds-color-text);
+}
+.egds-input:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--egds-color-text);
+}
+.egds-input[aria-invalid='true'] {
+  border-color: var(--egds-color-danger);
+}
+.egds-input--w16 {
+  inline-size: 22ch;
+}
+
+/* ---------------------------------------------------------------- Ethiopian date picker */
+.egds-datepicker__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--egds-space-2);
+}
+.egds-datepicker__greg {
+  margin: 0;
+  min-block-size: 1.5em;
+  font-size: var(--egds-font-size-xs);
+  color: var(--egds-color-text-secondary);
+}
+.egds-datepicker__greg b {
+  color: var(--egds-color-text);
+}
+.egds-datepicker__pop[hidden] {
+  display: none;
+}
+.egds-cal {
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: var(--egds-space-3);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
+  border-radius: var(--egds-radius-lg);
+  background: var(--egds-color-surface);
+  box-shadow: var(--egds-shadow-lg);
+}
+.egds-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--egds-space-2);
+  margin-block-end: var(--egds-space-2);
+}
+.egds-cal .egds-cal__title {
+  margin: 0;
+  font-size: var(--egds-font-size-sm);
+  font-weight: var(--egds-font-weight-semibold);
+}
+.egds-cal__nav {
+  inline-size: var(--egds-touch-target-min);
+  block-size: var(--egds-touch-target-min);
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
+  border-radius: var(--egds-radius-md);
+  background: var(--egds-color-surface);
+  color: var(--egds-color-text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.egds-cal__grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.egds-cal__grid th {
+  padding-block-end: var(--egds-space-1);
+  font-size: var(--egds-font-size-xs);
+  font-weight: var(--egds-font-weight-medium);
+  color: var(--egds-color-text-secondary);
+}
+.egds-cal__grid td {
+  padding: 0;
+}
+.egds-cal__day {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--egds-radius-md);
+  background: none;
+  color: var(--egds-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.egds-cal__eth {
+  font-size: var(--egds-font-size-sm);
+  line-height: 1;
+  font-weight: var(--egds-font-weight-medium);
+}
+.egds-cal__greg {
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--egds-color-text-secondary);
+  white-space: nowrap;
+}
+.egds-cal__day:hover,
+.egds-cal__nav:hover {
+  background: var(--egds-color-action-secondary);
+}
+.egds-cal__day--today {
+  box-shadow: inset 0 0 0 1px var(--egds-color-border-input);
+}
+.egds-cal__day[aria-pressed='true'] {
+  background: var(--egds-color-action-primary);
+  color: var(--egds-color-action-primary-text);
+}
+.egds-cal__day[aria-pressed='true'] .egds-cal__greg {
+  color: inherit;
+}
+.egds-cal__day:disabled {
+  color: var(--egds-color-disabled-text);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.egds-cal button:focus-visible {
+  outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
+  outline-offset: 2px;
+}
+.egds-cal__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--egds-space-2);
+  margin-block-start: var(--egds-space-2);
+  padding-block-start: var(--egds-space-3);
+  border-block-start: var(--egds-border-width-thin) solid var(--egds-color-border-subtle);
 }
