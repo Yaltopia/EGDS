@@ -102,7 +102,7 @@ The full set runs with `pnpm check` locally and in CI.
 
 ### Added: hosting
 
-- **Cloudflare Pages deployment** for **egds.yaltopia.com** through `.github/workflows/website.yml`, which replaces the GitHub Pages workflow. The setup steps are in [docs/hosting.md](docs/hosting.md).
+- **Cloudflare Pages deployment for anyone:** `.github/workflows/website.yml` deploys `site/` to the Pages project named in the `CLOUDFLARE_PAGES_PROJECT` repository variable, with an optional `SITE_URL`. Without the variable the job is skipped, so forks stay green. [docs/hosting.md](docs/hosting.md) is a step-by-step guide for any account and domain, with a troubleshooting table. The project's own site is egds.yaltopia.com.
 - **Link checking:** `scripts/site/check-links.mjs` fails the build on any broken relative link.
 
 ### Added: PHP support (planned)

@@ -1,8 +1,11 @@
 name: Website
 
-# Deploys site/ to Cloudflare Pages (project "egds", custom domain egds.yaltopia.com).
-# Needs repository secrets CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and
-# CLOUDFLARE_ACCOUNT_ID. See docs/hosting.md.
+# Deploys site/ to Cloudflare Pages. Works in any fork or copy of this repository; see docs/hosting.md.
+#   secrets   CLOUDFLARE_API_TOKEN    token with Account > Cloudflare Pages > Edit
+#             CLOUDFLARE_ACCOUNT_ID   your Cloudflare account ID
+#   variables CLOUDFLARE_PAGES_PROJECT  the Pages project name, for example "egds"
+#             SITE_URL                  optional; your custom domain, for example https://design.example.org
+# Without CLOUDFLARE_PAGES_PROJECT the job is skipped, so forks that don't deploy stay green.
 
 on:
   push:
@@ -26,13 +29,14 @@ concurrency:
 
 jobs:
   deploy:
+    if: vars.CLOUDFLARE_PAGES_PROJECT != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
       deployments: write
     environment:
       name: production
-      url: https://egds.yaltopia.com
+      url: ${{ vars.SITE_URL || format('https://{0}.pages.dev', vars.CLOUDFLARE_PAGES_PROJECT) }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -47,9 +51,10 @@ jobs:
         run: node scripts/site/update-community.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          EGDS_REPO: ${{ github.repository }}
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=egds --branch=main --commit-dirty=true
+          command: pages deploy site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main --commit-dirty=true

@@ -117,7 +117,7 @@
 </ul>
 <h3 id="added-hosting">Added: hosting</h3>
 <ul>
-<li><strong>Cloudflare Pages deployment</strong> for <strong>egds.yaltopia.com</strong> through <code>.github/workflows/website.yml</code>, which replaces the GitHub Pages workflow. The setup steps are in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/hosting.md">docs/hosting.md</a>.</li>
+<li><strong>Cloudflare Pages deployment for anyone:</strong> <code>.github/workflows/website.yml</code> deploys <code>site/</code> to the Pages project named in the <code>CLOUDFLARE_PAGES_PROJECT</code> repository variable, with an optional <code>SITE_URL</code>. Without the variable the job is skipped, so forks stay green. <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/hosting.md">docs/hosting.md</a> is a step-by-step guide for any account and domain, with a troubleshooting table. The project&#39;s own site is egds.yaltopia.com.</li>
 <li><strong>Link checking:</strong> <code>scripts/site/check-links.mjs</code> fails the build on any broken relative link.</li>
 </ul>
 <h3 id="added-php-support-planned">Added: PHP support (planned)</h3>
