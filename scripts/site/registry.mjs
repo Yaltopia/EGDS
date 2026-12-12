@@ -114,9 +114,10 @@ const S = {
 S.aa = S.en; // Afar: translator wanted, English until a native speaker translates
 
 import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
+import { EXTRA, EXTRA_COMPONENTS } from './registry-extra.mjs';
 
 /** Sample strings: the language's own, then English for any key not yet translated. */
-export const strings = (lang) => ({ ...S.en, ...MORE.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}) });
+export const strings = (lang) => ({ ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
 
 const field = (id, label, hint, control, error) =>
   `<div class="egds-field${error ? ' egds-field--error' : ''}">
@@ -171,7 +172,7 @@ ${[
       ],
       rules: [
         'Every new foreground/background pair is added to `contrast.test.ts` and must reach 4.5:1 for text, 3:1 for UI.',
-        'Flag yellow (`--egds-color-focus`) is for focus states only. It fails contrast as text on white.',
+        'Focus is a 2px ring in `--egds-color-focus-ring` (blue), 2px off the control. Flag yellow (`--egds-color-focus`) is for highlights only. It fails contrast as text on white.',
       ],
       a11y: ['Never convey meaning by colour alone: pair it with text, an icon or a border (WCAG 1.4.1).'],
       content: ['Name colours by purpose ("danger"), not by hue ("red"), in code and in guidance.'],
@@ -238,7 +239,7 @@ ${[
       ],
       a11y: [
         'Minimum target size 44×44px (WCAG 2.5.5). Do not shrink it with custom CSS.',
-        'The yellow focus style must remain visible. Never remove the outline.',
+        'The focus ring must stay visible. Never remove the outline.',
         'Icon-only buttons need an accessible name (`aria-label`).',
       ],
       content: ['Start with a verb and say what happens: "Submit application", not "OK" or "Click here".'],
@@ -598,7 +599,7 @@ for (const c of BASE) if (STATES[c.id]) c.states = STATES[c.id];
 /** Every component, in group order; added components sit after the one they name in `after`. */
 export const components = (() => {
   const list = [...BASE];
-  const pending = [...MORE_COMPONENTS];
+  const pending = [...MORE_COMPONENTS, ...EXTRA_COMPONENTS];
   while (pending.length) {
     const i = pending.findIndex((c) => !c.after || list.some((x) => x.id === c.after));
     if (i < 0) throw new Error(`registry: unknown "after" in ${pending.map((c) => c.id).join(', ')}`);

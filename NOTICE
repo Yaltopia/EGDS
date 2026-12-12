@@ -20,4 +20,12 @@ Website (site/):
     (c) SIL Global; Instrument Sans (c) The Instrument Sans Project Authors.
     All SIL Open Font License 1.1 (site/fonts/LICENSES/).
 
+Design credits (no code copied):
+  - Ethiopian date picker (packages/react/src/components/EthiopianDatePicker, the site's draft):
+    the calendar with the Gregorian day under each Ethiopian date follows
+    ethiopian-datepicker-shadcn, (c) 2025 Henaorth16, MIT License,
+    https://github.com/henaorth16/ethiopian-datepicker-shadcn
+  - Location map (draft): maps by Gebeta Maps, https://gebeta.app, used under each
+    institution's own Gebeta account and terms. No Gebeta code is bundled.
+
 Recommended (not bundled) font for packages: Noto Sans Ethiopic, (c) Google LLC, SIL Open Font License 1.1.

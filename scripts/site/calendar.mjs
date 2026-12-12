@@ -32,7 +32,7 @@ export const gregorianToEth = (date) => rdToEth(dateToRd(date));
 export const formatEth = ({ year, month, day }) => `${MONTHS_AM[month - 1]} ${day} ቀን ${year} ዓ.ም.`;
 
 /** Gregorian date in the page language, falling back to English. */
-export function formatGregorian(date, lang = document.documentElement.lang) {
+export function formatGregorian(date, lang = globalThis.document?.documentElement.lang ?? 'en') {
   const opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', calendar: 'gregory' };
   try {
     return new Intl.DateTimeFormat(lang === 'aa' ? 'en' : lang, opts).format(date);
