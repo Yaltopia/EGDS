@@ -1,7 +1,10 @@
 # RFC 0001: PHP port of every component (`egds/php`)
 
 - Author(s): EGDS maintainers
-- Status: Draft
+- Status: Withdrawn (December 2026)
+
+> **Withdrawn.** EGDS components are plain HTML and CSS, and Laravel Blade, WordPress, Drupal, Twig and plain PHP can use that HTML as it is. A separate package would duplicate the markup and drift from it. Teams copy the HTML from the component explorer into their templates. The rest of this RFC is kept for the record.
+
 - Discussion: tracking issue "PHP port of EGDS components" (created by `scripts/issues/create-port-issues.mjs`)
 
 ## Summary

@@ -199,3 +199,262 @@ document.addEventListener('input', (e) => {
     e.target.toggleAttribute('aria-invalid', left < 0);
   }, 400);
 });
+
+// ---------------------------------------------------------------- third batch: behaviour of the draft components
+// Delegated, so it works for previews that are swapped when the preview language changes.
+import { ethToGregorian, gregorianToEth, daysInEthMonth } from './egds-calendar.js';
+
+const GREG = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// accordion: one section, or all
+document.addEventListener('click', (e) => {
+  const acc = e.target.closest('.egds-accordion');
+  if (!acc) return;
+  const all = e.target.closest('.egds-accordion__all');
+  const head = e.target.closest('.egds-accordion__heading button');
+  const set = (btn, open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls'))?.toggleAttribute('data-closed', !open);
+  };
+  const heads = [...acc.querySelectorAll('.egds-accordion__heading button')];
+  if (head) set(head, head.getAttribute('aria-expanded') !== 'true');
+  if (all) {
+    const open = all.getAttribute('aria-expanded') !== 'true';
+    heads.forEach((b) => set(b, open));
+  }
+  const allOpen = heads.every((b) => b.getAttribute('aria-expanded') === 'true');
+  const btn = acc.querySelector('.egds-accordion__all');
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(allOpen));
+    btn.textContent = allOpen ? acc.dataset.hide : acc.dataset.show;
+  }
+});
+// browser find opens a closed section
+document.addEventListener('beforematch', (e) => e.target.closest?.('.egds-accordion__content')?.removeAttribute('data-closed'), true);
+
+// side navigation: open and close a branch
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.egds-sidenav__toggle');
+  if (!t) return;
+  const open = t.getAttribute('aria-expanded') !== 'true';
+  t.setAttribute('aria-expanded', String(open));
+  document.getElementById(t.getAttribute('aria-controls'))?.toggleAttribute('hidden', !open);
+});
+
+// cookie banner: accept, reject, hide
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cookie]');
+  if (!b) return;
+  const box = b.closest('[data-egds-cookie]');
+  const choice = b.dataset.cookie;
+  if (choice === 'hide') { box.hidden = true; return; }
+  const done = box.querySelector('.egds-cookie__done');
+  const msg = done.querySelector('[data-cookie-msg]');
+  msg.textContent = choice === 'accept' ? (box.dataset.accepted ?? msg.textContent) : (box.dataset.rejected ?? msg.textContent);
+  box.querySelector('.egds-cookie__ask').hidden = true;
+  done.hidden = false;
+  done.setAttribute('tabindex', '-1');
+  done.focus();
+});
+
+// page feedback: one answer, then thanks
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-egds-feedback] [data-answer]');
+  if (!b) return;
+  const box = b.closest('[data-egds-feedback]');
+  box.querySelector('.egds-feedback__ask').hidden = true;
+  const thanks = box.querySelector('.egds-feedback__thanks');
+  thanks.hidden = false;
+});
+
+// exit this page: replace the page (no Back), or Shift three times within 2 seconds
+function exitNow(link) {
+  if (inExplorer(link)) { link.querySelector('span').textContent = '…'; return; }
+  location.replace(link.dataset.exitTo || 'https://www.google.com');
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-egds-exit] a');
+  if (!a) return;
+  e.preventDefault();
+  exitNow(a);
+});
+let shifts = [];
+document.addEventListener('keyup', (e) => {
+  if (e.key !== 'Shift') return;
+  const link = document.querySelector('[data-egds-exit] a');
+  if (!link || inExplorer(link)) return;
+  const now = Date.now();
+  shifts = [...shifts.filter((t) => now - t < 2000), now];
+  if (shifts.length >= 3) exitNow(link);
+});
+
+// one-time code: Ethiopic digits and spaces are accepted; resend waits, then counts down again
+const ETH_DIGITS = { '፩': '1', '፪': '2', '፫': '3', '፬': '4', '፭': '5', '፮': '6', '፯': '7', '፰': '8', '፱': '9' };
+document.addEventListener('input', (e) => {
+  const i = e.target.closest('.egds-otp__input');
+  if (!i) return;
+  const v = i.value.replace(/[፩-፱]/g, (d) => ETH_DIGITS[d]).replace(/[\s-]/g, '').replace(/\D/g, '').slice(0, 6);
+  if (v !== i.value) i.value = v;
+});
+function otpCountdown(btn, seconds) {
+  const form = btn.closest('[data-egds-otp]');
+  const out = form.querySelector('[data-otp-wait]');
+  const tpl = out.dataset.tpl ?? out.textContent.replace(/\d+/, '{n}');
+  out.dataset.tpl = tpl;
+  btn.setAttribute('aria-disabled', 'true');
+  let n = seconds;
+  clearInterval(btn._t);
+  const tick = () => {
+    if (n <= 0) { clearInterval(btn._t); btn.removeAttribute('aria-disabled'); out.textContent = ''; return; }
+    if (n % 10 === 0 || n <= 5 || n === seconds) out.textContent = tpl.replace('{n}', n);
+    n--;
+  };
+  tick();
+  btn._t = setInterval(tick, 1000);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-otp-resend]');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  otpCountdown(b, 60);
+});
+for (const b of document.querySelectorAll('[data-otp-resend][data-wait]')) if (+b.dataset.wait && !inExplorer(b)) otpCountdown(b, +b.dataset.wait);
+
+// Ethiopian date picker: a calendar grid with full keyboard support
+function renderCal(cal, year, month, focusDay) {
+  const months = JSON.parse(cal.dataset.months);
+  const wd = JSON.parse(cal.dataset.wd);
+  const sel = cal.dataset.sel ? JSON.parse(cal.dataset.sel) : null;
+  const today = gregorianToEth(new Date());
+  const days = daysInEthMonth(year, month);
+  const lead = (ethToGregorian(year, month, 1).getUTCDay() + 6) % 7;
+  const tbody = cal.querySelector('tbody');
+  const rows = [];
+  let row = [];
+  for (let i = 0; i < lead; i++) row.push(document.createElement('td'));
+  for (let d = 1; d <= days; d++) {
+    const td = document.createElement('td');
+    const b = document.createElement('button');
+    const g = ethToGregorian(year, month, d);
+    b.type = 'button';
+    b.className = 'egds-cal__day';
+    b.dataset.day = d;
+    b.tabIndex = d === focusDay ? 0 : -1;
+    b.setAttribute('aria-label', `${wd[(lead + d - 1) % 7]} ${d} ${months[month - 1]} ${year}`);
+    if (today.year === year && today.month === month && today.day === d) b.classList.add('egds-cal__day--today');
+    if (sel && sel.year === year && sel.month === month && sel.day === d) b.setAttribute('aria-pressed', 'true');
+    b.innerHTML = `<span class="egds-cal__eth" aria-hidden="true">${d}</span><span class="egds-cal__greg" aria-hidden="true">${g.getUTCDate() === 1 || d === 1 ? `${MON[g.getUTCMonth()]} ${g.getUTCDate()}` : g.getUTCDate()}</span>`;
+    td.append(b);
+    row.push(td);
+    if (row.length === 7) { rows.push(row); row = []; }
+  }
+  if (row.length) { while (row.length < 7) row.push(document.createElement('td')); rows.push(row); }
+  tbody.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); tr.append(...r); return tr; }));
+  cal.dataset.year = year;
+  cal.dataset.month = month;
+  cal.querySelector('.egds-cal__title').textContent = `${months[month - 1]} ${year}`;
+}
+const moveMonth = (y, m, by) => { m += by; while (m < 1) { m += 13; y--; } while (m > 13) { m -= 13; y++; } return [y, m]; };
+function focusDay(cal, y, m, d) {
+  if (+cal.dataset.year !== y || +cal.dataset.month !== m) renderCal(cal, y, m, d);
+  const max = daysInEthMonth(y, m);
+  d = Math.min(d, max);
+  for (const b of cal.querySelectorAll('.egds-cal__day')) b.tabIndex = +b.dataset.day === d ? 0 : -1;
+  cal.querySelector(`.egds-cal__day[data-day="${d}"]`)?.focus();
+}
+function choose(cal, d) {
+  const y = +cal.dataset.year, m = +cal.dataset.month;
+  const months = JSON.parse(cal.dataset.months);
+  cal.dataset.sel = JSON.stringify({ year: y, month: m, day: d });
+  for (const b of cal.querySelectorAll('.egds-cal__day')) {
+    if (+b.dataset.day === d) b.setAttribute('aria-pressed', 'true');
+    else b.removeAttribute('aria-pressed');
+  }
+  const field = cal.closest('[data-egds-datepicker]');
+  if (!field) return;
+  field.querySelector('input').value = `${months[m - 1]} ${d} ${y}`;
+  const out = field.querySelector('.egds-datepicker__greg');
+  const label = out.dataset.label ?? (out.textContent.split(':')[0] || 'Gregorian date');
+  out.dataset.label = label;
+  out.innerHTML = `${label}: <b>${GREG.format(ethToGregorian(y, m, d))}</b>`;
+  closeCal(field);
+}
+function openCal(field) {
+  const pop = field.querySelector('.egds-datepicker__pop');
+  const btn = field.querySelector('.egds-datepicker__open');
+  pop.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  const cal = pop.querySelector('[data-egds-cal]');
+  const sel = cal.dataset.sel ? JSON.parse(cal.dataset.sel) : null;
+  const t = sel ?? gregorianToEth(new Date());
+  renderCal(cal, t.year, t.month, t.day);
+  focusDay(cal, t.year, t.month, t.day);
+}
+function closeCal(field) {
+  field.querySelector('.egds-datepicker__pop').hidden = true;
+  const btn = field.querySelector('.egds-datepicker__open');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.focus();
+}
+document.addEventListener('click', (e) => {
+  const open = e.target.closest('.egds-datepicker__open');
+  if (open) { const f = open.closest('[data-egds-datepicker]'); f.querySelector('.egds-datepicker__pop').hidden ? openCal(f) : closeCal(f); return; }
+  const cal = e.target.closest('[data-egds-cal]');
+  if (!cal) return;
+  const y = +cal.dataset.year, m = +cal.dataset.month;
+  const day = e.target.closest('.egds-cal__day');
+  if (day) return choose(cal, +day.dataset.day);
+  const act = e.target.closest('[data-cal]')?.dataset.cal;
+  if (act === 'prev' || act === 'next') { const [ny, nm] = moveMonth(y, m, act === 'prev' ? -1 : 1); renderCal(cal, ny, nm, 1); }
+  if (act === 'today') { const t = gregorianToEth(new Date()); focusDay(cal, t.year, t.month, t.day); }
+  if (act === 'close') { const f = cal.closest('[data-egds-datepicker]'); if (f) closeCal(f); }
+});
+document.addEventListener('keydown', (e) => {
+  const day = e.target.closest?.('.egds-cal__day');
+  const cal = e.target.closest?.('[data-egds-cal]');
+  if (!cal) return;
+  if (e.key === 'Escape') { const f = cal.closest('[data-egds-datepicker]'); if (f) { e.preventDefault(); closeCal(f); } return; }
+  if (!day) return;
+  let y = +cal.dataset.year, m = +cal.dataset.month, d = +day.dataset.day;
+  const max = daysInEthMonth(y, m);
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+  if (step) {
+    d += step;
+    if (d < 1) { [y, m] = moveMonth(y, m, -1); d += daysInEthMonth(y, m); }
+    else if (d > max) { d -= max; [y, m] = moveMonth(y, m, 1); }
+  } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+    [y, m] = moveMonth(y, m, e.key === 'PageUp' ? -1 : 1);
+  } else if (e.key === 'Home' || e.key === 'End') {
+    const col = (ethToGregorian(y, m, d).getUTCDay() + 6) % 7;
+    d = e.key === 'Home' ? d - col : d + (6 - col);
+    d = Math.max(1, Math.min(max, d));
+  } else return;
+  e.preventDefault();
+  focusDay(cal, y, m, d);
+});
+
+// location map: nothing is sent to the map provider until the reader asks
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-map-show]');
+  if (!b) return;
+  const box = b.closest('[data-egds-map]');
+  const frame = box.querySelector('.egds-map__frame');
+  const url = box.dataset.tokenUrl;
+  if (!url) {
+    const p = document.createElement('p');
+    p.className = 'egds-map__empty';
+    p.textContent = box.dataset.noToken ?? 'This preview has no Gebeta access token. On your service, the map loads here.';
+    frame.replaceChildren(p);
+    return;
+  }
+  // On a real service: fetch a short-lived token from your own server, then load the Gebeta Maps SDK.
+  const auth = await fetch(url, { credentials: 'same-origin' }).then((r) => r.json());
+  await new Promise((ok, fail) => {
+    const s = Object.assign(document.createElement('script'), { src: 'https://tiles.gebeta.app/static/v3/gebeta-maps.umd.js', onload: ok, onerror: fail });
+    document.head.append(s);
+  });
+  frame.classList.add('is-live');
+  frame.replaceChildren();
+  const map = new window.GebetaMaps({ auth });
+  map.init({ container: frame, center: [+box.dataset.lng, +box.dataset.lat], zoom: +box.dataset.zoom || 15 });
+});

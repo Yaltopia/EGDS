@@ -135,7 +135,8 @@ ${c.policy[k].map((r) => `<li>${inline(r)}</li>`).join('\n')}
 </div>
 <div class="cx-item__foot">
 <p>${c.source ? `Source: <a href="${REPO}/blob/main/${c.source}">${c.source}</a>` : `Reference markup only. <a href="${REPO}/issues/new?template=component_proposal.yml&amp;title=${encodeURIComponent(`RFC: ${c.name}`)}">Take part in the RFC</a>`} · <a href="${REPO}/issues/new?template=bug_report.yml&amp;title=${encodeURIComponent(`${c.name}: `)}">Report a problem</a></p>
-<p class="cx-ports">Available for: ${c.react ? '<span class="cx-port cx-port--on">React</span>' : ''}<span class="cx-port cx-port--on">HTML</span><a class="cx-port" href="${REPO}/issues?q=${encodeURIComponent(`is:issue label:php-port "PHP port: ${c.name}"`)}">PHP · planned</a></p>
+${c.credit ? `<p class="cx-credit">Credit: ${inline(c.credit)}</p>` : ''}
+<p class="cx-ports">Available for: ${c.react ? '<span class="cx-port cx-port--on">React</span>' : ''}<span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
 <p class="cx-pager">${prev ? `<a href="#c-${prev.id}" rel="prev">← ${prev.name}</a>` : '<span></span>'}${next ? `<a href="#c-${next.id}" rel="next">${next.name} →</a>` : ''}</p>
 </div>
 </section>`;
@@ -278,7 +279,7 @@ const WAYS = [
   { key: 'good-first', icon: '01', title: 'Fix a good first issue', who: 'Developers new to EGDS', time: '1–3 hours', body: 'Small, well-described tasks with a clear definition of done. A maintainer will guide your first pull request.', links: [['See good first issues', ISSUES('label:"good first issue"')]] },
   { key: 'translation', icon: 'አ', title: 'Review a language', who: 'Native speakers of Afaan Oromoo, Tigrinya, Somali, Afar or Amharic', time: '30 minutes', body: 'Read a page in your language and correct what sounds wrong. No Git needed: write corrections in the issue.', links: [['Translation issues', ISSUES('label:translation')], ['How translation works', '../translations/index.html']] },
   { key: 'a11y', icon: 'A', title: 'Test accessibility', who: 'Screen-reader users, testers, people with slow phones', time: '30 minutes', body: 'Use a component with a keyboard, a screen reader or on a slow network, and tell us where it fails.', links: [['Report an accessibility problem', `${REPO}/issues/new?template=accessibility.yml`]] },
-  { key: 'php', icon: 'php', title: 'Port a component to PHP', who: 'PHP, WordPress and Drupal developers', time: '1–2 days', body: 'Help ministries on PHP stacks use EGDS. One issue per component, each with its definition of done.', links: [['PHP port issues', ISSUES('label:php-port')], ['Read RFC 0001', `${REPO}/blob/main/docs/rfcs/0001-php-port.md`]] },
+  { key: 'php', icon: 'php', title: 'Share a starter template', who: 'Laravel, WordPress and Drupal developers', time: '1–2 days', body: 'The HTML works as it is in server templates. Share a Blade layout or a theme that uses it, so institutions start faster.', links: [['Help-wanted issues', ISSUES('label:"help wanted"')], ['Use EGDS in server templates', `${REPO}#laravel-php-and-other-server-templates`]] },
   { key: 'component', icon: '+', title: 'Propose a component', who: 'Designers, researchers, civil servants', time: 'Varies', body: 'Show the need with evidence from a real service. Accepted proposals become an RFC and a draft in the explorer.', links: [['Propose a component', `${REPO}/issues/new?template=component_proposal.yml`], ['Help wanted', ISSUES('label:"help wanted"')]] },
   { key: 'docs', icon: '¶', title: 'Improve the docs', who: 'Anyone who found something unclear', time: '15 minutes', body: 'Every page has an "Edit this page on GitHub" link. Fix a sentence, a broken example or a missing step.', links: [['Documentation issues', ISSUES('label:documentation')]] },
 ];
@@ -422,6 +423,7 @@ outputs.set(
   'site/vendor/egds/tokens.css',
   `${header}:root {\n${Object.entries(flat).map(([n, v]) => `  --egds-${n}: ${v};`).join('\n')}\n}\n`,
 );
+outputs.set('site/egds-calendar.js', `// Synced from scripts/site/calendar.mjs by scripts/site/build-components.mjs. Do not edit.\n${readFileSync(join(ROOT, 'scripts/site/calendar.mjs'), 'utf8')}`);
 outputs.set('site/vendor/egds/styles.css', header + readFileSync(join(ROOT, 'packages/react/src/styles.css'), 'utf8'));
 for (const { code } of LANGS) {
   const sub = (section, html) => outputs.set(`site/${code}/${section}/index.html`, applyChrome(html, code, { up: '../../', section }));
