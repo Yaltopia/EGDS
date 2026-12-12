@@ -1,0 +1,32 @@
+name: Translation or localisation issue
+description: Wrong, missing or awkward text in Amharic, Afaan Oromoo, Tigrinya, Somali, Afar or another language.
+labels: [i18n, needs-triage]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        [
+          Amharic (am),
+          Afaan Oromoo (om),
+          Tigrinya (ti),
+          Somali (so),
+          Afar (aa),
+          English (en),
+          Other,
+        ]
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text and location
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text and reasoning
+    validations:
+      required: true

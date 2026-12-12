@@ -1,0 +1,181 @@
+/* EGDS page CSS. Fonts are self-hosted (see egds.fonts.json and ATTRIBUTION.md). Font.et typefaces replace the
+   Ethiopic fallbacks below once their files are added. */
+@font-face { font-family: "Instrument Sans"; src: url(./fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; src: url(./fonts/instrument-sans-latin-ext-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EGDS Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "EGDS Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2) format("woff2"); font-weight: 500 700; font-display: swap;
+  unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "EGDS Ethiopic Display"; src: url(./fonts/abyssinica-sil-ethiopic-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+
+/* the palette and type as start.mjs printed them (brand: the client's own colours), Ethiopic added to each stack */
+:root {
+  --p-bg: #f6f3ec; --p-surface: #ece6da; --p-ink: #1d1a16; --p-muted: #67635e;
+  --p-accent: #078930; --p-accent-ink: #ffffff; --p-action: #078930; --p-action-ink: #ffffff;
+  --p-inv-bg: #1d1a16; --p-inv-surface: #292622; --p-inv-ink: #f6f3ec; --p-inv-muted: #9b9892;
+  --p-inv-accent: #078930; --p-inv-accent-ink: #ffffff; --p-inv-action: #078930; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", "EGDS Ethiopic", system-ui, sans-serif;
+  --font-text: "Instrument Sans", "EGDS Ethiopic", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "EGDS Ethiopic", "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+  /* the national colours, used only inside the tibeb edge of the banner component */
+  --eth-green: #078930; --eth-yellow: #fcdd09; --eth-red: #da121a;
+}
+
+/* Ethiopic script: no tight tracking (it has no capitals and its letters touch sooner), a little more leading */
+:lang(am), :lang(ti), :lang(gez) { letter-spacing: 0; }
+html:is([lang="am"], [lang="ti"]) :is(h1, h2, h3) { letter-spacing: -0.005em; line-height: 1.2; }
+html:is([lang="am"], [lang="ti"]) body { line-height: 1.7; }
+
+/* hero: the small card holds the release checks */
+.hero-note { width: 320px; left: var(--s-6); bottom: var(--s-6); }
+.hero-note > .ui { width: 100%; }
+
+/* app frame (sections-library.md, app-frame: the whole recipe) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.app > .app__pane > .ui-doc { padding: var(--s-6); }
+.app .ui-win__side { display: none; }
+.app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.muted-lead { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 52ch; }
+
+/* feature cards: one panel height for the group */
+#languages .panel { --p-h: 300px; }
+#contribute .panel { --p-h: 220px; }
+@media (max-width: 639px) { #languages .panel { --p-h: 170px; } #contribute .panel { --p-h: 170px; }  }
+
+/* language switcher component */
+.eg-langs { padding: 14px; font-size: 15px; }
+.eg-langs__head { display: flex; justify-content: space-between; padding: 0 8px 10px; color: var(--u-muted); font-size: 13px; }
+.eg-langs__now { color: var(--u-ink); font-weight: 500; }
+.eg-langs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.eg-langs li { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 10px; border-radius: 8px; }
+.eg-langs li.is-on { background: var(--u-tint); font-weight: 500; }
+.eg-langs li small { color: var(--u-muted); font: 13px var(--font-mono); }
+.eg-langs .eth { font-size: 16px; }
+
+/* Ethiopian date input component */
+.eg-date { padding: 18px; display: grid; gap: 14px; }
+.eg-date__label { font-weight: 500; font-size: 15px; }
+.eg-date__fields { display: grid; grid-template-columns: 64px 1fr 88px; gap: 8px; }
+.eg-date__fields span { display: grid; gap: 4px; }
+.eg-date__fields small { color: var(--u-muted); font-size: 13px; }
+.eg-date__fields b { display: flex; align-items: center; height: 44px; padding: 0 12px; border: 1px solid var(--u-border); border-radius: 8px; font-weight: 500; font-size: 16px; }
+.eg-date__out { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--u-fill); font-size: 14px; }
+.eg-date__out span:last-child { color: var(--u-muted); }
+.eg-date__switch { display: inline-flex; gap: 4px; font-size: 13px; }
+.eg-date__switch span { padding: 4px 10px; border-radius: 99px; color: var(--u-muted); }
+.eg-date__switch .is-on { background: var(--u-tint); color: var(--u-ink); font-weight: 500; }
+
+/* public-service banner component with its tibeb edge (the woven border of a habesha kemis) */
+.eg-banner { overflow: hidden; font-size: 14px; }
+.tibeb { height: 14px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Crect width='28' height='14' fill='%23078930'/%3E%3Cpath d='M0 7 7 0l7 7-7 7z' fill='%23fcdd09'/%3E%3Cpath d='M14 7l7-7 7 7-7 7z' fill='%23da121a'/%3E%3Cpath d='M4 7l3-3 3 3-3 3z' fill='%23078930'/%3E%3Cpath d='M18 7l3-3 3 3-3 3z' fill='%23fcdd09'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 14px; }
+.eg-banner__row { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--u-fill); }
+.eg-banner__row u { margin-left: auto; color: var(--p-action); text-underline-offset: 3px; }
+.eg-banner__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--p-action); flex: none; }
+.eg-banner__open { padding: 12px 14px; display: grid; gap: 6px; border-bottom: 1px solid var(--u-border); }
+.eg-banner__open p { margin: 0; color: var(--u-text-2); }
+.eg-banner__site { display: flex; align-items: center; gap: 10px; padding: 14px; font-weight: 500; }
+.eg-banner__site small { margin-left: auto; color: var(--u-muted); font-weight: 400; font-size: 13px; }
+.eg-banner__logo { width: 28px; height: 28px; border-radius: 8px; background: var(--u-fill-3); }
+
+/* the standard: rows on the dark band, the diagram in its frame */
+.std-rows { margin-top: var(--s-5); }
+.std-rows li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; }
+.std-rows .rows__value { white-space: normal; text-align: left; justify-self: start; }
+.std-frame .panel--tall { --p-h: 560px; height: var(--p-h); border-radius: var(--r-lg); }
+.std-frame .dg { height: 100%; }
+@media (max-width: 1023px) { .std-frame .panel--tall { --p-h: 380px; } }
+@media (max-width: 639px) { .std-rows li { grid-template-columns: 1fr; gap: 2px; } .std-frame .panel--tall { --p-h: 300px; } }
+
+/* type: the specimen (the page's one display-type moment) and the credits */
+.type-grid { margin-top: var(--s-7); }
+.type-specimen { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); display: grid; align-content: space-between; min-height: 460px; }
+.type-specimen p { margin: 0; color: var(--ink); }
+.type-specimen__big { font: 400 clamp(56px, 7vw, 112px)/1.1 "EGDS Ethiopic Display", "EGDS Ethiopic", serif; }
+.type-specimen__word { font: 500 clamp(36px, 4vw, 56px)/1.2 "EGDS Ethiopic", sans-serif; }
+.type-specimen__line { display: flex; flex-wrap: wrap; gap: var(--s-5); font-size: 16px; color: var(--muted) !important; }
+.font-rows li { display: grid; gap: 2px; }
+@media (max-width: 639px) { .type-specimen { min-height: 300px; padding: var(--s-5); } }
+
+/* contribute: the three small UIs */
+.eg-issue, .eg-pr, .eg-term { padding: 16px; font-size: 14px; display: grid; gap: 10px; }
+.eg-issue__title { font-weight: 500; font-size: 15px; }
+.eg-issue__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.eg-issue__tags span { padding: 2px 8px; border-radius: 99px; background: var(--u-fill-2); font-size: 13px; }
+.eg-issue p { margin: 0; color: var(--u-text-2); }
+.eg-term { font: 13px/1.6 var(--font-mono); background: #1d1a16; color: #f6f3ec; }
+.eg-term code { font: inherit; display: block; white-space: pre-wrap; }
+.eg-term .muted { color: #9b9892; }
+.eg-term__ok { color: #7ad69b; }
+.eg-pr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.eg-pr li::before { content: "✓"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: var(--u-tint); color: var(--p-action); font-size: 12px; }
+
+/* nav menu card */
+.menu-doc { position: absolute; left: 24px; top: 24px; right: -12px; display: grid; gap: 6px; padding: 14px; background: #fff; border-radius: 10px; font-size: 13px; color: #1d1a16; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); }
+.menu-doc b { font-weight: 500; font-size: 14px; }
+
+/* FAQ with the marquee row merged under it */
+.mq-row { margin-top: var(--s-8); font: var(--display-weight) clamp(24px, 2.4vw, 36px)/1.2 var(--font-display); color: var(--muted); }
+
+/* the close: the name set across the .wrap, with the country in Ethiopic after it */
+.close__eth { font-family: "EGDS Ethiopic", sans-serif; font-weight: 500; font-size: .42em; color: var(--p-action); letter-spacing: 0; }
+footer.closing > .wrap > * { min-width: 0; }
+.close__word { max-width: 100%; }
+.footer__disclaimer { margin: 0; max-width: 80ch; color: var(--muted); font-size: 14px; }
+
+/* the Markdown pages */
+.doc-page { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.prose { max-width: 72ch; }
+.prose h1 { font: var(--display-weight) clamp(32px, 4vw, 48px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-6); }
+.prose h2 { font: var(--display-weight) 28px/1.2 var(--font-display); margin: var(--s-8) 0 var(--s-4); }
+.prose h3 { font: 500 20px/1.3 var(--font-text); margin: var(--s-6) 0 var(--s-3); }
+.prose p, .prose li { font-size: 16px; line-height: 1.7; }
+.prose table { width: 100%; border-collapse: collapse; margin: var(--s-5) 0; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose pre { background: var(--surface); padding: var(--s-4); border-radius: var(--r-md); overflow-x: auto; }
+.prose code { font-family: var(--font-mono); font-size: .92em; }
+.prose a { color: var(--p-action); text-underline-offset: 3px; }
+.doc-page .footer__disclaimer { margin-top: var(--s-8); }
+
+/* phone: each section holds one screen (the disclaimer stays in the FAQ and the footer; the font credits and the
+   step pictures stay one tap away, on the attribution and contributing pages) */
+@media (max-width: 639px) {
+  .hero__proof { display: none; }
+  .font-rows { display: none; }
+  .type-specimen { min-height: 260px; }
+  .type-specimen__line { display: none; }
+  #contribute .card > .panel { display: none; }
+}
+
+/* the close: the name sized so the close, the directory and the independence notice share one screen */
+.close__word { font-size: clamp(56px, 8.4vw, 128px); line-height: 1; overflow: visible; }
+.closing__links .footer__col ul { columns: 1; }
+#contact .footer__col--langs ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); }
+@media (max-width: 639px) { #contact .footer__col--langs ul { grid-template-columns: 1fr; } }
+.hero h1 { hyphens: manual; }

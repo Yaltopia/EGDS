@@ -1,0 +1,46 @@
+{
+  "name": "ethiopian-gov-design-system",
+  "private": true,
+  "description": "Open-source design system for accessible, multilingual Ethiopian public digital services.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:headers": "node scripts/check-headers.mjs",
+    "check:dco": "node scripts/check-dco.mjs",
+    "check": "pnpm format:check && pnpm lint && pnpm check:headers && pnpm typecheck && pnpm test && pnpm build && pnpm check:licenses",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "commit-msg": "node scripts/check-dco.mjs --file \"$1\" && pnpm exec commitlint --edit \"$1\"",
+    "pre-commit": "pnpm exec prettier --check . && node scripts/check-headers.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

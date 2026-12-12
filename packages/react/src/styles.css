@@ -1,0 +1,100 @@
+/* SPDX-License-Identifier: MIT */
+/* Requires @egds/tokens/tokens.css to be loaded first. */
+
+.egds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--egds-space-2);
+  min-block-size: var(--egds-touch-target-min);
+  min-inline-size: var(--egds-touch-target-min);
+  padding: var(--egds-space-2) var(--egds-space-4);
+  border: var(--egds-border-width-thick) solid transparent;
+  border-radius: var(--egds-radius-md);
+  font-family: var(--egds-font-family-base);
+  font-size: var(--egds-font-size-md);
+  font-weight: var(--egds-font-weight-bold);
+  line-height: var(--egds-font-line-height-tight);
+  cursor: pointer;
+}
+.egds-button--primary {
+  background: var(--egds-color-action-primary);
+  color: var(--egds-color-action-primary-text);
+}
+.egds-button--primary:hover {
+  background: var(--egds-color-action-primary-hover);
+}
+.egds-button--secondary {
+  background: var(--egds-color-action-secondary);
+  color: var(--egds-color-action-secondary-text);
+  border-color: var(--egds-color-border);
+}
+.egds-button--danger {
+  background: var(--egds-color-danger);
+  color: var(--egds-color-danger-text);
+}
+.egds-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Shared high-visibility focus style: yellow fill + dark underline bar, visible on any background. */
+.egds-button:focus-visible,
+.egds-skip-link:focus-visible {
+  outline: var(--egds-border-width-focus) solid transparent; /* kept for Windows High Contrast */
+  background: var(--egds-color-focus);
+  color: var(--egds-color-focus-text);
+  box-shadow:
+    0 -2px var(--egds-color-focus),
+    0 4px var(--egds-color-focus-text);
+}
+
+.egds-skip-link {
+  position: absolute;
+  inset-inline-start: var(--egds-space-2);
+  inset-block-start: var(--egds-space-2);
+  padding: var(--egds-space-2) var(--egds-space-4);
+  font-family: var(--egds-font-family-base);
+  color: var(--egds-color-text);
+  transform: translateY(-200%);
+}
+.egds-skip-link:focus-visible {
+  transform: none;
+}
+
+.egds-alert {
+  padding: var(--egds-space-4);
+  border-inline-start: var(--egds-space-2) solid;
+  font-family: var(--egds-font-family-base);
+  line-height: var(--egds-font-line-height-base);
+  color: var(--egds-color-text);
+}
+.egds-alert__title {
+  margin: 0;
+  font-weight: var(--egds-font-weight-bold);
+}
+.egds-alert__body {
+  margin-block-start: var(--egds-space-2);
+}
+.egds-alert--info {
+  border-color: var(--egds-color-info);
+  background: var(--egds-color-info-surface);
+}
+.egds-alert--success {
+  border-color: var(--egds-color-success);
+  background: var(--egds-color-success-surface);
+}
+.egds-alert--warning {
+  border-color: var(--egds-color-warning);
+  background: var(--egds-color-warning-surface);
+}
+.egds-alert--error {
+  border-color: var(--egds-color-danger);
+  background: var(--egds-color-danger-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .egds-skip-link {
+    transition: transform 120ms ease-out;
+  }
+}

@@ -1,0 +1,169 @@
+# Contributing to the Ethiopian Government Design System
+
+Thank you for helping build better public digital services for Ethiopia. This document is the **contribution law** of the project. Every contribution — code, design, documentation, translation, research — is accepted only under these rules. Many of them are enforced automatically by CI and cannot be bypassed; the rest are enforced in review.
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+
+## Part 1 — The rules
+
+### Rule 1. Licensing of contributions
+
+1.1 All **code** (`packages/`, `scripts/`, config) is licensed under the [MIT License](LICENSES/MIT.txt).
+1.2 All **documentation, guidance and design assets** (`docs/`, `*.md`, design files) are licensed under [Creative Commons Attribution 4.0](LICENSES/CC-BY-4.0.txt).
+1.3 You keep the copyright to your contribution. You license it to everyone under the licences above (inbound = outbound). There is **no CLA**.
+1.4 You must not contribute anything you do not have the right to license this way: code copied from proprietary products, closed-source design kits, paid fonts or icons, or your employer's work without their permission.
+1.5 Code or assets from other open-source projects may be included only if their licence is on the allowlist (Rule 5) and their copyright notice is preserved in the file and listed in [NOTICE](NOTICE).
+
+### Rule 2. Developer Certificate of Origin (DCO) — _enforced by CI_
+
+2.1 Every commit must be signed off, certifying the [Developer Certificate of Origin 1.1](DCO):
+
+```
+Signed-off-by: Your Name <you@example.com>
+```
+
+2.2 Use `git commit -s`. The sign-off email must match the commit author email.
+2.3 Use your real name or a consistent, identifiable pseudonym. Anonymous contributions are not accepted.
+2.4 Fix missing sign-offs with `git commit --amend -s --no-edit` or `git rebase --signoff origin/main`.
+2.5 Pull requests with unsigned commits **cannot be merged** (`DCO` check).
+
+### Rule 3. Commit and pull request format — _enforced by CI_
+
+3.1 Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`.
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+Scopes: `tokens`, `react`, `docs`, `ci`, `deps`, `governance`, `a11y`, `i18n`, `release`, `repo`.
+3.2 A breaking change uses `!` (`feat(react)!: …`) and a `BREAKING CHANGE:` footer, and requires an accepted RFC (Rule 8).
+3.3 One logical change per pull request. PRs are **squash-merged**; the PR title becomes the commit on `main`.
+3.4 Every PR that changes a published package includes a [changeset](.changeset/README.md) (`pnpm changeset`).
+
+### Rule 4. Quality gates — _enforced by CI_
+
+A pull request is mergeable only when **all** of these pass:
+
+| Gate                | Command               | What it enforces                                                                          |
+| ------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
+| Formatting          | `pnpm format:check`   | Prettier style                                                                            |
+| Lint                | `pnpm lint`           | TypeScript strict rules, `jsx-a11y` strict, React hooks                                   |
+| Licence headers     | `pnpm check:headers`  | `SPDX-License-Identifier` in every source file                                            |
+| Types               | `pnpm typecheck`      | `strict` TypeScript, no implicit `any`                                                    |
+| Tests               | `pnpm test`           | Unit tests, **WCAG 2.2 AA contrast** of every token pair, **axe-core** on every component |
+| Build               | `pnpm build`          | Packages build cleanly                                                                    |
+| Dependency licences | `pnpm check:licenses` | Allowlist in Rule 5                                                                       |
+| Dependency review   | GitHub                | No known vulnerable (moderate+) or copyleft dependencies                                  |
+| CodeQL              | GitHub                | Static security analysis                                                                  |
+| DCO / PR title      | GitHub                | Rules 2 and 3                                                                             |
+
+Run everything locally with `pnpm check`. Git hooks (installed by `pnpm install`) check sign-off, commit format, formatting and headers before you push.
+
+### Rule 5. Dependencies
+
+5.1 Allowed licences: MIT, MIT-0, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD, Apache-2.0, CC0-1.0, CC-BY-4.0, Unlicense, BlueOak-1.0.0, OFL-1.1 (fonts only).
+5.2 **Forbidden** in any dependency: GPL, AGPL, LGPL, SSPL, BUSL, "Commons Clause", custom or missing licences. Government agencies and their vendors must be able to use the system without restriction.
+5.3 Exceptions (e.g. weak copyleft for **test-only** tools that are never redistributed) need an issue labelled `licence-exception`, approval from a majority of maintainers, and an entry with its reason in [`scripts/check-licenses.mjs`](scripts/check-licenses.mjs).
+5.4 Runtime dependencies of published packages must be kept to a minimum. Adding one needs maintainer approval in the PR. Explain why it can't be avoided, and give its size and maintenance status.
+5.5 The lockfile is committed. CI installs with `--frozen-lockfile`.
+
+### Rule 6. Accessibility is mandatory
+
+6.1 Every component and pattern must meet **WCAG 2.2 level AA**. Accessibility barriers are bugs and are prioritised above new features.
+6.2 Every component must have: full keyboard operation, a visible focus state using the shared focus tokens, correct semantics and ARIA (prefer native HTML), an axe-core test, and a 44×44px minimum target size.
+6.3 New colour pairings must be added to `packages/tokens/test/contrast.test.ts`. Tokens that fail contrast cannot be merged.
+6.4 UI changes need a manual test with at least one screen reader (NVDA, JAWS, VoiceOver or TalkBack), recorded in the PR.
+6.5 Information must not be conveyed by colour alone. Motion must respect `prefers-reduced-motion`.
+
+### Rule 7. Multilingual and local context
+
+7.1 Components must render correctly in **Ethiopic (Ge'ez) script** (Amharic, Tigrinya, and others) and in Latin script (Afaan Oromoo, Somali, Afar, English). Test with both.
+7.2 Components must not hard-code user-facing text. Every string is a prop with an English default that can be translated.
+7.3 Use logical CSS properties (`inline-start`, not `left`) and design for text expansion of up to 40%.
+7.4 Date components must support the **Ethiopian calendar** as well as the Gregorian calendar, as described in [docs/localisation.md](docs/localisation.md).
+7.5 Design for low-bandwidth networks and low-end Android devices: no large runtime dependencies, no web fonts required to render content, and pages must work before JavaScript loads where possible.
+
+### Rule 8. Significant changes need an RFC
+
+The following need an **accepted RFC** in [`docs/rfcs/`](docs/rfcs/) before implementation PRs are reviewed:
+
+- a new component or pattern;
+- a breaking change to any published API, token name or class name;
+- a change to governance, licensing or these contribution rules;
+- adding a new package.
+
+The process: copy `docs/rfcs/0000-template.md`, open a PR, then a **minimum 14-day** public comment period follows. Maintainers decide by lazy consensus. If there are objections, maintainers vote, as described in [GOVERNANCE.md](GOVERNANCE.md).
+
+### Rule 9. National symbols, branding and data
+
+9.1 Do **not** add the national emblem, coat of arms, ministry or agency logos, seals, or signatures. These are not ours to license. Services add their own official marks under their own authority.
+9.2 Flag-inspired colours are allowed as design tokens. They must not be used to imply that the design system or any example is an official government service.
+9.3 Examples, tests and screenshots must use **fictional data only**. Never include real names, Fayda/national ID numbers, phone numbers, TIN numbers, addresses or other personal data.
+9.4 Never commit secrets, tokens or credentials.
+
+### Rule 10. Review and merge
+
+10.1 `main` is protected. No direct pushes, no force pushes, and no merging your own PR.
+10.2 Every PR needs approval from **two maintainers who are not the author**. At least one of them must be an accessibility reviewer for changes to components or templates. A code owner for the affected paths must also approve ([CODEOWNERS](.github/CODEOWNERS)).
+10.3 Changes to user-facing strings also need approval from a **native-speaker language reviewer** for each language changed. Machine translations are never merged without that review.
+10.4 Changes to licensing, governance or these rules need a Steering Group vote, as described in [GOVERNANCE.md](GOVERNANCE.md).
+10.5 All CI gates are required status checks. All review conversations must be resolved.
+10.6 Reviewers respond within **5 working days**. Authors who don't respond for **30 days** may have their PR closed. They can reopen it at any time.
+
+### Rule 11. Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Never report them in public issues or PRs.
+
+### Rule 12. Consequences
+
+Contributions that break these rules will not be merged. Repeated or deliberate violations, such as falsified sign-offs or knowingly submitting unlicensed material, are handled as Code of Conduct violations. Unlicensed material is removed from history where possible.
+
+---
+
+## Part 2 — How to contribute
+
+### Setup
+
+Requirements: Node.js ≥ 22.12 (see `.nvmrc`) and pnpm 9 (`corepack enable`).
+
+```sh
+git clone https://github.com/Yaltopia/EGDS.git
+cd EGDS
+pnpm install        # also installs git hooks
+pnpm check          # run every gate
+```
+
+### Workflow
+
+1. **Find or open an issue.** For anything bigger than a small fix, agree on the approach in the issue first. For new components, see Rule 8.
+2. **Fork and branch:** `feat/react-date-input`, `fix/tokens-link-contrast`.
+3. **Make the change** with tests. Run `pnpm check`.
+4. **Add a changeset** if a published package changed: `pnpm changeset`.
+5. **Commit with sign-off:** `git commit -s -m "feat(react): add DateInput"`.
+6. **Open a PR** and complete every checklist item in the template.
+7. **Respond to review.** Push new commits rather than force-pushing during review.
+
+### Repository layout
+
+```
+packages/tokens   Design tokens → CSS custom properties + JS/TS
+packages/react    React components (+ styles.css)
+docs/             Principles, accessibility, localisation, ADRs, RFCs
+site/             Project website: static HTML in six languages
+scripts/          Enforcement scripts (DCO, licence headers, dependency licences)
+LICENSES/         Full licence texts
+```
+
+### Adding a component (after the RFC is accepted)
+
+```
+packages/react/src/components/Name/Name.tsx   SPDX header, all strings as props
+packages/react/src/styles.css                 .egds-name classes, tokens only — no raw colours
+packages/react/src/index.ts                   export
+packages/react/test/…test.tsx                 behaviour + keyboard + expectNoA11yViolations + Ethiopic text
+docs/components/name.md                       when to use / when not to use / accessibility notes
+```
+
+### Non-code contributions
+
+User research, service examples from Ethiopian agencies, translations, accessibility testing with real assistive-technology users, and design reviews are all valuable. Open an issue using the matching template.
+
+Questions? See [SUPPORT.md](SUPPORT.md).

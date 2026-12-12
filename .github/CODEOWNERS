@@ -1,0 +1,14 @@
+# Every change needs approval from a code owner (enforced by branch protection on `main`).
+# Replace these team handles once the teams exist in the Yaltopia GitHub organisation.
+
+*                               @Yaltopia/egds-maintainers
+/packages/tokens/               @Yaltopia/egds-maintainers @Yaltopia/egds-design
+/packages/react/                @Yaltopia/egds-maintainers @Yaltopia/egds-accessibility
+/docs/                          @Yaltopia/egds-maintainers
+/LICENSE                        @Yaltopia/egds-steering
+/LICENSES/                      @Yaltopia/egds-steering
+/GOVERNANCE.md                  @Yaltopia/egds-steering
+/CODE_OF_CONDUCT.md             @Yaltopia/egds-steering
+/CONTRIBUTING.md                @Yaltopia/egds-steering
+/scripts/check-licenses.mjs     @Yaltopia/egds-steering
+/.github/                       @Yaltopia/egds-maintainers

@@ -1,0 +1,31 @@
+name: Component or pattern proposal
+description: Propose a new component or pattern. Large or breaking proposals become an RFC.
+labels: [proposal, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User need
+      description: Which public service users need this, and what problem does it solve? Include evidence (research, service examples).
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Existing approaches
+      description: How do services solve this today? Prior art in other design systems (GOV.UK, USWDS, etc.)?
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Accessibility and localisation considerations
+      description: Keyboard, screen readers, Ethiopic script, Ethiopian calendar, low-bandwidth devices.
+    validations:
+      required: true
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Will you build it?
+      options:
+        - Yes, I will open the PR
+        - I can help with research or testing
+        - No, proposing only

@@ -1,0 +1,16 @@
+EGDS documentation and guidance
+
+Copyright (c) 2026 EGDS contributors
+
+The documentation, guidance and written content of this project (the files in
+content/ and the text of the website) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+licence, and indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested credit: "Based on the Ethiopian Government Design System (EGDS),
+an independent open-source project, CC BY 4.0."

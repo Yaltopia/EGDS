@@ -1,0 +1,30 @@
+name: Accessibility barrier
+description: A component or pattern is hard or impossible to use with a disability or assistive technology.
+labels: [accessibility, priority-high, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Accessibility barriers are treated as high-priority bugs. Thank you for reporting.
+  - type: input
+    id: component
+    attributes:
+      label: Component or page
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Describe the barrier
+      description: What were you trying to do and what stopped you?
+    validations:
+      required: true
+  - type: input
+    id: at
+    attributes:
+      label: Assistive technology, browser and device
+      placeholder: TalkBack on Android 15, Chrome
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criterion (if known)
+      placeholder: 2.4.7 Focus Visible

@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+pnpm-lock.yaml
+LICENSES
+LICENSE
+DCO
+CODE_OF_CONDUCT.md
+.changeset/*.md
+site

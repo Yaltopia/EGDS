@@ -1,0 +1,23 @@
+Ethiopian Government Design System (EGDS)
+Copyright (c) 2026 Ethiopian Government Design System contributors
+
+Code is licensed under the MIT License (LICENSES/MIT.txt).
+Documentation and design assets are licensed under CC BY 4.0 (LICENSES/CC-BY-4.0.txt).
+
+This is a community project. It is not an official product of the Government of Ethiopia
+and does not include the national emblem or any government agency marks.
+
+Third-party material included in this repository:
+  - CODE_OF_CONDUCT.md: Contributor Covenant 2.1, https://www.contributor-covenant.org,
+    licensed CC BY 4.0.
+  - DCO: Developer Certificate of Origin 1.1, (c) The Linux Foundation and its contributors,
+    redistributed verbatim.
+
+Website (site/):
+  - site/assets/: UI, layout and motion kit from taste-skill, (c) 2026 Leonxlnx,
+    MIT License (site/assets/LICENSE-taste-skill).
+  - site/fonts/: Noto Sans Ethiopic (c) The Noto Project Authors; Abyssinica SIL
+    (c) SIL Global; Instrument Sans (c) The Instrument Sans Project Authors.
+    All SIL Open Font License 1.1 (site/fonts/LICENSES/).
+
+Recommended (not bundled) font for packages: Noto Sans Ethiopic, (c) Google LLC, SIL Open Font License 1.1.
