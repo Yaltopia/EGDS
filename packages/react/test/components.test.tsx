@@ -16,12 +16,29 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('ignores clicks and announces itself as busy while loading', async () => {
+    const onClick = vi.fn();
+    render(
+      <Button loading onClick={onClick}>
+        ላክ / Send
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'ላክ / Send' });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).not.toBeDisabled(); // still focusable, so the focus isn't lost mid-submit
+    await userEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('has no axe violations in any variant', async () => {
     const { container } = render(
       <>
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="danger">Delete</Button>
+        <Button loading>Sending</Button>
+        <Button disabled>Unavailable</Button>
       </>,
     );
     await expectNoA11yViolations(container);
