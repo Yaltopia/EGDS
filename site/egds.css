@@ -472,3 +472,12 @@ button.nav__link { border: 0; background: none; font: inherit; font-size: 15px; 
   .eg-ver { height: 22px; font-size: 11px; }
 }
 @media (max-width: 389px) { .eg-ver { display: none; } }
+
+/* ---------- home hero: centred words, the template window rising out of the sand frame under them ---------- */
+.eg-hero h1 { max-width: 20ch; text-wrap: balance; }
+.eg-hero .hero__lead { max-width: 60ch; }
+.eg-hero .hero__proof { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.hero--centred .eg-hero__window > .ly-piece { width: min(1040px, calc(100% - 2 * var(--s-7))); }
+.eg-hero__window .ui-win { box-shadow: 0 24px 60px -24px rgb(29 26 22 / .35), 0 0 0 1px rgb(29 26 22 / .06); }
+@media (max-width: 639px) { .hero--centred .eg-hero__window > .ly-piece { width: calc(100% - 2 * var(--s-4)); } }
+.hero--centred .eg-hero__window > .ly-piece > .ui-win { width: 100%; max-width: none; }
