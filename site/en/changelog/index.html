@@ -161,6 +161,8 @@ The pages are generated from <code>scripts/site/registry.mjs</code> with <code>p
 </li><li>
 <strong>Repository links:</strong> links to <a href="https://github.com/Yaltopia/EGDS">github.com/Yaltopia/EGDS</a> in the header, the footer and every documentation page.
 </li><li>
+<strong>GitHub star count:</strong> shown next to the GitHub link in the menu and on documentation pages. It reads &quot;Star&quot; until the first star. The count is fetched at deploy time into <code>site/stars.json</code> by <code>scripts/site/update-stars.mjs</code>, so visitors' browsers never contact GitHub.
+</li><li>
 <strong>Self-hosted fonts:</strong> Noto Sans Ethiopic, Abyssinica SIL and Instrument Sans, all under the SIL Open Font License 1.1. No third-party font requests are made.
 </li></ul>
 <h3 id="added-hosting">Added: hosting</h3>
@@ -204,4 +206,4 @@ The security page lists the placeholder contact <code>security@egds.example</cod
 </li><li>
 Decorative screenshots in the home-page hero contain small text below 4.5:1 contrast. They are pictures with a text alternative, not readable content.
 </li></ul>
-</article></div></main><!--$--><!--/$--><script type="module" src="../../assets/system.js"></script><script type="module" src="../../assets/motion/motion.js"></script><script type="module" src="../../assets/layout/layout.js"></script></body></html>
+</article></div></main><!--$--><!--/$--><script type="module" src="../../assets/system.js"></script><script type="module" src="../../assets/motion/motion.js"></script><script type="module" src="../../assets/layout/layout.js"></script><script type="module" src="../../egds-stars.js"></script></body></html>

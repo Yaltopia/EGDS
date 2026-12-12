@@ -65,6 +65,14 @@ Then go to **Settings → Environments → production** and add yourself as a re
 curl -sI https://egds.yaltopia.com/en/ | grep -iE 'HTTP/|content-security-policy|strict-transport'
 ```
 
+## GitHub star count
+
+The site shows the repository's star count from `site/stars.json`. The deploy workflow refreshes that file before each deploy. When deploying by hand, run this first:
+
+```sh
+node scripts/site/update-stars.mjs
+```
+
 ## Local preview
 
 ```sh
