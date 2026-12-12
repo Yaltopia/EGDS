@@ -253,6 +253,7 @@ ${[
     preview: (t) => `<div class="cx-skip-demo">
   <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">${t.skip}</a>
   <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+  <p id="cx-main-demo" class="cx-note" tabindex="-1">Main content starts here.</p>
 </div>`,
     react: (t) => `import { SkipLink } from '@egds/react';
 

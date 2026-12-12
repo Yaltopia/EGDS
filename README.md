@@ -30,6 +30,15 @@ import { Button } from '@egds/react';
 - **Component explorer:** `/<lang>/components/` gives a live preview, HTML and React code, a preview-language switch and the **usage policy** for every component. It is generated from [`scripts/site/registry.mjs`](scripts/site/registry.mjs). Add a component there and run `pnpm site:build`. CI fails if the pages are stale or a component has no usage policy.
 - **Local preview:** run `pnpm site:dev`.
 
+## Contributing
+
+Contributions are welcome from developers, designers, translators, accessibility testers and civil servants.
+
+- **Start here:** the [contribute page](https://egds.yaltopia.com/en/contribute/) explains the ways to help and walks you through your first pull request in 5 steps.
+- **Starter issues:** [good first issues](https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22help+wanted%22). Native speakers are especially needed for [language reviews](https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3Atranslation).
+- **No setup:** [open in GitHub Codespaces](https://codespaces.new/Yaltopia/EGDS?quickstart=1).
+- **Rules:** [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in [Discussions](https://github.com/Yaltopia/EGDS/discussions).
+
 ## Changelog
 
 Every notable change is recorded in [CHANGELOG.md](CHANGELOG.md). The same file is also published at <https://egds.yaltopia.com/en/changelog/>. Each package also gets its own changelog from Changesets when it is released.

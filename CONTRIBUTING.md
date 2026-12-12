@@ -4,6 +4,24 @@ Thank you for helping build better public digital services for Ethiopia. This do
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+## New here? Start in 10 minutes
+
+You don't have to read all 12 rules before your first contribution. Most of them are checked automatically, and reviewers will help you with the rest.
+
+1. **Pick something small.** Issues labelled [`good first issue`](https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22good+first+issue%22) are scoped for newcomers. Issues labelled [`help wanted`](https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22help+wanted%22) are bigger. Comment on the issue to say you're taking it.
+2. **Open a ready-made environment.** On the repository page, choose **Code → Codespaces → Create codespace on main**. The dev container installs everything and opens the site preview. Or set it up locally (see [Setup](#setup)).
+3. **Make the change, then run `pnpm check`.**
+4. **Commit with `git commit -s`.** The `-s` adds the sign-off line that Rule 2 requires.
+5. **Open a pull request.** The template lists what reviewers look for. Draft pull requests are welcome if you want early feedback.
+
+You don't write code? You can still:
+
+- **Review a language:** see [docs/translations.md](docs/translations.md).
+- **Test with a screen reader, a keyboard or a slow phone:** report what you find with the **Accessibility** issue form.
+- **Send examples of real Ethiopian public-service pages:** what works and what doesn't.
+
+Every merged contributor is credited on the website's attribution page.
+
 ---
 
 ## Part 1 — The rules
@@ -149,8 +167,23 @@ packages/react    React components (+ styles.css)
 docs/             Principles, accessibility, localisation, ADRs, RFCs
 site/             Project website: static HTML in six languages
 scripts/          Enforcement scripts (DCO, licence headers, dependency licences)
+scripts/site/     Site build: component registry, explorer, Markdown pages, link check
+.devcontainer/    Ready-made environment for GitHub Codespaces and VS Code
 LICENSES/         Full licence texts
 ```
+
+### Working on the website
+
+The site in `site/` is static HTML, so you can preview it without building anything: run `pnpm site:dev` and open <http://localhost:3000>.
+
+| To change                                                                          | Edit                                                                             |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A component in the explorer (preview, code, usage policy)                          | `scripts/site/registry.mjs`, then `pnpm site:build`                              |
+| Contributing, governance, security, code of conduct, translations, changelog pages | The Markdown file (this file, `GOVERNANCE.md` and so on), then `pnpm site:build` |
+| A home page, in any language                                                       | `site/<lang>/index.html`                                                         |
+| Site styles and interactive cards                                                  | `site/egds.css`, `site/egds-site.js`, `site/components.css`                      |
+
+Every page has an **Edit this page on GitHub** link that goes to the right file. CI fails if the generated pages are stale or if a link is broken.
 
 ### Adding a component (after the RFC is accepted)
 
@@ -160,6 +193,7 @@ packages/react/src/styles.css                 .egds-name classes, tokens only �
 packages/react/src/index.ts                   export
 packages/react/test/…test.tsx                 behaviour + keyboard + expectNoA11yViolations + Ethiopic text
 docs/components/name.md                       when to use / when not to use / accessibility notes
+scripts/site/registry.mjs                     explorer entry with preview, code and usage policy
 ```
 
 ### Non-code contributions

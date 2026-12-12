@@ -2,7 +2,7 @@
 /**
  * Builds the component explorer, site/<lang>/components/index.html, from scripts/site/registry.mjs,
  * and syncs the real package CSS into site/vendor/egds/ so previews use exactly what ships.
- * Also renders CHANGELOG.md as site/<lang>/changelog/index.html.
+ * Also renders the documentation pages (CONTRIBUTING.md, CHANGELOG.md, …) and the contribute hub for every language.
  *
  *   node scripts/site/build-components.mjs           write the pages
  *   node scripts/site/build-components.mjs --check   fail if any page is missing or stale (CI)
@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
+import { Marked, Renderer } from 'marked';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = join(ROOT, 'site');
@@ -181,85 +182,142 @@ function page(lang) {
   );
 }
 
-// ---------------------------------------------------------------- changelog page, rendered from CHANGELOG.md
-const CHANGELOG_LABEL = { en: 'Changelog', am: 'የለውጥ መዝገብ', om: 'Galmee jijjiiramaa', ti: 'መዝገብ ለውጥታት', so: 'Diiwaanka isbeddelka', aa: 'Changelog' };
+// ---------------------------------------------------------------- documentation pages, rendered from the repository's Markdown
+// The Markdown file is the single source: the site page can't drift from it, and "Edit this page" opens it on GitHub.
+const LABELS = {
+  changelog: { en: 'Changelog', am: 'የለውጥ መዝገብ', om: 'Galmee jijjiiramaa', ti: 'መዝገብ ለውጥታት', so: 'Diiwaanka isbeddelka', aa: 'Changelog' },
+  contribute: { en: 'Contribute', am: 'ይሳተፉ', om: 'Gumaachi', ti: 'ኣበርክት', so: 'Ka qayb qaado', aa: 'Contribute' },
+};
+const DOCS = [
+  { page: 'contributing', file: 'CONTRIBUTING.md' },
+  { page: 'code-of-conduct', file: 'CODE_OF_CONDUCT.md' },
+  { page: 'governance', file: 'GOVERNANCE.md' },
+  { page: 'security', file: 'SECURITY.md' },
+  { page: 'translations', file: 'docs/translations.md' },
+  { page: 'changelog', file: 'CHANGELOG.md', title: (lang) => LABELS.changelog[lang] },
+];
+const PAGE_OF = Object.fromEntries(DOCS.map((d) => [d.file, d.page]));
+const langAttr = (lang) => (lang === 'en' || lang === 'aa' ? '' : ` lang="${lang}"`);
 
-/** A small Markdown renderer for the subset CHANGELOG.md uses: headings, nested lists, paragraphs, links, bold, italic, code. */
-function markdown(md) {
-  const refs = {};
-  md = md.replace(/^\[([^\]]+)\]:\s*(\S+)\s*$/gm, (_, k, u) => ((refs[k.toLowerCase()] = u), ''));
-  const url = (u) => (/^(https?:|mailto:|#)/.test(u) ? u : `${REPO}/blob/main/${u.replace(/^\.\//, '')}`);
-  const span = (t) =>
-    esc(t)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, x, u) => `<a href="${url(u.replace(/&amp;/g, '&'))}">${x}</a>`)
-      .replace(/\[([^\]]+)\](?!\()/g, (m, x) => (refs[x.toLowerCase()] ? `<a href="${refs[x.toLowerCase()]}">${x}</a>` : m))
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[\s(])_([^_]+)_(?=[\s).,:;]|$)/g, '$1<em>$2</em>');
-  const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const out = [];
-  const stack = []; // open list depths
-  let para = [];
-  const flushPara = () => {
-    if (!para.length) return;
-    out.push(`<p>${span(para.join(' '))}</p>`);
-    para = [];
-  };
-  const closeLists = (depth = -1) => {
-    while (stack.length && stack.at(-1) > depth) {
-      out.push('</li></ul>');
-      stack.pop();
-    }
-  };
-  for (const line of md.split('\n')) {
-    const h = line.match(/^(#{1,3})\s+(.*)$/);
-    const li = line.match(/^(\s*)-\s+(.*)$/);
-    if (h) {
-      flushPara();
-      closeLists();
-      const lvl = h[1].length;
-      const text = span(h[2]);
-      out.push(lvl === 1 ? '' : `<h${lvl} id="${slug(h[2])}">${text}</h${lvl}>`);
-    } else if (li) {
-      flushPara();
-      const d = li[1].length;
-      if (!stack.length || d > stack.at(-1)) {
-        out.push('<ul><li>');
-        stack.push(d);
-      } else {
-        closeLists(d);
-        out.push('</li><li>');
-      }
-      out.push(span(li[2]));
-    } else if (/^\s+\S/.test(line) && stack.length) out.push(' ' + span(line.trim()));
-    else if (!line.trim()) flushPara();
-    else {
-      closeLists();
-      para.push(line.trim());
-    }
-  }
-  flushPara();
-  closeLists();
-  return out.join('\n');
+/** Repository-relative link in a Markdown file → site page when one exists, else the file on GitHub. */
+function docHref(href, fromFile) {
+  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  const [path, hash = ''] = href.split('#');
+  const target = join(dirname(fromFile), path).replace(/\\/g, '/');
+  if (PAGE_OF[target]) return `../${PAGE_OF[target]}/index.html${hash ? `#${hash}` : ''}`;
+  return `${REPO}/${/\.[a-z]+$/i.test(target) ? 'blob' : 'tree'}/main/${target}${hash ? `#${hash}` : ''}`;
 }
 
-function changelogPage(lang) {
+function renderMarkdown(md, fromFile) {
+  const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  const m = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const text = this.parser.parseInline(tokens);
+        return `<h${depth} id="${slug(text)}">${text}</h${depth}>\n`;
+      },
+      link({ href, title, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        return `<a href="${esc(docHref(href, fromFile))}"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
+      },
+      table(token) {
+        return `<div class="doc-table" tabindex="0" role="region" aria-label="Table">${Renderer.prototype.table.call(this, token)}</div>`;
+      },
+      code(token) {
+        return Renderer.prototype.code.call(this, token).replace('<pre>', '<pre tabindex="0">');
+      },
+    },
+  });
+  return m.parse(md);
+}
+
+function shell(lang, title, description) {
   const tpl = readFileSync(join(SITE, lang, 'attribution', 'index.html'), 'utf8');
-  const head = tpl.slice(0, tpl.indexOf('<main'));
-  const tail = tpl.slice(tpl.indexOf('</main>') + '</main>'.length);
-  const label = CHANGELOG_LABEL[lang];
-  const md = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
-  const h1 = lang === 'en' || lang === 'aa' ? '' : ` lang="${lang}"`;
-  return (
-    head
-      .replace(/<title>[^<]*<\/title>/, `<title>${label}: EGDS</title>`)
-      .replace(/<meta name="description" content="[^"]*"\/>/, '<meta name="description" content="Every notable change to the Ethiopian Government Design System, newest first."/>') +
-    `<main id="top" class="doc-page"><div class="wrap"><article class="prose changelog" lang="en"><h1${h1}>${label}</h1>
-<p class="changelog__src">Rendered from <a href="${REPO}/blob/main/CHANGELOG.md">CHANGELOG.md</a> in <a href="${REPO}">github.com/Yaltopia/EGDS</a>. Release history: <a href="${REPO}/releases">GitHub releases</a>.</p>
-${markdown(md.slice(md.indexOf('\n')))}
-</article></div></main>` +
-    tail
-  );
+  const head = tpl
+    .slice(0, tpl.indexOf('<main'))
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}: EGDS</title>`)
+    .replace(/<meta name="description" content="[^"]*"\/>/, `<meta name="description" content="${esc(description)}"/>`);
+  return { head, tail: tpl.slice(tpl.indexOf('</main>') + '</main>'.length) };
+}
+
+const editBar = (file) =>
+  `<p class="doc-edit"><a href="${REPO}/edit/main/${file}">Edit this page on GitHub</a><a href="${REPO}/issues/new?template=bug_report.yml&amp;title=${encodeURIComponent(`Docs: ${file}: `)}">Report a problem with this page</a><span>Source: <a href="${REPO}/blob/main/${file}"><code>${file}</code></a></span></p>`;
+
+function docPage(lang, { file, title }) {
+  const md = readFileSync(join(ROOT, file), 'utf8');
+  let html = renderMarkdown(md, file);
+  const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1]?.replace(/<[^>]+>/g, '') ?? file;
+  const shown = title ? title(lang) : h1;
+  html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>\n?/, '');
+  const { head, tail } = shell(lang, shown, `${h1}: Ethiopian Government Design System.`);
+  const note = lang === 'en' || lang === 'aa' ? '' : `<p class="doc-note">This page is in English. <a href="../translations/index.html">Help translate EGDS</a>.</p>`;
+  return `${head}<main id="top" class="doc-page"><div class="wrap"><article class="prose doc-md${file === 'CHANGELOG.md' ? ' changelog' : ''}" lang="en"><h1${title ? langAttr(lang) : ''}>${shown}</h1>
+${note}${html}${editBar(file)}</article></div></main>${tail}`;
+}
+
+// ---------------------------------------------------------------- contribute hub
+const ISSUES = (q) => `${REPO}/issues?q=${encodeURIComponent(`is:open ${q}`)}`;
+const WAYS = [
+  { key: 'good-first', icon: '01', title: 'Fix a good first issue', who: 'Developers new to EGDS', time: '1–3 hours', body: 'Small, well-described tasks with a clear definition of done. A maintainer will guide your first pull request.', links: [['See good first issues', ISSUES('label:"good first issue"')]] },
+  { key: 'translation', icon: 'አ', title: 'Review a language', who: 'Native speakers of Afaan Oromoo, Tigrinya, Somali, Afar or Amharic', time: '30 minutes', body: 'Read a page in your language and correct what sounds wrong. No Git needed: write corrections in the issue.', links: [['Translation issues', ISSUES('label:translation')], ['How translation works', '../translations/index.html']] },
+  { key: 'a11y', icon: 'A', title: 'Test accessibility', who: 'Screen-reader users, testers, people with slow phones', time: '30 minutes', body: 'Use a component with a keyboard, a screen reader or on a slow network, and tell us where it fails.', links: [['Report an accessibility problem', `${REPO}/issues/new?template=accessibility.yml`]] },
+  { key: 'php', icon: 'php', title: 'Port a component to PHP', who: 'PHP, WordPress and Drupal developers', time: '1–2 days', body: 'Help ministries on PHP stacks use EGDS. One issue per component, each with its definition of done.', links: [['PHP port issues', ISSUES('label:php-port')], ['Read RFC 0001', `${REPO}/blob/main/docs/rfcs/0001-php-port.md`]] },
+  { key: 'component', icon: '+', title: 'Propose a component', who: 'Designers, researchers, civil servants', time: 'Varies', body: 'Show the need with evidence from a real service. Accepted proposals become an RFC and a draft in the explorer.', links: [['Propose a component', `${REPO}/issues/new?template=component_proposal.yml`], ['Help wanted', ISSUES('label:"help wanted"')]] },
+  { key: 'docs', icon: '¶', title: 'Improve the docs', who: 'Anyone who found something unclear', time: '15 minutes', body: 'Every page has an "Edit this page on GitHub" link. Fix a sentence, a broken example or a missing step.', links: [['Documentation issues', ISSUES('label:documentation')]] },
+];
+
+function contributePage(lang) {
+  const title = LABELS.contribute[lang];
+  const { head, tail } = shell(lang, title, 'How to contribute to the Ethiopian Government Design System: good first issues, translation, accessibility testing, PHP ports and docs.');
+  const stat = (k, label, href) => `<a class="ct-stat" href="${href}" data-community="${k}"><span class="ct-stat__n" aria-hidden="true">–</span><span class="ct-stat__l">${label}</span></a>`;
+  const ways = WAYS.map(
+    (w) => `<li class="ct-way" id="way-${w.key}"><span class="ct-way__icon" aria-hidden="true">${w.icon}</span><h3>${w.title}</h3><p>${w.body}</p>
+<dl class="ct-way__meta"><div><dt>For</dt><dd>${w.who}</dd></div><div><dt>Time</dt><dd>${w.time}</dd></div></dl>
+<p class="ct-way__links">${w.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</p></li>`,
+  ).join('\n');
+  const step = (n, t, body) => `<li><span class="ct-step__n" aria-hidden="true">${n}</span><div><h3>${t}</h3>${body}</div></li>`;
+  return `${head}<main id="top" class="doc-page ct"><div class="wrap">
+<header class="ct-hero"><p class="ct-eyebrow" lang="en">Open source · MIT and CC BY 4.0</p><h1${langAttr(lang)}>${title}</h1>
+<p class="ct-lede" lang="en">Help build public websites that work for everyone in Ethiopia, in every working language, on every phone. Designers, developers, translators, testers and civil servants are all welcome.</p>
+<p class="ct-cta"><a class="btn btn--primary" href="${ISSUES('label:"good first issue"')}">Find a first issue</a><a class="btn btn--secondary" href="https://codespaces.new/Yaltopia/EGDS?quickstart=1">Open in Codespaces</a></p></header>
+
+<section class="ct-stats" aria-label="Project activity" lang="en">
+${stat('goodFirstIssues', 'good first issues', ISSUES('label:"good first issue"'))}
+${stat('helpWanted', 'help wanted', ISSUES('label:"help wanted"'))}
+${stat('openIssues', 'open issues', ISSUES('is:issue'))}
+${stat('contributors', 'contributors', `${REPO}/graphs/contributors`)}
+${stat('stars', 'stars', REPO)}
+</section>
+
+<section lang="en" aria-labelledby="ct-ways"><h2 id="ct-ways">Pick how you want to help</h2>
+<ul class="ct-ways">
+${ways}
+</ul></section>
+
+<section lang="en" aria-labelledby="ct-first"><h2 id="ct-first">Your first pull request in 5 steps</h2>
+<ol class="ct-steps">
+${step(1, 'Claim an issue', '<p>Comment "I would like to work on this" so nobody duplicates your work. Ask questions in the issue; there are no silly ones.</p>')}
+${step(2, 'Open the project', `<p>No setup: <a href="https://codespaces.new/Yaltopia/EGDS?quickstart=1">open a codespace</a>, and the dev container installs everything. Or run it locally with Node 22 and pnpm:</p><pre tabindex="0"><code>git clone https://github.com/Yaltopia/EGDS.git
+cd EGDS
+corepack enable
+pnpm install
+pnpm site:dev     # the site at http://localhost:3000</code></pre>`)}
+${step(3, 'Make the change', '<p>Keep it small and focused. Run every check before you push:</p><pre tabindex="0"><code>pnpm check</code></pre>')}
+${step(4, 'Commit with your sign-off', '<p>The <code>-s</code> adds a <a href="../contributing/index.html#rule-2-developer-certificate-of-origin-dco-enforced-by-ci">Developer Certificate of Origin</a> line. Titles follow Conventional Commits.</p><pre tabindex="0"><code>git commit -s -m "fix(react): keep the focus ring on Alert links"</code></pre>')}
+${step(5, 'Open a pull request', `<p>The template lists what reviewers check: accessibility, language and the 200 KB budget. A draft pull request is fine if you want feedback early. Reviews start within a few working days.</p><p><a href="${REPO}/compare">Open a pull request</a></p>`)}
+</ol></section>
+
+<section lang="en" aria-labelledby="ct-more" class="ct-more"><h2 id="ct-more">Good to know</h2>
+<ul>
+<li><strong>Credit:</strong> every merged contributor is listed on the <a href="../attribution/index.html">attribution page</a>.</li>
+<li><strong>Rules:</strong> the full <a href="../contributing/index.html">contribution rules</a> and the <a href="../code-of-conduct/index.html">code of conduct</a>. Most rules are checked automatically.</li>
+<li><strong>Questions:</strong> ask in <a href="${REPO}/discussions">GitHub Discussions</a>.</li>
+<li><strong>Security problems:</strong> never in a public issue. See the <a href="../security/index.html">security policy</a>.</li>
+<li><strong>Decisions:</strong> how maintainers and the Steering Group decide, and how to become a maintainer, are in <a href="../governance/index.html">governance</a>.</li>
+</ul>
+<p class="doc-edit"><a href="${REPO}/edit/main/scripts/site/build-components.mjs">Edit this page on GitHub</a></p>
+</section>
+</div></main>${tail}`;
 }
 
 // ---------------------------------------------------------------- outputs
@@ -273,7 +331,8 @@ outputs.set(
 outputs.set('site/vendor/egds/styles.css', header + readFileSync(join(ROOT, 'packages/react/src/styles.css'), 'utf8'));
 for (const { code } of LANGS) {
   outputs.set(`site/${code}/components/index.html`, page(code));
-  outputs.set(`site/${code}/changelog/index.html`, changelogPage(code));
+  for (const d of DOCS) outputs.set(`site/${code}/${d.page}/index.html`, docPage(code, d));
+  outputs.set(`site/${code}/contribute/index.html`, contributePage(code));
 }
 
 let stale = 0;

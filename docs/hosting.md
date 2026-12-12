@@ -67,10 +67,10 @@ curl -sI https://egds.yaltopia.com/en/ | grep -iE 'HTTP/|content-security-policy
 
 ## GitHub star count
 
-The site shows the repository's star count from `site/stars.json`. The deploy workflow refreshes that file before each deploy. When deploying by hand, run this first:
+The site shows the repository's star count from `site/community.json`. The deploy workflow refreshes that file before each deploy. When deploying by hand, run this first:
 
 ```sh
-node scripts/site/update-stars.mjs
+node scripts/site/update-community.mjs
 ```
 
 ## Local preview
