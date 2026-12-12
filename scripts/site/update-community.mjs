@@ -5,6 +5,7 @@
  * Run before each deploy. On a network or rate-limit error it keeps the previous file and exits 0.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { get as httpsGet } from 'node:https';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,10 +14,28 @@ const REPO = process.env.EGDS_REPO ?? 'Yaltopia/EGDS';
 const headers = { accept: 'application/vnd.github+json', 'user-agent': 'egds-site-build' };
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-async function get(path) {
-  const res = await fetch(`https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`GitHub API ${res.status} for ${path}`);
-  return res.json();
+// node:https over IPv4 first, not fetch: on some machines (WSL among them) IPv6 DNS fails and
+// fetch times out, while an IPv4 request to GitHub works. Any other failure retries on either family.
+const get = (path) => request(path, 4).catch(() => request(path, 0));
+
+function request(path, family) {
+  return new Promise((resolve, reject) => {
+    const req = httpsGet({ host: 'api.github.com', path, headers, family, timeout: 15000 }, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => (body += chunk));
+      res.on('end', () => {
+        if (res.statusCode !== 200) return reject(new Error(`GitHub API ${res.statusCode} for ${path}`));
+        try {
+          resolve(JSON.parse(body));
+        } catch (e) {
+          reject(e);
+        }
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error(`timed out for ${path}`)));
+    req.on('error', reject);
+  });
 }
 const count = async (q) => (await get(`/search/issues?per_page=1&q=${encodeURIComponent(`repo:${REPO} is:issue is:open ${q}`)}`)).total_count;
 
