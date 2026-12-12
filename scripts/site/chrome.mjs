@@ -69,6 +69,10 @@ const GH = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" f
 const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const BARS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>';
 export const GH_ICON = GH;
+const GLOBE = '<svg class="eg-globe" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c1.8 1.9 2.6 4 2.6 6.4S9.8 12.5 8 14.4C6.2 12.5 5.4 10.4 5.4 8S6.2 3.5 8 1.6z"/></svg>';
+const CHECK = '<svg class="eg-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+/** The release shown beside the logo. */
+export const VERSION = '0.1';
 const GFI = `${REPO}/issues?q=${encodeURIComponent('is:open label:"good first issue"')}`;
 export const ZIP = `${REPO}/archive/refs/heads/main.zip`;
 
@@ -108,25 +112,21 @@ export function nav(lang, { up, home = false, current = null }) {
 <a class="menu-card span-3" href="${l.page('accessibility-proposal')}"><div class="panel"><div class="menu-doc" aria-hidden="true"><b>${en(lang, 'Draft directive')}</b><span>${en(lang, 'Article 3. Technical standard')}</span><span>${en(lang, 'WCAG 2.2 Level AA for every public website and app.')}</span></div></div><span class="t-card">${en(lang, 'Accessibility proposal')}</span><span class="t-small muted">${en(lang, 'A suggested rule, open for comment')}</span></a>
 </div></div>`;
 
+  const here = LANG_NAMES.find(([code]) => code === lang) ?? LANG_NAMES[0];
   const langLink = ([code, name, english]) =>
-    `<a href="${up}${code}/index.html" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="true"' : ''}>${name}<span lang="en">${english}${code === lang ? ', this page' : code === 'aa' ? ', translator wanted' : ''}</span></a>`;
-  const languagesMenu = `<div class="nav__menu"><div class="wrap grid">
-<div class="menu-col span-3"><p class="t-label">${en(lang, 'Read this site in')}</p>${LANG_NAMES.slice(0, 3).map(langLink).join('')}</div>
-<div class="menu-col span-3"><p class="t-label" aria-hidden="true">&nbsp;</p>${LANG_NAMES.slice(3).map(langLink).join('')}</div>
-<div class="menu-col span-6 menu-note"><p class="t-label">${en(lang, 'Speak one of these languages?')}</p><p>${en(lang, 'Afaan Oromoo, Tigrinya and Somali need a native-speaker review, and Afar needs a translator. No Git needed.')}</p><a href="${l.page('translations')}">${en(lang, 'Help translate EGDS')} →</a></div>
-</div></div>`;
+    `<a href="${up}${code}/index.html" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="true"' : ''}><b>${name}</b><span lang="en">${english}</span>${code === lang ? CHECK : ''}</a>`;
+  const languagesMenu = `<div class="nav__menu eg-lang__menu"><div class="eg-lang__list">${LANG_NAMES.map(langLink).join('')}</div><a class="eg-lang__help" href="${l.page('translations')}"${enAttr(lang)}>Help translate EGDS →</a></div>`;
 
   const item = (href, label, { menu = '', on = false, cls = '' } = {}) =>
     `<div class="nav__item"><a class="nav__link${cls}" href="${href}"${curr(on)}>${label}${menu ? `<!-- --> ${CHEV}` : ''}</a>${menu}</div>`;
 
-  return `<header class="nav"><div class="wrap nav__bar"><a class="skip-link" href="#top">${w(lang, 'skip')}</a><a class="nav__logo" href="${home ? '#top' : l.home}"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a><nav class="nav__links" aria-label="Main">${[
+  return `<header class="nav eg-nav"><div class="wrap nav__bar"><a class="skip-link" href="#top">${w(lang, 'skip')}</a><span class="eg-brand"><a class="nav__logo" href="${home ? '#top' : l.home}"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a><a class="eg-ver" href="${l.page('changelog')}" title="Version ${VERSION}: changelog">v${VERSION}</a></span><nav class="nav__links" aria-label="Main">${[
     item(l.cx(), w(lang, 'components'), { menu: componentsMenu, on: current === 'components' }),
-    item(l.page('contribute'), w(lang, 'contribute'), { menu: contributeMenu, on: current === 'contribute' }),
     item(l.anchor('standard'), w(lang, 'standard')),
-    item(l.anchor('languages'), w(lang, 'languages'), { menu: languagesMenu }),
+    item(l.page('contribute'), w(lang, 'contribute'), { menu: contributeMenu, on: current === 'contribute' }),
     item(l.page('changelog'), w(lang, 'changelog'), { on: current === 'changelog' }),
-    `<div class="nav__item"><a class="nav__link eg-gh" href="${REPO}">${GH}GitHub</a></div>`,
-  ].join('')}</nav><div class="nav__actions"><a class="btn btn--primary" href="${ZIP}" download="">${w(lang, 'cta')}</a></div><button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">${BARS}</button></div></header>`;
+    `<div class="nav__item eg-lang"><button class="nav__link eg-lang__btn" type="button" aria-label="${plain(lang, 'languages')}: ${here[1]}">${GLOBE}<span class="eg-lang__name">${here[1]}</span><span class="eg-lang__code" aria-hidden="true">${lang.toUpperCase()}</span> ${CHEV}</button>${languagesMenu}</div>`,
+  ].join('')}</nav><div class="nav__actions"><a class="nav__link eg-star" href="${REPO}"${enAttr(lang)}><span class="eg-star__l">${GH}Star<span class="sr-only"> EGDS on GitHub</span></span><span class="eg-star__n" data-stars hidden></span></a><a class="btn btn--primary" href="${ZIP}" download="">${w(lang, 'cta')}</a></div><button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">${BARS}</button></div></header>`;
 }
 
 /** The footer directory: brand, three numbered link columns on a hairline grid, sponsor, legal row. */
