@@ -140,3 +140,14 @@
 a.cx-port { min-height: 44px; }
 a.cx-port:hover { color: var(--ink); border-style: solid; }
 .cx-port--on { border-style: solid; color: var(--ink); }
+
+/* states: every state of a component at rest, in a grid of small canvases */
+.cx-states { margin-top: var(--s-7); }
+.cx-states h3 { margin: 0 0 var(--s-2); font: var(--display-weight) 26px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.cx-states__lead { max-width: 64ch; margin: 0 0 var(--s-5); color: var(--muted); font-size: 15px; }
+.cx-states__lead code { font: 13px/1 var(--font-mono); }
+.cx-states__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.cx-state { display: grid; grid-template-rows: auto 1fr; gap: var(--s-2); min-width: 0; }
+.cx-state__label { margin: 0; font: 600 13px/1.3 var(--font-text); letter-spacing: .02em; color: var(--muted); }
+.cx-state__canvas { width: 100%; padding: clamp(16px, 2vw, 24px); }
+.cx-skip { position: relative; min-height: 96px; padding-top: 56px; }

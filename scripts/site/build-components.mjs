@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
 import { Marked, Renderer } from 'marked';
+import { directory, footer, nav, plain } from './chrome.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SITE = join(ROOT, 'site');
@@ -49,11 +50,7 @@ const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const dedent = (s) => s.replace(/^\n+|\s+$/g, '');
 const previewLang = (code) => (code === 'aa' ? 'en' : code);
 
-function navLabel(lang) {
-  const home = readFileSync(join(SITE, lang, 'index.html'), 'utf8');
-  const m = home.match(/<a class="nav__link" href="[^"]*components[^"]*">(.*?)<\/a>/);
-  return m ? m[1] : 'Components';
-}
+const navLabel = (lang) => plain(lang, 'components');
 
 // ---------------------------------------------------------------- page body
 function item(c, lang, i) {
@@ -103,6 +100,26 @@ ${
 ${LANGS.map((l) => `<template data-cx-tpl="${l.code}">${dedent(c.preview(strings(previewLang(l.code))))}</template>`).join('\n')}
 ${c.react ? LANGS.map((l) => `<template data-cx-react-tpl="${l.code}">${esc(dedent(c.react(strings(previewLang(l.code)))))}</template>`).join('\n') : ''}
 </div>
+${
+  c.states
+    ? `<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+${c.states
+  .map(
+    (s, j) => `<li class="cx-state">
+<p class="cx-state__label">${s.label}</p>
+<div class="cx-canvas cx-state__canvas" lang="${previewLang(lang)}">
+${dedent(s.html(t, `st-${c.id}-${j}`))}
+</div>
+</li>`,
+  )
+  .join('\n')}
+</ul>
+</div>`
+    : ''
+}
 <div class="cx-policy">
 <h3>Usage policy</h3>
 <div class="cx-policy__grid">
@@ -165,7 +182,7 @@ function page(lang) {
   const tpl = readFileSync(join(SITE, lang, 'attribution', 'index.html'), 'utf8');
   const head = tpl.slice(0, tpl.indexOf('<main'));
   const tail = tpl.slice(tpl.indexOf('</main>') + '</main>'.length);
-  const label = navLabel(lang).replace(/<[^>]+>/g, '');
+  const label = navLabel(lang);
   return (
     head
       .replace(/<title>[^<]*<\/title>/, `<title>${label}: EGDS</title>`)
@@ -320,8 +337,43 @@ ${step(5, 'Open a pull request', `<p>The template lists what reviewers check: ac
 </div></main>${tail}`;
 }
 
+// ---------------------------------------------------------------- chrome on every page
+const CURRENT = {
+  components: 'components', changelog: 'changelog', contribute: 'contribute', contributing: 'contribute',
+  'code-of-conduct': 'contribute', governance: 'contribute', security: 'contribute', translations: 'contribute',
+};
+/** Writes the shared nav and footer into a page (idempotent: run it on a page as often as you like). */
+function applyChrome(html, lang, { up, home = false, section = null }) {
+  const start = html.indexOf('<header class="nav">');
+  const end = html.indexOf('</header>', start) + '</header>'.length;
+  if (start < 0) throw new Error(`no <header class="nav"> in a ${lang} page`);
+  html = html.slice(0, start) + nav(lang, { up, home, current: CURRENT[section] ?? null }) + html.slice(end);
+  if (home) {
+    const a = html.indexOf('<div class="closing__links">');
+    if (a < 0) throw new Error(`no closing__links on the ${lang} home page`);
+    html = html.replace(/<p class="close__word" aria-hidden="true">[\s\S]*?<\/p>/, '').replace('closing__cta close--word', 'closing__cta close--type');
+    const a2 = html.indexOf('<div class="closing__links">');
+    const b2 = html.indexOf('</footer>', a2);
+    return `${html.slice(0, a2)}<div class="closing__links">${directory(lang, { up, home })}</div></div>${html.slice(b2)}`;
+  }
+  const f = html.indexOf('<footer');
+  const block = footer(lang, { up });
+  if (f >= 0) return html.slice(0, f) + block + html.slice(html.indexOf('</footer>', f) + '</footer>'.length);
+  const m = html.indexOf('</main>') + '</main>'.length;
+  return html.slice(0, m) + block + html.slice(m);
+}
+
 // ---------------------------------------------------------------- outputs
 const outputs = new Map();
+const HAND = ['attribution', 'privacy', 'terms', 'accessibility-proposal'];
+outputs.set('site/index.html', applyChrome(readFileSync(join(SITE, 'index.html'), 'utf8'), 'en', { up: './', home: true }));
+for (const { code } of LANGS) {
+  outputs.set(`site/${code}/index.html`, applyChrome(readFileSync(join(SITE, code, 'index.html'), 'utf8'), code, { up: '../', home: true }));
+  for (const h of HAND) {
+    const rel = `site/${code}/${h}/index.html`;
+    outputs.set(rel, applyChrome(readFileSync(join(ROOT, rel), 'utf8'), code, { up: '../../', section: h }));
+  }
+}
 const header = '/* Synced from packages/ by scripts/site/build-components.mjs. Do not edit. SPDX-License-Identifier: MIT */\n';
 const flat = flattenTokens(JSON.parse(readFileSync(join(ROOT, 'packages/tokens/src/tokens.json'), 'utf8')));
 outputs.set(
@@ -330,9 +382,10 @@ outputs.set(
 );
 outputs.set('site/vendor/egds/styles.css', header + readFileSync(join(ROOT, 'packages/react/src/styles.css'), 'utf8'));
 for (const { code } of LANGS) {
-  outputs.set(`site/${code}/components/index.html`, page(code));
-  for (const d of DOCS) outputs.set(`site/${code}/${d.page}/index.html`, docPage(code, d));
-  outputs.set(`site/${code}/contribute/index.html`, contributePage(code));
+  const sub = (section, html) => outputs.set(`site/${code}/${section}/index.html`, applyChrome(html, code, { up: '../../', section }));
+  sub('components', page(code));
+  for (const d of DOCS) sub(d.page, docPage(code, d));
+  sub('contribute', contributePage(code));
 }
 
 let stale = 0;

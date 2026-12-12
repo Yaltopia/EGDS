@@ -11,6 +11,7 @@
   --egds-color-palette-red-50: #FDECEC;
   --egds-color-palette-red-500: #DA121A;
   --egds-color-palette-red-700: #A50E14;
+  --egds-color-palette-red-900: #7D0A0F;
   --egds-color-palette-blue-50: #E7EDF8;
   --egds-color-palette-blue-500: #0F47AF;
   --egds-color-palette-blue-700: #0B3582;
@@ -18,8 +19,10 @@
   --egds-color-palette-grey-0: #FFFFFF;
   --egds-color-palette-grey-50: #F6F7F8;
   --egds-color-palette-grey-100: #ECEEF0;
+  --egds-color-palette-grey-200: #DCE0E4;
   --egds-color-palette-grey-300: #C3C8CE;
   --egds-color-palette-grey-500: #6B7480;
+  --egds-color-palette-grey-600: #545C67;
   --egds-color-palette-grey-700: #3D444D;
   --egds-color-palette-grey-900: #1B1F24;
   --egds-color-text: #1B1F24;
@@ -38,8 +41,10 @@
   --egds-color-action-primary-hover: #033D18;
   --egds-color-action-primary-text: #FFFFFF;
   --egds-color-action-secondary: #ECEEF0;
+  --egds-color-action-secondary-hover: #DCE0E4;
   --egds-color-action-secondary-text: #1B1F24;
   --egds-color-danger: #A50E14;
+  --egds-color-danger-hover: #7D0A0F;
   --egds-color-danger-text: #FFFFFF;
   --egds-color-danger-surface: #FDECEC;
   --egds-color-success: #056B26;
@@ -48,6 +53,9 @@
   --egds-color-warning-surface: #FEF6C3;
   --egds-color-info: #0F47AF;
   --egds-color-info-surface: #E7EDF8;
+  --egds-color-disabled: #ECEEF0;
+  --egds-color-disabled-text: #545C67;
+  --egds-color-disabled-border: #C3C8CE;
   --egds-font-family-base: 'Noto Sans Ethiopic', 'Noto Sans', 'Nyala', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --egds-font-family-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --egds-font-size-xs: 0.875rem;

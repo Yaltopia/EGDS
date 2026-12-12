@@ -113,7 +113,10 @@ const S = {
 };
 S.aa = S.en; // Afar: translator wanted, English until a native speaker translates
 
-export const strings = (lang) => S[lang] ?? S.en;
+import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
+
+/** Sample strings: the language's own, then English for any key not yet translated. */
+export const strings = (lang) => ({ ...S.en, ...MORE.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}) });
 
 const field = (id, label, hint, control, error) =>
   `<div class="egds-field${error ? ' egds-field--error' : ''}">
@@ -126,9 +129,9 @@ const field = (id, label, hint, control, error) =>
 const describedBy = (id, hint, error) =>
   [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
 
-export const groups = ['Foundations', 'Actions', 'Navigation', 'Feedback', 'Forms'];
+export const groups = ['Foundations', 'Actions', 'Navigation', 'Feedback', 'Forms', 'Content'];
 
-export const components = [
+const BASE = [
   // ------------------------------------------------------------------ Foundations
   {
     id: 'colour',
@@ -589,3 +592,19 @@ ${['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', '�
     },
   },
 ];
+
+for (const c of BASE) if (STATES[c.id]) c.states = STATES[c.id];
+
+/** Every component, in group order; added components sit after the one they name in `after`. */
+export const components = (() => {
+  const list = [...BASE];
+  const pending = [...MORE_COMPONENTS];
+  while (pending.length) {
+    const i = pending.findIndex((c) => !c.after || list.some((x) => x.id === c.after));
+    if (i < 0) throw new Error(`registry: unknown "after" in ${pending.map((c) => c.id).join(', ')}`);
+    const [c] = pending.splice(i, 1);
+    const at = c.after ? list.findIndex((x) => x.id === c.after) + 1 : list.length;
+    list.splice(at, 0, c);
+  }
+  return groups.flatMap((g) => list.filter((c) => c.group === g));
+})();
