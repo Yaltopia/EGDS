@@ -344,7 +344,7 @@ const CURRENT = {
 };
 /** Writes the shared nav and footer into a page (idempotent: run it on a page as often as you like). */
 function applyChrome(html, lang, { up, home = false, section = null }) {
-  const start = html.indexOf('<header class="nav">');
+  const start = html.indexOf('<header class="nav');
   const end = html.indexOf('</header>', start) + '</header>'.length;
   if (start < 0) throw new Error(`no <header class="nav"> in a ${lang} page`);
   html = html.slice(0, start) + nav(lang, { up, home, current: CURRENT[section] ?? null }) + html.slice(end);

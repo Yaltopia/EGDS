@@ -9,7 +9,19 @@ fetch(new URL('./community.json', import.meta.url))
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) return;
-    // star badge next to GitHub links
+    // the header's star button: the count after "Star"
+    if (typeof d.stars === 'number') {
+      for (const n of document.querySelectorAll('[data-stars]')) {
+        n.innerHTML = STAR;
+        n.append(fmt(d.stars));
+        const sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = d.stars === 1 ? ' star' : ' stars';
+        n.append(sr);
+        n.hidden = false;
+      }
+    }
+    // star badge next to other GitHub links
     if (typeof d.stars === 'number') {
       for (const a of document.querySelectorAll('a.eg-gh')) {
         if (a.querySelector('.eg-stars')) continue;

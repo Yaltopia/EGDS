@@ -416,3 +416,59 @@ select.eg-date__in { padding-right: 4px; }
   .eg-foot__col:nth-child(3) ul { display: grid; grid-template-columns: 1fr 1fr; }
   .eg-foot__col a { min-height: 44px; }
 }
+
+/* ---------- header: brand + version, four words, then language, GitHub stars and the main button on the right ---------- */
+.eg-brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.eg-ver { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  font: 500 12px/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.eg-ver:hover { color: var(--ink); border-color: var(--line-strong); }
+button.nav__link { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.eg-globe { flex: none; opacity: .75; }
+.eg-lang__code { display: none; }
+@media (min-width: 1024px) {
+  .eg-nav .nav__links { gap: 0; }
+  .eg-lang { margin-left: auto; position: relative; }
+  .eg-lang__btn { gap: 6px; }
+  .eg-lang > .eg-lang__menu { left: auto; right: 0; width: 288px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md, 12px);
+    box-shadow: 0 12px 32px -12px rgb(29 26 22 / .22); }
+  .eg-nav .nav__actions { gap: 12px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .eg-lang__name { display: none; }
+  .eg-lang__code { display: inline; font-size: 13px; letter-spacing: .04em; }
+  .eg-ver { display: none; }
+}
+.eg-lang__list { display: grid; }
+.eg-lang__list a { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  min-height: 48px; padding: 6px 12px; border-radius: 8px; color: var(--ink); }
+.eg-lang__list a b { font-weight: 500; }
+.eg-lang__list a span { grid-row: 2; font-size: 13px; color: var(--muted); }
+.eg-lang__check { grid-column: 2; grid-row: 1 / 3; color: var(--action); }
+.eg-lang__list a:hover { background: var(--surface, rgb(0 0 0 / .04)); }
+.eg-lang__list a[aria-current] { background: var(--surface, rgb(0 0 0 / .04)); }
+.eg-lang__help { display: flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 500; color: var(--ink); }
+.eg-lang__help:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the GitHub star button: icon and "Star" on the left, the count after a hairline (filled from community.json) */
+.nav__actions > .eg-star { gap: 0; height: 36px; padding: 0; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; overflow: hidden;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.nav__actions > .eg-star::before { display: none; }
+.eg-star__l { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; }
+.eg-star__l svg { width: 16px; height: 16px; }
+.eg-star__n { display: inline-flex; align-items: center; gap: 4px; height: 100%; padding: 0 10px; border-left: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; }
+.eg-star__n[hidden] { display: none; }
+.eg-star__n svg { color: #9a6b00; }
+.eg-star:hover { background: var(--surface, rgb(0 0 0 / .04)); }
+.eg-star:active { transform: translateY(1px); }
+
+@media (max-width: 1023px) {
+  /* the sheet: the language list opens like the other menus; the star button sits over the main button */
+  .nav.is-open .eg-lang__btn { justify-content: flex-start; width: 100%; height: 56px; padding: 0; font-size: 20px; }
+  .nav.is-open .eg-lang__menu { padding-bottom: var(--s-3); }
+  .nav.is-open .eg-lang__list a { padding-inline: 0; }
+  .nav.is-open .eg-lang__help { padding-inline: 0; }
+  .nav.is-open .nav__actions > .eg-star { display: inline-flex; order: 0; justify-content: center; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .nav__actions > .eg-star .eg-star__l { flex: 1; justify-content: center; }
+  .eg-ver { height: 22px; font-size: 11px; }
+}
+@media (max-width: 389px) { .eg-ver { display: none; } }
