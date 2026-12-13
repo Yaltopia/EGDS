@@ -2,7 +2,7 @@
 
 - Author(s): Henok Ashenafi (@henokashenafi)
 - Status: Draft
-- Discussion: <link to PR>
+- Discussion: <https://github.com/Yaltopia/EGDS/pull/57>
 - Reference implementation: <https://github.com/henokashenafi/basketball-file-upload>
 
 ## Summary
