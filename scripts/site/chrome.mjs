@@ -24,6 +24,7 @@ const EN = {
   disc: 'EGDS is an independent open-source project. It is not affiliated with, endorsed by or operated by any government entity.',
   privacy: 'Privacy', terms: 'Terms', credits: 'Fonts and contributors',
   design: 'Design', whitepapers: 'Whitepapers', menu: 'Menu', close: 'Close menu', start: 'Get started',
+  search: 'Search', searchPh: 'Search components, guides and pages', searchClose: 'Close search',
 };
 /** Translated chrome words, taken from the reviewed home pages. */
 const L = {
@@ -34,6 +35,7 @@ const L = {
     disc: 'EGDS ራሱን የቻለ ክፍት ምንጭ ፕሮጀክት ነው። ከየትኛውም የመንግሥት አካል ጋር ግንኙነት የለውም፤ በመንግሥት አልተደገፈም ወይም አይመራም።',
     privacy: 'ግላዊነት', terms: 'ውሎች', credits: 'ፊደላትና አስተዋጽኦ አድራጊዎች',
     design: 'ዲዛይን', whitepapers: 'ጥናታዊ ጽሑፎች', menu: 'ማውጫ', close: 'ማውጫውን ዝጋ', start: 'ይጀምሩ',
+    search: 'ፈልግ', searchPh: 'ክፍሎችን፣ መመሪያዎችን እና ገጾችን ይፈልጉ', searchClose: 'ፍለጋውን ዝጋ',
   },
   om: {
     skip: 'Gara qabiyyeetti darbi', components: 'Qaamolee', languages: 'Afaanota', standard: 'Ulaagaa', fonts: 'Qubeewwan', contribute: 'Gumaachi', changelog: 'Galmee jijjiiramaa', start: 'Jalqabi',
@@ -92,6 +94,8 @@ const MENU = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"
  * disclosure buttons (click, Enter, Escape; hover on a mouse), driven by egds-nav.js. On a phone the
  * words fold into one sheet with the same links. `current`: components | design | whitepapers | null.
  */
+const SEARCH_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
 export function nav(lang, { up, home = false, current = null }) {
   const l = linker(lang, up, home);
   const n = components.length;
@@ -122,7 +126,7 @@ export function nav(lang, { up, home = false, current = null }) {
     groupRows,
     [l.cx(), `All ${n} components`],
     feature(l.cx('button'), 'Every state, every component', `${n} components with live previews in six languages, copy-ready HTML and a usage policy.`, states, 'Open the explorer'),
-    darkCard(`${REPO}/tree/main/packages/react#readme`, 'Install only what you use: <code>@egds/react/button</code>', 'React package') +
+    darkCard(`${REPO}/tree/main/packages/react#readme`, 'Install only what you use: <code>@egds/react-button</code>', 'React package') +
       darkCard(`${REPO}/issues/new?template=component_proposal.yml`, 'Need a component for your service?', 'Propose one', { soft: true }),
   );
   const designPanel = panel(
@@ -153,6 +157,7 @@ export function nav(lang, { up, home = false, current = null }) {
 <li class="egh-item"><a class="egh-link" href="${l.page('whitepapers')}"${curr(current === 'whitepapers')}>${w(lang, 'whitepapers')}</a></li>
 </ul></nav>
 <div class="egh-end">
+<button class="egh-search" type="button" aria-haspopup="dialog" aria-label="${plain(lang, 'search')}" aria-keyshortcuts="Control+K Meta+K" data-egs data-egs-index="${up}search/${lang}.json" data-egs-root="${up}" data-egs-lang="${lang}" data-egs-ph="${plain(lang, 'searchPh')}" data-egs-close="${plain(lang, 'searchClose')}">${SEARCH_SVG}<span class="egh-search__w">${w(lang, 'search')}</span><kbd class="egh-search__k" aria-hidden="true">Ctrl K</kbd></button>
 <div class="egh-lang"><button class="egh-link egh-lang__btn" type="button" aria-expanded="false" aria-controls="egh-p-lang" aria-label="${plain(lang, 'languages')}: ${here[1]}">${GLOBE}<span class="egh-lang__name">${here[1]}</span><span class="egh-lang__code" aria-hidden="true">${lang.toUpperCase()}</span>${CHEV}</button><div class="egh-pop" id="egh-p-lang" hidden>${langList}</div></div>
 <a class="egh-star" href="${REPO}"${enAttr(lang)}><span class="egh-star__l">${GH}<span class="egh-star__w">Star</span><span class="sr-only"> EGDS on GitHub</span></span><span class="eg-star__n egh-star__n" data-stars hidden></span></a>
 <a class="btn btn--primary egh-kit" href="${l.page('get-started')}"${curr(current === 'start')}>${w(lang, 'start')}</a>
@@ -167,7 +172,7 @@ ${sheetGroup('languages', 'egh-s-lang', `<div class="egh-langs egh-langs--sheet"
 </nav>
 <div class="egh-sheet__actions"><a class="btn btn--primary" href="${l.page('get-started')}"${curr(current === 'start')}>${w(lang, 'start')}</a><a class="egh-star egh-star--wide" href="${REPO}"${enAttr(lang)}><span class="egh-star__l">${GH}Star on GitHub</span><span class="eg-star__n egh-star__n" data-stars hidden></span></a></div>
 </div></div>
-<script type="module" src="${up}egds-nav.js"></script></header>`;
+<script type="module" src="${up}egds-nav.js"></script><script type="module" src="${up}egds-search.js"></script></header>`;
 }
 
 /** The footer directory: brand, three numbered link columns on a hairline grid, sponsor, legal row. */

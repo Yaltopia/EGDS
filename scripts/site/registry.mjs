@@ -114,7 +114,7 @@ const S = {
 S.aa = S.en; // Afar: translator wanted, English until a native speaker translates
 
 import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
-import { EXTRA, EXTRA_COMPONENTS } from './registry-extra.mjs';
+import { EXTRA, EXTRA_COMPONENTS, searchMarkup } from './registry-extra.mjs';
 
 /** Sample strings: the language's own, then English for any key not yet translated. */
 export const strings = (lang) => ({ ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
@@ -575,21 +575,25 @@ ${['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', '�
     name: 'Search',
     group: 'Forms',
     status: 'draft',
-    summary: 'Site search that accepts Ethiopic and Latin input. Works as a plain GET form without JavaScript.',
-    preview: (t) => `<form class="egds-search" role="search" action="#" method="get">
-  <label class="egds-visually-hidden" for="cx-search">${t.search}</label>
-  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="${t.search}">
-  <button class="egds-button egds-button--primary" type="submit">${t.searchBtn}</button>
-</form>`,
+    summary: 'Search with suggestions as people type, matched across Ethiopic spelling variants. A plain GET form without JavaScript.',
+    preview: (t) => searchMarkup(t),
     policy: {
-      use: ['Use on sites with more than about 20 pages of content.'],
-      dont: ['Do not make search the only way to find content.'],
+      use: ['Use on sites with more than about 20 pages, or when people arrive knowing the name of what they need: a service, a form, an office.'],
+      dont: ['Do not make search the only way to find content.', 'Do not search as people type and move them to a results page; suggest, and let them choose.', 'Do not put a search box on a form page.'],
       rules: [
-        'Submit with GET so results can be bookmarked and shared.',
-        'Match Ethiopic text regardless of fidel variants where possible (ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ).',
+        'Submit with GET (`?q=`) so results can be bookmarked and shared.',
+        'Match Ethiopic spelling variants: ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ, ጸ/ፀ and ሃ/ሀ, ኣ/አ. Say on the results page that you do.',
+        'Suggest at most 6 items, starting after the first character. A suggestion names a page or a service, never a query.',
+        'Results page: the query stays in the box; the heading gives the count and the query; each result shows where it sits in the site.',
+        'No results: say so plainly and give three ways forward.',
       ],
-      a11y: ['The label may be visually hidden here only, because the button and `role="search"` give context.'],
-      content: ['Show the number of results and the query on the results page.'],
+      a11y: [
+        'Use `role="search"` on the form. The label may be visually hidden only here, because the button and the landmark name it.',
+        'Suggestions follow the ARIA combobox pattern: `aria-expanded`, `aria-controls` and `aria-activedescendant` on the input; Up and Down move, Enter chooses, Escape closes and then clears.',
+        'The clear button is a `<button type="button">` with a label, and returns focus to the input.',
+        'Announce the number of suggestions or "No suggestions" through a status message.',
+      ],
+      content: ['The hint inside the box shows an example in two scripts. It never replaces the label.', 'Write result titles as the page’s h1, and snippets in plain language.'],
     },
   },
 ];

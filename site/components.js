@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Component explorer. Without this script every component, preview and code block is simply listed.
 import { enhanceDateInputs } from './egds-site.js';
+import { enhanceSearch, highlight, score, terms } from './egds-search-core.js';
 
 const root = document.documentElement;
 root.classList.add('cx-js');
@@ -32,34 +33,76 @@ window.addEventListener('hashchange', () => {
 });
 show(fromHash());
 
-// ---------------------------------------------------------------- filter, "/" to focus, Enter opens the first match
+// ---------------------------------------------------------------- filter: names, other words and summaries, across Ethiopic spellings
+// "/" focuses it, Down moves into the list, Enter opens the best match, Escape clears.
 const filter = document.querySelector('[data-cx-filter]');
 const empty = document.querySelector('[data-cx-empty]');
-filter?.addEventListener('input', () => {
-  const q = filter.value.trim().toLowerCase();
+const count = document.querySelector('[data-cx-count]');
+const clearBtn = document.querySelector('[data-cx-clear]');
+const names = new Map(links.map((a) => [a, a.querySelector('span')?.textContent ?? a.textContent]));
+let best = null;
+const runFilter = () => {
+  const qs = terms(filter.value);
   let shown = 0;
+  let top = 0;
+  best = null;
   for (const a of links) {
-    const hit = !q || a.textContent.toLowerCase().includes(q) || a.dataset.cxLink.includes(q);
-    a.parentElement.hidden = !hit;
-    shown += hit;
+    const name = names.get(a);
+    const s = qs.length ? score(name, qs) * 4 || score(`${name} ${a.dataset.cxLink} ${a.dataset.cxKeys ?? ''}`, qs) : 1;
+    a.parentElement.hidden = !s;
+    const label = a.querySelector('span');
+    if (label) label.innerHTML = qs.length && s ? highlight(name, qs) : name.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    if (s) shown++;
+    if (s > top) (top = s), (best = a);
   }
   for (const g of document.querySelectorAll('.cx__group')) {
     const list = g.nextElementSibling;
     g.hidden = ![...list.children].some((li) => !li.hidden);
   }
   empty.hidden = shown > 0;
-});
+  clearBtn.hidden = !filter.value;
+  count.textContent = qs.length ? `${shown} of ${links.length} match` : '';
+};
+filter?.addEventListener('input', runFilter);
 filter?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    const first = links.find((a) => !a.parentElement.hidden);
-    if (first) location.hash = first.getAttribute('href');
+  if (e.key === 'Enter' && best) location.hash = best.getAttribute('href');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    links.find((a) => !a.parentElement.hidden)?.focus();
   }
-  if (e.key === 'Escape') { filter.value = ''; filter.dispatchEvent(new Event('input')); }
+  if (e.key === 'Escape' && filter.value) {
+    e.stopPropagation();
+    filter.value = '';
+    runFilter();
+  }
+});
+clearBtn?.addEventListener('click', () => {
+  filter.value = '';
+  runFilter();
+  filter.focus();
+});
+// Up and Down move through the visible list
+document.querySelector('.cx__nav')?.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const vis = links.filter((a) => !a.parentElement.hidden);
+  const i = vis.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  if (e.key === 'ArrowUp' && i === 0) return filter.focus();
+  vis[Math.min(vis.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
 });
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-  if (e.key === '/' && !typing) { e.preventDefault(); filter?.focus(); }
+  if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault();
+    filter?.focus();
+    filter?.select();
+  }
 });
+
+// Search component previews: suggestions as you type
+const enhanceSearches = () => document.querySelectorAll('[data-egds-search]').forEach(enhanceSearch);
+enhanceSearches();
 
 // ---------------------------------------------------------------- each demo: tabs, language, width, copy
 const savedLang = (() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })();
@@ -245,7 +288,7 @@ document.addEventListener('click', (e) => {
 // header: the menu button folds the sections on a narrow header; mark headers enhanced as they render
 const enhanceHeaders = () => document.querySelectorAll('.egds-header:not([data-enhanced])').forEach((h) => h.setAttribute('data-enhanced', ''));
 enhanceHeaders();
-new MutationObserver(enhanceHeaders).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => (enhanceHeaders(), enhanceSearches())).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.egds-header__menu');
   if (!b) return;

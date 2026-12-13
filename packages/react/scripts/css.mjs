@@ -37,7 +37,14 @@ export const styles = () => join_(PARTS);
 /** One component's stylesheet. */
 export const componentStyles = (name) => join_(COMPONENT_CSS[name]);
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--only')) {
+  // a component package: node css.mjs --only <name> --out dist/styles.css (relative to the cwd)
+  const arg = (f) => process.argv[process.argv.indexOf(f) + 1];
+  const out = join(process.cwd(), arg('--out'));
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, componentStyles(arg('--only')));
+  console.log(`✔ ${arg('--out')} (${arg('--only')})`);
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(join(PKG, 'dist/css'), { recursive: true });
   writeFileSync(join(PKG, 'dist/styles.css'), styles());
   for (const name of Object.keys(COMPONENT_CSS))

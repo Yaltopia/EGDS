@@ -1,0 +1,32 @@
+{
+  "name": "@egds/ethiopian-calendar",
+  "version": "0.0.0",
+  "description": "Ethiopian calendar: convert dates, count days, months and weekdays. No React, no dependencies. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/lib/ethiopian-calendar.js",
+  "types": "./dist/lib/ethiopian-calendar.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/ethiopian-calendar.d.ts",
+      "default": "./dist/lib/ethiopian-calendar.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/ethiopian-calendar"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -12,7 +12,34 @@ import '@egds/react/styles.css';
 import { Button, SkipLink, Alert } from '@egds/react';
 ```
 
-## Install only what you use
+## Install one component
+
+Each component is also its own npm package. Install only the ones a service uses:
+
+```sh
+pnpm add @egds/tokens @egds/react-button @egds/react-alert
+```
+
+```tsx
+import '@egds/tokens/tokens.css';
+import '@egds/react-button/styles.css';
+import '@egds/react-alert/styles.css';
+import { Button } from '@egds/react-button';
+import { Alert } from '@egds/react-alert';
+```
+
+| Package                             | Exports                                                 |
+| ----------------------------------- | ------------------------------------------------------- |
+| `@egds/react-button`                | `Button`                                                |
+| `@egds/react-skip-link`             | `SkipLink`                                              |
+| `@egds/react-alert`                 | `Alert`                                                 |
+| `@egds/react-typography`            | `Heading`, `Text`, `Link`, `List`                       |
+| `@egds/react-ethiopian-date-picker` | `EthiopianDatePicker`, `AMHARIC_LABELS`                 |
+| `@egds/ethiopian-calendar`          | `toGregorian`, `toEthiopian`, `daysInEthiopianMonth`, … |
+
+Every React package has a `styles.css`; `@egds/ethiopian-calendar` has no React and no dependencies. The packages are built from the source in this folder (`packages/components/` holds only their `package.json`, made by `scripts/component-packages.mjs`), so a component is the same whichever package it comes from. Add a component, then run `node scripts/component-packages.mjs`; `pnpm check:packages` fails when a package is missing.
+
+## Or import one component from @egds/react
 
 Every component has its own entry point and its own stylesheet, so a service that needs only a button and an alert ships only those. The package has no side effects apart from its CSS, so bundlers also drop unused components from the main entry.
 

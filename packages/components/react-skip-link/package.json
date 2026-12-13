@@ -1,0 +1,42 @@
+{
+  "name": "@egds/react-skip-link",
+  "version": "0.0.0",
+  "description": "Skip link: the first link on every page, to jump past the header. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/components/SkipLink/SkipLink.js",
+  "types": "./dist/components/SkipLink/SkipLink.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/SkipLink/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink/SkipLink.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../react/scripts/css.mjs --only skip-link --out dist/styles.css"
+  },
+  "dependencies": {
+    "@egds/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/react-skip-link"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

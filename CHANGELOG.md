@@ -10,6 +10,11 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: one npm package per component, and ministry colours
+
+- **Component packages:** `@egds/react-button`, `@egds/react-skip-link`, `@egds/react-alert`, `@egds/react-typography`, `@egds/react-ethiopian-date-picker` and `@egds/ethiopian-calendar` (no React, no dependencies). Each is built from the `@egds/react` source and ships its own `styles.css`. `scripts/component-packages.mjs` writes their `package.json` files; `pnpm check:packages` fails when one is missing or stale.
+- **Theme generator:** six colours that federal ministries use on their own websites (Education, Finance, Water and Energy, Labor and Skills, National Strategy, Culture and Tourism), measured on 13 December 2026, each with its accent. Colour only: no marks, no endorsement.
+
 ### Changed: the site header, and a setup guide
 
 - **New header** on every page, after the mega menu of yaltopiatech.com: a rounded bar with three words only (Components, Design, Whitepapers), the language menu, the GitHub star button and **Get started**. Changelog, Contribute and Standard move to the footer. Each menu opens a panel of link rows, a featured card and two action cards. Menus are buttons with `aria-expanded`: they open by click, keyboard or hover, close on Escape, on a click outside or when focus leaves, and return focus. On a phone everything folds into one sheet with accordions, a locked page behind it and Tab kept inside.

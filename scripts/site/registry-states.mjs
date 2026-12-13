@@ -10,6 +10,7 @@
  * New sample strings exist in English and Amharic. Afaan Oromoo, Tigrinya, Somali and Afar show
  * the English text until a translator adds them (see docs/translations.md).
  */
+import { searchMarkup, searchResultsMarkup } from './registry-extra.mjs';
 
 export const MORE = {
   en: {
@@ -309,8 +310,12 @@ export const STATES = {
     { label: 'Error', html: (t, p) => `<div class="egds-field egds-field--error"><label class="egds-label" for="${p}">${t.upload}</label>${hint(p, t.uploadHint)}${err(p, t.errFile)}<input class="egds-file" id="${p}" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="${p}-hint ${p}-error" aria-invalid="true"></div>` },
   ],
   search: [
-    { label: 'Focus with a query', html: (t, p) => `<form class="egds-search" role="search" aria-label="${t.search}, focus" action="#"><label class="egds-visually-hidden" for="${p}">${t.search}</label><input class="egds-input" id="${p}" type="search" value="${t.query}" data-state="focus"><button class="egds-button egds-button--primary" type="submit">${t.searchBtn}</button></form>` },
-    { label: 'Results heading', html: (t) => `<p class="egds-label">${t.results(24, t.query)}</p>` },
+    { label: 'Focus with a query', html: (t, p) => searchMarkup(t, { id: p, value: t.query, state: 'focus' }) },
+    { label: 'Suggestions, one active', html: (t, p) => searchMarkup(t, { id: p, value: t.query.slice(0, 3), open: true, active: 1 }) },
+    { label: 'No suggestions', html: (t, p) => searchMarkup(t, { id: p, value: 'xyz', open: true, none: true }) },
+    { label: 'With a visible label', html: (t, p) => searchMarkup(t, { id: p, labelVisible: true }) },
+    { label: 'Results page', html: (t, p) => searchResultsMarkup(t, { id: p }) },
+    { label: 'No results', html: (t, p) => searchResultsMarkup(t, { id: p, empty: true }) },
   ],
 };
 
