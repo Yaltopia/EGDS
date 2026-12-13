@@ -11,6 +11,13 @@ import { MONTHS_AM, daysInEthMonth, ethToGregorian } from './calendar.mjs';
 
 export const EXTRA = {
   en: {
+    searchPh: 'For example: passport, ፓስፖርት', searchClear: 'Clear search', searchSug: 'Suggestions', kindService: 'Service', kindGuide: 'Guide',
+    sug: ['Apply for a passport', 'Renew a business licence', 'Pay a traffic fine', 'Register a birth', 'Get your Fayda number', 'Find your nearest office'],
+    sugNone: 'No suggestions. Press Search to look through every page.',
+    resNote: 'Results also match other spellings, such as ሀ, ሐ and ኀ.', resA: 'Apply for a passport', resAB: 'Immigration › Passports',
+    resAS: 'Apply online, then bring your Fayda card and birth certificate to the office you choose.', resB: 'Renew a passport', resBB: 'Immigration › Passports',
+    resBS: 'Renew up to 6 months before it ends. You keep the same passport number.', noRes: (q) => `No results for “${q}”`,
+    noResTips: ['Check the spelling, or try another spelling of the same word.', 'Use fewer or more general words.', 'Search in another language.'],
     institution: 'Example Institution', serviceName: 'Apply for a business licence', menu: 'Menu', signIn: 'Sign in', langLabel: 'Language',
     navApply: 'Apply', navTrack: 'Track an application', navPay: 'Pay a fee', navHelp: 'Help',
     footA11y: 'Accessibility statement', footPrivacy: 'Privacy', footContact: 'Contact', footTerms: 'Terms of use',
@@ -60,6 +67,13 @@ export const EXTRA = {
     task4: 'Pay the fee', task5: 'Check and send', completed: 'Completed', incomplete: 'Incomplete', cannotStart: 'Cannot start yet',
   },
   am: {
+    searchPh: 'ለምሳሌ፦ ፓስፖርት፣ passport', searchClear: 'ፍለጋውን አጽዳ', searchSug: 'ጥቆማዎች', kindService: 'አገልግሎት', kindGuide: 'መመሪያ',
+    sug: ['ለፓስፖርት ያመልክቱ', 'የንግድ ፈቃድ ያድሱ', 'የትራፊክ ቅጣት ይክፈሉ', 'ልደት ያስመዝግቡ', 'የፋይዳ ቁጥርዎን ያግኙ', 'በአቅራቢያዎ ያለ ቢሮ ያግኙ'],
+    sugNone: 'ምንም ጥቆማ የለም። በሁሉም ገጾች ለመፈለግ «ፈልግ»ን ይጫኑ።',
+    resNote: 'ውጤቶቹ እንደ ሀ፣ ሐ እና ኀ ያሉ ሌሎች አጻጻፎችንም ያካትታሉ።', resA: 'ለፓስፖርት ያመልክቱ', resAB: 'ኢሚግሬሽን › ፓስፖርት',
+    resAS: 'በመስመር ላይ ያመልክቱ፤ ከዚያ የፋይዳ ካርድዎን እና የልደት ምስክር ወረቀትዎን ይዘው ወደ መረጡት ቢሮ ይምጡ።', resB: 'ፓስፖርት ያድሱ', resBB: 'ኢሚግሬሽን › ፓስፖርት',
+    resBS: 'ከማለቁ 6 ወር በፊት ጀምሮ ማደስ ይችላሉ። የፓስፖርት ቁጥርዎ አይቀየርም።', noRes: (q) => `ለ“${q}” ምንም ውጤት አልተገኘም`,
+    noResTips: ['ፊደሉን ያረጋግጡ፤ ወይም የቃሉን ሌላ አጻጻፍ ይሞክሩ።', 'ጥቂት ወይም አጠቃላይ ቃላትን ይጠቀሙ።', 'በሌላ ቋንቋ ይፈልጉ።'],
     institution: 'የምሳሌ ተቋም', serviceName: 'የንግድ ፈቃድ ማመልከቻ', menu: 'ማውጫ', signIn: 'ይግቡ', langLabel: 'ቋንቋ',
     navApply: 'ያመልክቱ', navTrack: 'ማመልከቻን ይከታተሉ', navPay: 'ክፍያ ይፈጽሙ', navHelp: 'እገዛ',
     footA11y: 'የተደራሽነት መግለጫ', footPrivacy: 'ግላዊነት', footContact: 'ያግኙን', footTerms: 'የአጠቃቀም ውሎች',
@@ -111,6 +125,46 @@ const st = (state) => (state ? ` data-state="${state}"` : '');
 const errP = (id, msg) => `<p class="egds-error-message" id="${id}-error"><span class="egds-visually-hidden">Error:</span> ${msg}</p>`;
 
 // ---------------------------------------------------------------- navigation
+const SEARCH_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const CLEAR_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+/**
+ * Search: a GET form that works without JavaScript. With JavaScript (site/components.js here, your own
+ * script in a service) it suggests as people type: a combobox with a listbox, matched across Ethiopic
+ * spelling variants. `open` shows the list, `active` marks one suggestion, `none` the empty list.
+ */
+export const searchMarkup = (t, { id = 'cx-search', value = '', open = false, active = -1, none = false, state, labelVisible = false } = {}) => {
+  const opts = t.sug
+    .map((s, i) => `<li class="egds-search__option" role="option" id="${id}-o${i}" aria-selected="${i === active}"${open && value && i > 2 ? ' hidden' : ''}><span class="egds-search__opt-icon" aria-hidden="true">${SEARCH_ICON}</span><span class="egds-search__opt-t">${s}</span><span class="egds-search__kind">${i === 5 ? t.kindGuide : t.kindService}</span></li>`)
+    .join('');
+  return `<form class="egds-search" role="search" action="#" method="get" data-egds-search>
+  <label class="${labelVisible ? 'egds-label' : 'egds-visually-hidden'}" for="${id}">${t.search}</label>
+  <div class="egds-search__bar">
+    <span class="egds-search__icon" aria-hidden="true">${SEARCH_ICON}</span>
+    <input class="egds-search__input" id="${id}" name="q" type="search" value="${value}" placeholder="${t.searchPh}" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="${open}" aria-controls="${id}-list"${active >= 0 ? ` aria-activedescendant="${id}-o${active}"` : ''}${state ? ` data-state="${state}"` : ''}>
+    <button class="egds-search__clear" type="button" aria-label="${t.searchClear}"${value ? '' : ' hidden'}>${CLEAR_ICON}</button>
+    <button class="egds-button egds-button--primary egds-search__submit" type="submit">${t.searchBtn}</button>
+  </div>
+  <div class="egds-search__pop"${open ? '' : ' hidden'}>
+    <ul class="egds-search__list" id="${id}-list" role="listbox" aria-label="${t.searchSug}"${none ? ' hidden' : ''}>${opts}</ul>
+    <p class="egds-search__none" role="status"${none ? '' : ' hidden'}>${t.sugNone}</p>
+  </div>
+</form>`;
+};
+
+/** A results page: the count and the query as the heading, then results with their place in the site. */
+export const searchResultsMarkup = (t, { id = 'cx-sr', empty = false } = {}) =>
+  empty
+    ? `<div class="egds-search-results">${searchMarkup(t, { id, value: 'ፓስፓርት' })}
+<h2 class="egds-search-results__h">${t.noRes('ፓስፓርት')}</h2>
+<ul class="egds-search-results__tips">${t.noResTips.map((x) => `<li>${x}</li>`).join('')}</ul></div>`
+    : `<div class="egds-search-results">${searchMarkup(t, { id, value: t.query })}
+<h2 class="egds-search-results__h">${t.results(2, t.query)}</h2>
+<p class="egds-search-results__note">${t.resNote}</p>
+<ol class="egds-search-results__list">
+  <li><p class="egds-search-results__crumb">${t.resAB}</p><a href="#">${t.resA}</a><p>${t.resAS}</p></li>
+  <li><p class="egds-search-results__crumb">${t.resBB}</p><a href="#">${t.resB}</a><p>${t.resBS}</p></li>
+</ol></div>`;
+
 const MENU_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 /**
  * Header: the institution's name and the language links on top; the service name, its sections and

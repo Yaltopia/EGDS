@@ -7,7 +7,7 @@
  *   node scripts/site/build-components.mjs           write the pages
  *   node scripts/site/build-components.mjs --check   fail if any page is missing or stale (CI)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
@@ -146,26 +146,58 @@ ${c.credit ? `<p class="cx-credit">Credit: ${inline(c.credit)}</p>` : ''}
 </section>`;
 }
 
+/** Other words people use for a component, so the filter and the site search find it. */
+const ALIASES = {
+  button: 'cta action submit icon', 'exit-this-page': 'quick exit escape safety', 'skip-link': 'skip to content keyboard',
+  header: 'navbar top bar masthead menu', 'service-navigation': 'navbar menu', 'side-navigation': 'sidebar menu', footer: 'bottom links',
+  breadcrumbs: 'path trail', 'back-link': 'return previous', 'step-indicator': 'progress wizard stepper steps', tabs: 'tab panel',
+  pagination: 'pages next previous pager', 'language-switcher': 'translation locale language', alert: 'message toast callout',
+  'notification-banner': 'toast message announcement', 'phase-banner': 'beta alpha', 'cookie-banner': 'consent privacy',
+  'error-summary': 'validation errors form', 'error-message': 'validation invalid', 'confirmation-panel': 'success done complete receipt',
+  'warning-text': 'caution important', 'inset-text': 'quote callout note', feedback: 'rating survey', tag: 'badge chip pill status label',
+  'public-service-banner': 'emergency notice', 'text-input': 'textbox field input form', fieldset: 'group legend', textarea: 'multiline long text',
+  password: 'secret show hide', 'otp-input': 'one-time code verification sms pin', 'phone-number': 'mobile telephone +251',
+  'ethiopian-date-input': 'calendar birthday date of birth day month year', 'date-picker': 'calendar date ethiopian ቀን',
+  'fayda-id': 'national id identity number', 'fayda-sign-in': 'login sign in authentication account', 'ethiopian-name': 'full name father grandfather',
+  address: 'kebele woreda zone region location', money: 'birr currency price amount payment', radios: 'radio option choice',
+  checkboxes: 'checkbox tick multiple', select: 'dropdown combobox options', 'file-upload': 'attachment document upload',
+  search: 'find query autocomplete suggestions', details: 'disclosure expand collapse more', accordion: 'collapse expand disclosure sections',
+  'summary-list': 'check answers key value review', 'task-list': 'to do checklist steps', 'location-map': 'map address directions',
+  table: 'data grid rows columns', colour: 'color palette tokens brand', typography: 'type font text headings ethiopic',
+};
+export const aliasesOf = (id) => ALIASES[id] ?? '';
+
 function main(lang) {
   const stable = components.filter((c) => c.status === 'stable').length;
   const title = navLabel(lang);
   return `<main id="top" class="cx" data-cx-lang-default="${lang}">
 <div class="wrap cx__wrap">
 <aside class="cx__side" aria-label="Component list">
-<div class="cx__filter"><label class="egds-visually-hidden" for="cx-filter">Filter components</label><input id="cx-filter" type="search" placeholder="Filter components" autocomplete="off" spellcheck="false" data-cx-filter><kbd aria-hidden="true">/</kbd></div>
+<div class="cx__filter" role="search" aria-label="Components">
+<label class="egds-visually-hidden" for="cx-filter">Find a component</label>
+<svg class="cx__filter-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="cx-filter" type="search" placeholder="Find a component" autocomplete="off" spellcheck="false" aria-describedby="cx-filter-count" data-cx-filter>
+<button class="cx__filter-clear" type="button" aria-label="Clear" hidden data-cx-clear><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<kbd aria-hidden="true">/</kbd>
+</div>
+<p class="cx__count" id="cx-filter-count" aria-live="polite" data-cx-count></p>
 <nav class="cx__nav" aria-label="Components">
+<p class="cx__group">Start here</p>
+<ul>
+${guides().map((g) => `<li><a href="#c-${g.id}" data-cx-link="${g.id}" data-cx-keys="${esc(g.body.replace(/<[^>]+>/g, ' ').slice(0, 400))}"><span>${g.title}</span></a></li>`).join('\n')}
+</ul>
 ${groups
   .map(
     (g) => `<p class="cx__group">${g}</p>
 <ul>
 ${components
   .filter((c) => c.group === g)
-  .map((c) => `<li><a href="#c-${c.id}" data-cx-link="${c.id}"><span>${c.name}</span><i class="cx-dot cx-dot--${c.status}" aria-label="${c.status}"></i></a></li>`)
+  .map((c) => `<li><a href="#c-${c.id}" data-cx-link="${c.id}" data-cx-keys="${esc(`${c.group} ${aliasesOf(c.id)} ${c.summary.replace(/`/g, '')}`)}"><span>${c.name}</span><i class="cx-dot cx-dot--${c.status}" aria-label="${c.status}"></i></a></li>`)
   .join('\n')}
 </ul>`,
   )
   .join('\n')}
-<p class="cx__empty" data-cx-empty hidden>No component matches.</p>
+<p class="cx__empty" data-cx-empty hidden>No component matches. Try another word, or <a href="${REPO}/issues/new?template=component_proposal.yml">propose a component</a>.</p>
 </nav>
 <p class="cx__legend"><span><i class="cx-dot cx-dot--stable"></i> Stable, in <code>@egds/react</code></span><span><i class="cx-dot cx-dot--draft"></i> Draft, reference HTML</span></p>
 </aside>
@@ -176,10 +208,36 @@ ${components
 <ul class="cx__stats"><li><b>${stable}</b> stable</li><li><b>${components.length - stable}</b> draft</li><li><b>${LANGS.length}</b> preview languages</li></ul>
 <p class="cx__notice">Sample text in ${REVIEW.map((c) => LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
 </header>
+${guides().map((g) => guideItem(g, lang)).join('\n')}
 ${components.map((c, i) => item(c, lang, i)).join('\n')}
 </div>
 </div>
 </main>`;
+}
+
+// ---------------------------------------------------------------- explorer guides (content/explorer/*.md), shown before the components
+const GUIDE_DIR = join(ROOT, 'content/explorer');
+let guideCache;
+const guides = () => (guideCache ??= readdirSync(GUIDE_DIR)
+  .filter((f) => /^\d+-.+\.md$/.test(f))
+  .sort()
+  .map((f) => {
+    const file = `content/explorer/${f}`;
+    const html = renderMarkdown(readFileSync(join(ROOT, file), 'utf8'), file);
+    const title = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? f;
+    const body = html
+      .replace(/<h1[^>]*>[\s\S]*?<\/h1>\n?/, '')
+      .replace(/<(\/?)h([2-5])([^>]*)>/g, (_, sl, d, rest) => `<${sl}h${+d + 1}${rest.replace(/id="/, 'id="g-')}>`);
+    return { id: f.replace(/^\d+-|\.md$/g, ''), file, title, body };
+  }));
+
+function guideItem(g, lang) {
+  return `<section class="cx-item cx-guide" id="c-${g.id}" aria-labelledby="c-${g.id}-h" data-cx-item="${g.id}">
+<p class="cx-item__crumb">Start here</p>
+<div class="cx-item__head"><h2 id="c-${g.id}-h"${lang === 'en' || lang === 'aa' ? '' : ' lang="en"'}>${g.title}</h2></div>
+<div class="prose doc-md cx-guide__body" lang="en">${g.body}</div>
+${editBar(g.file)}
+</section>`;
 }
 
 // ---------------------------------------------------------------- page shell from the language's doc page
@@ -223,6 +281,8 @@ const langAttr = (lang) => (lang === 'en' || lang === 'aa' ? '' : ` lang="${lang
 
 /** Repository-relative link in a Markdown file → site page when one exists, else the file on GitHub. */
 function docHref(href, fromFile) {
+  const own = href.match(/^https:\/\/egds\.yaltopia\.com\/en\/([a-z-]+)\/(#.*)?$/);
+  if (own) return `../${own[1]}/index.html${own[2] ?? ''}`;
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const [path, hash = ''] = href.split('#');
   const target = join(dirname(fromFile), path).replace(/\\/g, '/');
@@ -476,6 +536,31 @@ for (const { code } of LANGS) {
   for (const p of PAPERS)
     outputs.set(`site/${code}/whitepapers/${p.slug}/index.html`, applyChrome(whitepaperPage(code, p), code, { up: '../../../', section: 'whitepapers' }));
   sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
+}
+
+// ---------------------------------------------------------------- site search index, one per language (site/search/<lang>.json)
+// Short keys keep it small: k kind, t title, c context, u URL from the site root, x extra words.
+const SKIP_SEARCH = ['attribution', 'privacy', 'terms'];
+const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
+for (const { code } of LANGS) {
+  const entries = [];
+  entries.push({ k: 'Page', t: 'EGDS home', c: 'EGDS', u: `${code}/`, x: 'home start overview design system ethiopia government' });
+  for (const g of guides()) entries.push({ k: 'Guide', t: g.title, c: 'Start here', u: `${code}/components/#c-${g.id}`, x: strip(g.body).slice(0, 300) });
+  for (const c of components)
+    entries.push({ k: 'Component', t: c.name, c: `${c.group} · ${c.status === 'stable' ? 'Stable' : 'Draft'}`, u: `${code}/components/#c-${c.id}`, x: `${aliasesOf(c.id)} ${strip(inline(c.summary))}` });
+  for (const [rel, html] of outputs) {
+    const m = rel.match(new RegExp(`^site/${code}/([a-z-]+(?:/[a-z0-9-]+)?)/index\\.html$`));
+    if (!m || m[1] === 'components' || SKIP_SEARCH.includes(m[1])) continue;
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const h1 = strip((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? m[1]);
+    const lede = strip((main.match(/<p[^>]*>([\s\S]*?)<\/p>/) ?? [])[1] ?? '').slice(0, 200);
+    const kind = m[1].startsWith('whitepapers/') ? 'Whitepaper' : 'Page';
+    entries.push({ k: kind, t: h1, c: kind === 'Whitepaper' ? 'Whitepapers' : 'EGDS', u: `${code}/${m[1]}/`, x: lede });
+    if (m[1] === 'changelog') continue;
+    for (const [, id, h] of main.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g))
+      entries.push({ k: 'Section', t: strip(h), c: h1, u: `${code}/${m[1]}/#${id}` });
+  }
+  outputs.set(`site/search/${code}.json`, JSON.stringify(entries) + '\n');
 }
 
 let stale = 0;

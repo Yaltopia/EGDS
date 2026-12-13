@@ -569,6 +569,10 @@ select.eg-date__in { padding-right: 4px; }
 .egh-star__n[hidden] { display: none; }
 .egh-star__n svg { color: #9a6b00; }
 .egh-kit { display: none; min-height: 40px; height: 40px; padding-inline: 16px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
+.egh-search { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.egh-search:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.egh-search__w, .egh-search__k { display: none; }
+.egh-search__k { padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; font: 11.5px/1.5 var(--font-mono); color: var(--muted); }
 .egh-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
 .egh-toggle:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
 .egh-toggle__close, .egh.is-sheet .egh-toggle__open { display: none; }
@@ -656,9 +660,60 @@ select.eg-date__in { padding-right: 4px; }
 .egh-star--wide .egh-star__l { flex: 1; justify-content: center; }
 
 @media (min-width: 640px) { .egh-kit { display: inline-flex; } }
+@media (min-width: 1360px) {
+  .egh-search { width: auto; height: 40px; padding: 0 6px 0 12px; border: 1px solid var(--line-strong); background: color-mix(in oklab, var(--bg) 35%, #fff); color: var(--muted); min-width: 168px; justify-content: flex-start; }
+  .egh-search svg { color: var(--ink); }
+  .egh-search__w { display: inline; margin-right: auto; }
+  .egh-search__k { display: inline; }
+}
+
+/* site search dialog */
+.egs { width: min(680px, calc(100vw - 24px)); max-width: none; max-height: min(620px, calc(100dvh - 96px)); margin: 72px auto auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 32px 80px -20px rgb(29 26 22 / .4); overflow: hidden; }
+.egs[open] { display: flex; animation: egs-in 160ms var(--ease); }
+.egs::backdrop { background: rgb(29 26 22 / .38); backdrop-filter: blur(3px); }
+@keyframes egs-in { from { opacity: 0; translate: 0 -6px; scale: .99; } }
+.egs__box { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.egs__bar { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 18px; border-bottom: 1px solid var(--line); }
+.egs__icon { flex: none; color: var(--muted); }
+.egs__input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; color: var(--ink); font: 400 18px/1 var(--font-text); outline: 0; }
+.egs__input::-webkit-search-cancel-button { appearance: none; }
+.egs__close { display: grid; place-items: center; min-width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.egs__close:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.egs kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: #fff; font: 11.5px/1.5 var(--font-mono); color: var(--muted); text-align: center; }
+.egs__list { flex: 1; min-height: 0; overflow: auto; padding: 8px; overscroll-behavior: contain; }
+.egs__list:empty { display: none; }
+.egs__group { margin: 10px 10px 6px; font: 600 11.5px/1.2 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.egs__group:first-child { margin-top: 4px; }
+.egs__opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; scroll-margin: 8px; }
+.egs__opt[aria-selected="true"] { background: var(--ink); color: #fff; }
+.egs__kind { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in oklab, var(--bg) 40%, #fff); font-size: 14px; color: var(--muted); }
+.egs__kind--component { color: var(--accent); }
+.egs__opt[aria-selected="true"] .egs__kind { border-color: rgb(255 255 255 / .2); background: rgb(255 255 255 / .1); color: #fff; }
+.egs__t { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.egs__t small { overflow: hidden; font-size: 12.5px; font-weight: 400; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.egs__opt[aria-selected="true"] small { color: rgb(255 255 255 / .72); }
+.egs__t mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
+.egs__opt[aria-selected="true"] mark { background: rgb(255 255 255 / .22); }
+.egs__go { flex: none; opacity: 0; font-size: 14px; }
+.egs__opt[aria-selected="true"] .egs__go { opacity: .8; }
+.egs__status { margin: 0; padding: 0 20px; font-size: 13px; color: var(--muted); }
+.egs__status:empty { display: none; }
+.egs__status.is-empty { padding: 32px 20px; font-size: 15px; text-align: center; }
+.egs__foot { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 40%, #fff); font-size: 12.5px; color: var(--muted); }
+.egs__foot span { display: inline-flex; align-items: center; gap: 4px; }
+.egs__foot-note { margin-left: auto; }
+.egs :is(a, button):focus-visible { outline: 2px solid #0f47af; outline-offset: 2px; }
+.egs__bar:has(.egs__input:focus-visible) { box-shadow: inset 0 -2px 0 #0f47af; }
+.egs__input:focus-visible { outline: 0; }
+.egs-open { overflow: hidden; }
+@media (max-width: 639px) {
+  .egs { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .egs__foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .egs[open] { animation: none; } }
 @media (min-width: 1024px) {
   .egh-bar { padding-inline: 8px 8px; gap: 8px; }
-  .egh-main { display: block; position: absolute; left: 50%; transform: translateX(-50%); }
+  .egh-main { display: block; position: static; transform: none; margin-inline: auto; }
   .egh-main .egh-panel { position: fixed; top: calc(var(--nav) - 8px); }
   .egh-lang, .egh-star { display: inline-flex; }
   .egh-toggle, .egh-sheet { display: none !important; }
@@ -667,7 +722,6 @@ select.eg-date__in { padding-right: 4px; }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .egh-lang__name, .egh-ver, .egh-star__w { display: none; }
   .egh-lang__code { display: inline; }
-  .egh-main { position: static; transform: none; margin-inline: auto; }
 }
 @media (max-width: 1023px) {
   .egh-bar { height: calc(100% - 10px); border-radius: 12px; padding-inline: 4px; }
