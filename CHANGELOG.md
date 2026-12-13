@@ -18,6 +18,7 @@ Nothing has been published to npm yet. Every package is at `0.0.0` until the fir
 - **New components** (drafts): **Card**, a service link that covers the whole card; **Chips**, filter toggles and removable choices; **Toast**, a confirmation that waits while hovered or focused and is never used for errors.
 - **Button icons** in `@egds/react`: `iconStart`, `iconEnd` and `hideLabel`, with tests, explorer states and usage rules.
 - **Arabic** is a preview language in the explorer, shown right to left with self-hosted Noto Sans Arabic. `Noto Sans Arabic` is added to the token font stack. The Arabic text awaits native-speaker review.
+- **GitHub stars and issue counts update on their own.** A Cloudflare Pages Function serves `/community.json` live from GitHub, cached for 15 minutes. It falls back to the deploy-time file, and visitors' browsers still never contact GitHub.
 - **Weight and speed** on every component: its gzipped HTML, CSS and script, and its download time on 2G, 3G and 4G. The build fails if a component is over 14 KB gzipped.
 
 ### Added: one npm package per component, and ministry colours
