@@ -5,7 +5,7 @@ This is a living plan. Changes are proposed through issues and RFCs. Dates are t
 ## Phase 0 — Foundations (now → Q1 2027)
 
 - [x] Repository, licences (MIT + CC BY 4.0), DCO, Code of Conduct, governance
-- [x] CI quality gates: lint, types, tests, WCAG contrast, axe-core, dependency-licence allowlist, CodeQL, Scorecard
+- [x] CI quality gates: lint, types, tests, WCAG contrast, axe-core, dependency-licence allowlist, CodeQL
 - [x] `@egds/tokens`: colour, typography, spacing, breakpoints
 - [x] `@egds/react`: Button, SkipLink, Alert
 - [x] Website in six languages, with a component explorer (live preview, code, usage policy for every component)

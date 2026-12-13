@@ -28,4 +28,4 @@ Out of scope: the government services that use EGDS. Report problems with those 
 ## Supply chain
 
 - Releases are published from CI with [npm provenance](https://docs.npmjs.com/generating-provenance-statements).
-- Dependencies are checked by Dependabot, GitHub dependency review, a licence allowlist and CodeQL. The project is monitored by OpenSSF Scorecard.
+- Dependencies are checked by Dependabot and a licence allowlist in CI. CodeQL scans `main` weekly and after each merge.
