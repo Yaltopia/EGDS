@@ -1,5 +1,5 @@
 # Every change needs approval from a code owner (enforced by branch protection on `main`).
-# Kerod Fresenbet Gebremedhin reviews every change for now. When the EGDS teams exist in the
+# Kerod Fresenbet Gebremedhin and Yonas Mulugeta review every change for now; approval from either one counts. When the EGDS teams exist in the
 # Yaltopia GitHub organisation (maintainers, design, accessibility, steering), give each its paths here.
 
-*                               @Kerod-Fresenbet-Gebremedhin2660
+*                               @Kerod-Fresenbet-Gebremedhin2660 @Yonas143
