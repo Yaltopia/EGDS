@@ -6,6 +6,15 @@
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
+# CSS and JS keep the same URL from one release to the next, so browsers must check for a newer
+# copy on every load (a cheap 304 when unchanged). A longer max-age left browsers that had visited
+# before a release with new HTML and the old stylesheet, which broke the header.
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
