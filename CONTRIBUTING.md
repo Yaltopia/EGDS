@@ -77,9 +77,7 @@ A pull request is mergeable only when **all** of these pass:
 | Component CSS       | `pnpm check:css`      | Colours from tokens only, logical properties only (Rule 13)                                                 |
 | Size budget         | `pnpm check:size`     | Gzipped size of the packages (Rule 14)                                                                      |
 | Dependency licences | `pnpm check:licenses` | Allowlist in Rule 5                                                                                         |
-| Dependency review   | GitHub                | No known vulnerable (moderate+) or copyleft dependencies                                                    |
-| CodeQL              | GitHub                | Static security analysis                                                                                    |
-| DCO / PR title      | GitHub                | Rules 2 and 3                                                                                               |
+| PR rules            | GitHub                | Rules 2 and 3: DCO sign-off, Conventional Commit PR title, a changeset when package source changes          |
 
 Run everything locally with `pnpm check`. Git hooks (installed by `pnpm install`) check sign-off, commit format, formatting and headers before you push.
 
@@ -143,7 +141,7 @@ The process: copy `docs/rfcs/0000-template.md`, open a PR, then a **minimum 14-d
 10.2 Every PR needs approval from **two maintainers who are not the author**. At least one of them must be an accessibility reviewer for changes to components or templates. A code owner for the affected paths must also approve ([CODEOWNERS](.github/CODEOWNERS)).
 10.3 Changes to user-facing strings also need approval from a **native-speaker language reviewer** for each language changed. Machine translations are never merged without that review.
 10.4 Changes to licensing, governance or these rules need a Steering Group vote, as described in [GOVERNANCE.md](GOVERNANCE.md).
-10.5 All CI gates are required status checks. All review conversations must be resolved.
+10.5 Two CI jobs are required status checks: the main CI job and PR rules. CodeQL scans `main` weekly and after each merge. All review conversations must be resolved.
 10.6 Reviewers respond within **5 working days**. Authors who don't respond for **30 days** may have their PR closed. They can reopen it at any time.
 10.7 Only maintainers merge. When a PR is ready, the author doesn't merge it, even with the right permissions. Maintainers squash-merge it once every check passes and every approval is in.
 10.8 To take an issue, comment on it. If there is no draft PR or update within **14 days**, the issue is free for someone else to take.
