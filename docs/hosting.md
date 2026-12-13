@@ -4,7 +4,7 @@ This guide is for anyone who wants to run their own copy of the EGDS website: a 
 
 `site/` is a static site, so Cloudflare Pages serves it as it is: there's no build step on Cloudflare. Two files in `site/` configure Pages:
 
-- `site/_headers` sets the security headers, including a strict Content-Security-Policy with no third-party origins.
+- `site/_headers` sets the security headers, including a strict Content-Security-Policy with no third-party origins. It also makes browsers revalidate CSS and JS on every load, because their URLs don't change between releases.
 - `site/_redirects` sets the redirects.
 
 Throughout this guide, replace these placeholders with your own values:
