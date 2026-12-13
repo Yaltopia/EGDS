@@ -41,3 +41,20 @@ describe('modular install', () => {
     expect(styles()).toContain('.egds-alert');
   });
 });
+
+describe('one npm package per component', () => {
+  it('has a package for every component folder', async () => {
+    // @ts-expect-error: plain ESM script without types
+    const { COMPONENT_PACKAGES } = (await import('../../../scripts/component-packages.mjs')) as {
+      COMPONENT_PACKAGES: { slug: string; src: string; css: string | null }[];
+    };
+    const srcs = COMPONENT_PACKAGES.map((p) => p.src);
+    for (const dir of readdirSync(join(PKG, 'src/components')))
+      expect(srcs, `${dir} has no package of its own`).toContain(`components/${dir}/${dir}.tsx`);
+    for (const p of COMPONENT_PACKAGES) {
+      expect(existsSync(join(PKG, 'src', p.src)), p.src).toBe(true);
+      if (p.css) expect(Object.keys(COMPONENT_CSS), p.slug).toContain(p.css);
+      expect(existsSync(join(PKG, '../components', p.slug, 'package.json')), p.slug).toBe(true);
+    }
+  });
+});

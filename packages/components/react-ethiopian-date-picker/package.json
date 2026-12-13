@@ -1,0 +1,42 @@
+{
+  "name": "@egds/react-ethiopian-date-picker",
+  "version": "0.0.0",
+  "description": "Ethiopian date picker: the Ethiopian calendar first, with the Gregorian date beside it. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.js",
+  "types": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.d.ts",
+      "default": "./dist/components/EthiopianDatePicker/EthiopianDatePicker.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../react/scripts/css.mjs --only ethiopian-date-picker --out dist/styles.css"
+  },
+  "dependencies": {
+    "@egds/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/react-ethiopian-date-picker"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

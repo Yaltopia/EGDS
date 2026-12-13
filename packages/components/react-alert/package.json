@@ -1,0 +1,42 @@
+{
+  "name": "@egds/react-alert",
+  "version": "0.0.0",
+  "description": "Alert: information, success, warning and error messages, announced to screen readers. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/components/Alert/Alert.js",
+  "types": "./dist/components/Alert/Alert.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/Alert/Alert.d.ts",
+      "default": "./dist/components/Alert/Alert.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../react/scripts/css.mjs --only alert --out dist/styles.css"
+  },
+  "dependencies": {
+    "@egds/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/react-alert"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

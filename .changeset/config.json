@@ -3,7 +3,18 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@egds/tokens", "@egds/react"]],
+  "linked": [
+    [
+      "@egds/tokens",
+      "@egds/react",
+      "@egds/react-button",
+      "@egds/react-skip-link",
+      "@egds/react-alert",
+      "@egds/react-typography",
+      "@egds/react-ethiopian-date-picker",
+      "@egds/ethiopian-calendar"
+    ]
+  ],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

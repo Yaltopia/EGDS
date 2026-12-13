@@ -1,0 +1,42 @@
+{
+  "name": "@egds/react-button",
+  "version": "0.0.0",
+  "description": "Button: primary, secondary, warning and link-styled actions with a 44px target. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/components/Button/Button.js",
+  "types": "./dist/components/Button/Button.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/Button/Button.d.ts",
+      "default": "./dist/components/Button/Button.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../react/scripts/css.mjs --only button --out dist/styles.css"
+  },
+  "dependencies": {
+    "@egds/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/react-button"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
