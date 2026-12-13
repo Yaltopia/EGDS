@@ -24,7 +24,7 @@
 <p>Thank you for helping build better public digital services for Ethiopia. This document is the <strong>contribution law</strong> of the project. Every contribution — code, design, documentation, translation, research — is accepted only under these rules. Many of them are enforced automatically by CI and cannot be bypassed; the rest are enforced in review.</p>
 <p>By participating you agree to the <a href="../code-of-conduct/index.html">Code of Conduct</a>.</p>
 <h2 id="new-here-start-in-10-minutes">New here? Start in 10 minutes</h2>
-<p>You don&#39;t have to read all 12 rules before your first contribution. Most of them are checked automatically, and reviewers will help you with the rest.</p>
+<p>You don&#39;t have to read all 16 rules before your first contribution. Most of them are checked automatically, and reviewers will help you with the rest.</p>
 <ol>
 <li><strong>Pick something small.</strong> Issues labelled <a href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22good+first+issue%22"><code>good first issue</code></a> are scoped for newcomers. Issues labelled <a href="https://github.com/Yaltopia/EGDS/issues?q=is%3Aopen+label%3A%22help+wanted%22"><code>help wanted</code></a> are bigger. Comment on the issue to say you&#39;re taking it.</li>
 <li><strong>Open a ready-made environment.</strong> On the repository page, choose <strong>Code → Codespaces → Create codespace on main</strong>. The dev container installs everything and opens the site preview. Or set it up locally (see <a href="#setup">Setup</a>).</li>
@@ -62,7 +62,12 @@ Types: <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code
 Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</code>, <code>deps</code>, <code>governance</code>, <code>a11y</code>, <code>i18n</code>, <code>release</code>, <code>repo</code>.
 3.2 A breaking change uses <code>!</code> (<code>feat(react)!: …</code>) and a <code>BREAKING CHANGE:</code> footer, and requires an accepted RFC (Rule 8).
 3.3 One logical change per pull request. PRs are <strong>squash-merged</strong>; the PR title becomes the commit on <code>main</code>.
-3.4 Every PR that changes a published package includes a <a href="https://github.com/Yaltopia/EGDS/blob/main/.changeset/README.md">changeset</a> (<code>pnpm changeset</code>).</p>
+3.4 Every PR that changes a published package includes a <a href="https://github.com/Yaltopia/EGDS/blob/main/.changeset/README.md">changeset</a> (<code>pnpm changeset</code>).
+3.5 Keep PRs small. As a guide, under 400 changed lines, not counting generated site pages, lockfiles and tests. Split bigger work into a series of PRs that each leave <code>main</code> working.
+3.6 Don&#39;t mix concerns. Formatting, refactoring, dependency updates and translations go in their own PRs, apart from features and fixes.
+3.7 Your branch must be up to date with <code>main</code> before it can merge (<em>enforced by branch protection</em>). Update it with a merge or a rebase, then run <code>pnpm check</code> again.
+3.8 Never force-push a branch that someone else is working on or reviewing. On your own branch, push new commits during review; the PR is squash-merged, so the history is tidied for you.
+3.9 Name branches <code>type/short-description</code>, for example <code>feat/react-date-input</code> or <code>fix/tokens-link-contrast</code>.</p>
 <h3 id="rule-4-quality-gates-enforced-by-ci">Rule 4. Quality gates — <em>enforced by CI</em></h3>
 <p>A pull request is mergeable only when <strong>all</strong> of these pass:</p>
 <div class="doc-table" tabindex="0" role="region" aria-label="Table"><table>
@@ -96,12 +101,22 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 <tr>
 <td>Tests</td>
 <td><code>pnpm test</code></td>
-<td>Unit tests, <strong>WCAG 2.2 AA contrast</strong> of every token pair, <strong>axe-core</strong> on every component</td>
+<td>Unit tests, <strong>WCAG 2.2 AA contrast</strong> of every token pair, <strong>axe-core</strong> and Ethiopic text on every component</td>
 </tr>
 <tr>
 <td>Build</td>
 <td><code>pnpm build</code></td>
 <td>Packages build cleanly</td>
+</tr>
+<tr>
+<td>Component CSS</td>
+<td><code>pnpm check:css</code></td>
+<td>Colours from tokens only, logical properties only (Rule 13)</td>
+</tr>
+<tr>
+<td>Size budget</td>
+<td><code>pnpm check:size</code></td>
+<td>Gzipped size of the packages (Rule 14)</td>
 </tr>
 <tr>
 <td>Dependency licences</td>
@@ -130,7 +145,10 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 5.2 <strong>Forbidden</strong> in any dependency: GPL, AGPL, LGPL, SSPL, BUSL, &quot;Commons Clause&quot;, custom or missing licences. Government agencies and their vendors must be able to use the system without restriction.
 5.3 Exceptions (e.g. weak copyleft for <strong>test-only</strong> tools that are never redistributed) need an issue labelled <code>licence-exception</code>, approval from a majority of maintainers, and an entry with its reason in <a href="https://github.com/Yaltopia/EGDS/blob/main/scripts/check-licenses.mjs"><code>scripts/check-licenses.mjs</code></a>.
 5.4 Runtime dependencies of published packages must be kept to a minimum. Adding one needs maintainer approval in the PR. Explain why it can&#39;t be avoided, and give its size and maintenance status.
-5.5 The lockfile is committed. CI installs with <code>--frozen-lockfile</code>.</p>
+5.5 The lockfile is committed. CI installs with <code>--frozen-lockfile</code>.
+5.6 Published packages must not make requests to other sites. No CDN-loaded scripts, styles or fonts, no analytics, no tracking and no telemetry. Government services must be able to decide what their pages load.
+5.7 Published packages must stay within the size budget in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/browser-support.md">docs/browser-support.md</a> (<em>enforced by <code>pnpm check:size</code></em>).
+5.8 New development dependencies also need a reason in the PR. Prefer what Node.js and the existing tools already do. Dependabot updates follow the same review rules as any other PR.</p>
 <h3 id="rule-6-accessibility-is-mandatory">Rule 6. Accessibility is mandatory</h3>
 <p>6.1 Every component and pattern must meet <strong>WCAG 2.2 level AA</strong>. Accessibility barriers are bugs and are prioritised above new features.
 6.2 Every component must have: full keyboard operation, a visible focus state using the shared focus tokens, correct semantics and ARIA (prefer native HTML), an axe-core test, and a 44×44px minimum target size.
@@ -142,7 +160,10 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 7.2 Components must not hard-code user-facing text. Every string is a prop with an English default that can be translated.
 7.3 Use logical CSS properties (<code>inline-start</code>, not <code>left</code>) and design for text expansion of up to 40%.
 7.4 Date components must support the <strong>Ethiopian calendar</strong> as well as the Gregorian calendar, as described in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/localisation.md">docs/localisation.md</a>.
-7.5 Design for low-bandwidth networks and low-end Android devices: no large runtime dependencies, no web fonts required to render content, and pages must work before JavaScript loads where possible.</p>
+7.5 Design for low-bandwidth networks and low-end Android devices: no large runtime dependencies, no web fonts required to render content, and pages must work before JavaScript loads where possible.
+7.6 Translations follow <a href="../translations/index.html">docs/translations.md</a>. A language reviewer must be a native or fluent speaker and must not be the person who wrote the text.
+7.7 Draft or unreviewed text is never shown as final. Where a language has no reviewed text yet, show the English text marked <code>lang=&quot;en&quot;</code>.
+7.8 Use the same word for the same thing across the whole site and every component. To change an established term in a language, open a <strong>Translation</strong> issue first, because the change must be made everywhere at once.</p>
 <h3 id="rule-8-significant-changes-need-an-rfc">Rule 8. Significant changes need an RFC</h3>
 <p>The following need an <strong>accepted RFC</strong> in <a href="https://github.com/Yaltopia/EGDS/tree/main/docs/rfcs/"><code>docs/rfcs/</code></a> before implementation PRs are reviewed:</p>
 <ul>
@@ -152,21 +173,49 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 <li>adding a new package.</li>
 </ul>
 <p>The process: copy <code>docs/rfcs/0000-template.md</code>, open a PR, then a <strong>minimum 14-day</strong> public comment period follows. Maintainers decide by lazy consensus. If there are objections, maintainers vote, as described in <a href="../governance/index.html">GOVERNANCE.md</a>.</p>
+<p><strong>Issue first.</strong> Before you write an RFC, open an issue with the <strong>Component or pattern proposal</strong> form and wait for a maintainer to agree that the need is real. Before you write code for anything bigger than a small fix, agree on the approach in an issue. Pull requests for new components that have no accepted RFC are closed, however good the code is.</p>
+<p><strong>No RFC needed</strong> for: bug fixes; accessibility fixes; documentation and translation fixes; a new state or variant of an existing component that changes no existing API; new tokens that rename or remove nothing; and tooling changes that don&#39;t change these rules. These still need an issue if they are more than a small fix.</p>
 <h3 id="rule-9-national-symbols-branding-and-data">Rule 9. National symbols, branding and data</h3>
 <p>9.1 Do <strong>not</strong> add the national emblem, coat of arms, ministry or agency logos, seals, or signatures. These are not ours to license. Services add their own official marks under their own authority.
 9.2 Flag-inspired colours are allowed as design tokens. They must not be used to imply that the design system or any example is an official government service.
 9.3 Examples, tests and screenshots must use <strong>fictional data only</strong>. Never include real names, Fayda/national ID numbers, phone numbers, TIN numbers, addresses or other personal data.
-9.4 Never commit secrets, tokens or credentials.</p>
+9.4 Never commit secrets, tokens or credentials, including in <code>.env</code> files, screenshots or test fixtures.
+9.5 If a secret is committed by mistake, deleting it in a new commit is not enough: it stays in the history. Tell the maintainers privately through the <a href="https://github.com/Yaltopia/EGDS/security/advisories/new">security form</a>, and revoke or rotate the secret straight away.
+9.6 Demo pages and screenshots carry a visible &quot;Example — not a real service&quot; banner, as described in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/brand-policy.md">docs/brand-policy.md</a>.</p>
 <h3 id="rule-10-review-and-merge">Rule 10. Review and merge</h3>
 <p>10.1 <code>main</code> is protected. No direct pushes, no force pushes, and no merging your own PR.
 10.2 Every PR needs approval from <strong>two maintainers who are not the author</strong>. At least one of them must be an accessibility reviewer for changes to components or templates. A code owner for the affected paths must also approve (<a href="https://github.com/Yaltopia/EGDS/tree/main/.github/CODEOWNERS">CODEOWNERS</a>).
 10.3 Changes to user-facing strings also need approval from a <strong>native-speaker language reviewer</strong> for each language changed. Machine translations are never merged without that review.
 10.4 Changes to licensing, governance or these rules need a Steering Group vote, as described in <a href="../governance/index.html">GOVERNANCE.md</a>.
 10.5 All CI gates are required status checks. All review conversations must be resolved.
-10.6 Reviewers respond within <strong>5 working days</strong>. Authors who don&#39;t respond for <strong>30 days</strong> may have their PR closed. They can reopen it at any time.</p>
+10.6 Reviewers respond within <strong>5 working days</strong>. Authors who don&#39;t respond for <strong>30 days</strong> may have their PR closed. They can reopen it at any time.
+10.7 Only maintainers merge. When a PR is ready, the author doesn&#39;t merge it, even with the right permissions. Maintainers squash-merge it once every check passes and every approval is in.
+10.8 To take an issue, comment on it. If there is no draft PR or update within <strong>14 days</strong>, the issue is free for someone else to take.
+10.9 A reviewer&#39;s request for changes stands until that reviewer approves or a maintainer dismisses it with a written reason.</p>
 <h3 id="rule-11-security">Rule 11. Security</h3>
-<p>Report vulnerabilities privately as described in <a href="../security/index.html">SECURITY.md</a>. Never report them in public issues or PRs.</p>
-<h3 id="rule-12-consequences">Rule 12. Consequences</h3>
+<p>11.1 Report vulnerabilities privately as described in <a href="../security/index.html">SECURITY.md</a>. Never report them in public issues or PRs.
+11.2 Components must not inject raw HTML (<code>dangerouslySetInnerHTML</code>) or build code from strings (<code>eval</code>, <code>new Function</code>) (<em>enforced by <code>pnpm lint</code></em>). Render text and children instead.
+11.3 Components must not read or store personal data on their own, for example in <code>localStorage</code> or cookies. The service decides what to keep.
+11.4 Workflow changes in <code>.github/workflows/</code> need a maintainer review. Pin actions to a release, give each job the least permissions it needs, and never print a secret to the log.</p>
+<h3 id="rule-12-definition-of-done">Rule 12. Definition of done</h3>
+<p>12.1 A new or changed component is done only when it meets the <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/contributing/definition-of-done.md">definition of done</a>: agreed in an issue and RFC; every state built; keyboard, axe-core and Ethiopic-text tests; tokens and logical properties only; manual screen-reader, zoom and 320px checks; a guidance page; an explorer entry with text for all six languages, or English marked <code>lang=&quot;en&quot;</code>; and a changeset.
+12.2 Each component folder needs a <code>describe(&#39;Name&#39;, …)</code> test block that runs axe-core and renders Ethiopic text (<em>enforced by <code>pnpm test</code></em>).
+12.3 If an item does not apply, say why in the PR.</p>
+<h3 id="rule-13-design-tokens-and-css-enforced-by-ci">Rule 13. Design tokens and CSS — <em>enforced by CI</em></h3>
+<p>13.1 <code>packages/tokens/src/tokens.json</code> is the single source of truth. Component CSS uses only <code>--egds-*</code> custom properties for colour (<em>enforced by <code>pnpm check:css</code></em>), and should use them for spacing, type, radius, shadow and motion. Raw px values are only for hairlines, such as a 1px border.
+13.2 Component CSS uses logical properties only: <code>margin-inline-start</code>, <code>inset-block-start</code>, <code>inline-size</code>, <code>text-align: start</code> (<em>enforced by <code>pnpm check:css</code></em>).
+13.3 A new colour token needs its contrast pairs in <code>packages/tokens/test/contrast.test.ts</code> (Rule 6.3).
+13.4 Token names describe a purpose, not a value: <code>--egds-color-danger</code>, not <code>--egds-color-red</code>. Renaming or removing a token is a breaking change (Rule 15).
+13.5 Classes use the <code>egds-</code> prefix and the <code>.egds-block__element--modifier</code> form. Don&#39;t style bare element selectors outside <code>base.css</code>.</p>
+<h3 id="rule-14-browser-support-and-performance-budget">Rule 14. Browser support and performance budget</h3>
+<p>14.1 Components must work in the browsers listed in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/browser-support.md">docs/browser-support.md</a>, including Chrome, Samsung Internet and Edge, and must use only Baseline widely available features unless there is a working fallback.
+14.2 In every other browser, content and forms must still work as plain HTML.
+14.3 A service page built with EGDS should load in <strong>200 KB</strong> or less on first load. The packages have their own gzipped budgets (<em>enforced by <code>pnpm check:size</code></em>). Raising a budget needs maintainer approval.</p>
+<h3 id="rule-15-breaking-changes-and-deprecation">Rule 15. Breaking changes and deprecation</h3>
+<p>15.1 The packages follow Semantic Versioning, as described in <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/release-process.md">docs/release-process.md</a>.
+15.2 A breaking change needs an accepted RFC, <code>!</code> in the PR title, a <code>BREAKING CHANGE:</code> footer, and a migration note in the changeset.
+15.3 Nothing is removed without a deprecation first: a <code>@deprecated</code> tag naming the replacement, an announcement in the changeset, and at least one release (and 3 months) of warning.</p>
+<h3 id="rule-16-consequences">Rule 16. Consequences</h3>
 <p>Contributions that break these rules will not be merged. Repeated or deliberate violations, such as falsified sign-offs or knowingly submitting unlicensed material, are handled as Code of Conduct violations. Unlicensed material is removed from history where possible.</p>
 <hr>
 <h2 id="part-2-how-to-contribute">Part 2 — How to contribute</h2>
@@ -179,8 +228,8 @@ pnpm check          # run every gate
 </code></pre>
 <h3 id="workflow">Workflow</h3>
 <ol>
-<li><strong>Find or open an issue.</strong> For anything bigger than a small fix, agree on the approach in the issue first. For new components, see Rule 8.</li>
-<li><strong>Fork and branch:</strong> <code>feat/react-date-input</code>, <code>fix/tokens-link-contrast</code>.</li>
+<li><strong>Find or open an issue.</strong> For anything bigger than a small fix, agree on the approach in the issue first. For new components, see Rule 8. Comment to take it (Rule 10.8).</li>
+<li><strong>Fork and branch:</strong> <code>feat/react-date-input</code>, <code>fix/tokens-link-contrast</code> (Rule 3.9).</li>
 <li><strong>Make the change</strong> with tests. Run <code>pnpm check</code>.</li>
 <li><strong>Add a changeset</strong> if a published package changed: <code>pnpm changeset</code>.</li>
 <li><strong>Commit with sign-off:</strong> <code>git commit -s -m &quot;feat(react): add DateInput&quot;</code>.</li>
@@ -192,7 +241,7 @@ pnpm check          # run every gate
 packages/react    React components (+ styles.css)
 docs/             Principles, accessibility, localisation, ADRs, RFCs
 site/             Project website: static HTML in six languages
-scripts/          Enforcement scripts (DCO, licence headers, dependency licences)
+scripts/          Enforcement scripts (DCO, licence headers, dependency licences, CSS, size)
 scripts/site/     Site build: component registry, explorer, Markdown pages, link check
 .devcontainer/    Ready-made environment for GitHub Codespaces and VS Code
 LICENSES/         Full licence texts
@@ -241,6 +290,7 @@ LICENSES/         Full licence texts
 </tbody></table>
 </div><p>Every page has an <strong>Edit this page on GitHub</strong> link that goes to the right file. CI fails if the generated pages are stale or if a link is broken.</p>
 <h3 id="adding-a-component-after-the-rfc-is-accepted">Adding a component (after the RFC is accepted)</h3>
+<p>Work through the <a href="https://github.com/Yaltopia/EGDS/blob/main/docs/contributing/definition-of-done.md">definition of done</a>. These are the files you will touch:</p>
 <pre tabindex="0"><code>packages/react/src/components/Name/Name.tsx   SPDX header, all strings as props
 packages/react/src/css/name.css               .egds-name classes, tokens only — no raw colours
 packages/react/scripts/css.mjs                add the part to PARTS and the component to COMPONENT_CSS
@@ -253,7 +303,7 @@ scripts/site/registry.mjs                     explorer entry with preview, code 
 <h3 id="non-code-contributions">Non-code contributions</h3>
 <p>User research, service examples from Ethiopian agencies, translations, accessibility testing with real assistive-technology users, and design reviews are all valuable. Open an issue using the matching template.</p>
 <p>Questions? See <a href="https://github.com/Yaltopia/EGDS/blob/main/SUPPORT.md">SUPPORT.md</a>.</p>
-<p class="doc-edit"><a href="https://github.com/Yaltopia/EGDS/edit/main/CONTRIBUTING.md">Edit this page on GitHub</a><a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Docs%3A%20CONTRIBUTING.md%3A%20">Report a problem with this page</a><span>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></span></p></article><aside class="doc-toc"><nav aria-labelledby="toc-h"><p class="t-label" id="toc-h">On this page</p><ol><li><a href="#new-here-start-in-10-minutes">New here? Start in 10 minutes</a></li><li><a href="#part-1-the-rules">Part 1 — The rules</a><ol><li><a href="#rule-1-licensing-of-contributions">Rule 1. Licensing of contributions</a></li><li><a href="#rule-2-developer-certificate-of-origin-dco-enforced-by-ci">Rule 2. Developer Certificate of Origin (DCO)</a></li><li><a href="#rule-3-commit-and-pull-request-format-enforced-by-ci">Rule 3. Commit and pull request format</a></li><li><a href="#rule-4-quality-gates-enforced-by-ci">Rule 4. Quality gates</a></li><li><a href="#rule-5-dependencies">Rule 5. Dependencies</a></li><li><a href="#rule-6-accessibility-is-mandatory">Rule 6. Accessibility is mandatory</a></li><li><a href="#rule-7-multilingual-and-local-context">Rule 7. Multilingual and local context</a></li><li><a href="#rule-8-significant-changes-need-an-rfc">Rule 8. Significant changes need an RFC</a></li><li><a href="#rule-9-national-symbols-branding-and-data">Rule 9. National symbols, branding and data</a></li><li><a href="#rule-10-review-and-merge">Rule 10. Review and merge</a></li><li><a href="#rule-11-security">Rule 11. Security</a></li><li><a href="#rule-12-consequences">Rule 12. Consequences</a></li></ol></li><li><a href="#part-2-how-to-contribute">Part 2 — How to contribute</a><ol><li><a href="#setup">Setup</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#repository-layout">Repository layout</a></li><li><a href="#working-on-the-website">Working on the website</a></li><li><a href="#adding-a-component-after-the-rfc-is-accepted">Adding a component (after the RFC is accepted)</a></li><li><a href="#non-code-contributions">Non-code contributions</a></li></ol></li></ol><a class="doc-toc__top" href="#top">Back to top ↑</a></nav></aside></div></main><footer class="footer eg-footer"><div class="wrap"><div class="eg-foot">
+<p class="doc-edit"><a href="https://github.com/Yaltopia/EGDS/edit/main/CONTRIBUTING.md">Edit this page on GitHub</a><a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Docs%3A%20CONTRIBUTING.md%3A%20">Report a problem with this page</a><span>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></span></p></article><aside class="doc-toc"><nav aria-labelledby="toc-h"><p class="t-label" id="toc-h">On this page</p><ol><li><a href="#new-here-start-in-10-minutes">New here? Start in 10 minutes</a></li><li><a href="#part-1-the-rules">Part 1 — The rules</a><ol><li><a href="#rule-1-licensing-of-contributions">Rule 1. Licensing of contributions</a></li><li><a href="#rule-2-developer-certificate-of-origin-dco-enforced-by-ci">Rule 2. Developer Certificate of Origin (DCO)</a></li><li><a href="#rule-3-commit-and-pull-request-format-enforced-by-ci">Rule 3. Commit and pull request format</a></li><li><a href="#rule-4-quality-gates-enforced-by-ci">Rule 4. Quality gates</a></li><li><a href="#rule-5-dependencies">Rule 5. Dependencies</a></li><li><a href="#rule-6-accessibility-is-mandatory">Rule 6. Accessibility is mandatory</a></li><li><a href="#rule-7-multilingual-and-local-context">Rule 7. Multilingual and local context</a></li><li><a href="#rule-8-significant-changes-need-an-rfc">Rule 8. Significant changes need an RFC</a></li><li><a href="#rule-9-national-symbols-branding-and-data">Rule 9. National symbols, branding and data</a></li><li><a href="#rule-10-review-and-merge">Rule 10. Review and merge</a></li><li><a href="#rule-11-security">Rule 11. Security</a></li><li><a href="#rule-12-definition-of-done">Rule 12. Definition of done</a></li><li><a href="#rule-13-design-tokens-and-css-enforced-by-ci">Rule 13. Design tokens and CSS</a></li><li><a href="#rule-14-browser-support-and-performance-budget">Rule 14. Browser support and performance budget</a></li><li><a href="#rule-15-breaking-changes-and-deprecation">Rule 15. Breaking changes and deprecation</a></li><li><a href="#rule-16-consequences">Rule 16. Consequences</a></li></ol></li><li><a href="#part-2-how-to-contribute">Part 2 — How to contribute</a><ol><li><a href="#setup">Setup</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#repository-layout">Repository layout</a></li><li><a href="#working-on-the-website">Working on the website</a></li><li><a href="#adding-a-component-after-the-rfc-is-accepted">Adding a component (after the RFC is accepted)</a></li><li><a href="#non-code-contributions">Non-code contributions</a></li></ol></li></ol><a class="doc-toc__top" href="#top">Back to top ↑</a></nav></aside></div></main><footer class="footer eg-footer"><div class="wrap"><div class="eg-foot">
 <div class="eg-foot__top">
 <div class="eg-foot__brand"><a class="nav__logo" href="../../en/index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a><p class="eg-foot__lede">Open components for Ethiopian public websites.</p><p class="eg-foot__actions"><a class="eg-gh eg-foot__gh" href="https://github.com/Yaltopia/EGDS"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="eg-foot__more" href="../../en/contribute/index.html">Contribute →</a></p></div>
 <nav class="eg-foot__cols" aria-label="Project">

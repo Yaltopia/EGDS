@@ -30,12 +30,16 @@ jobs:
         run: pnpm lint
       - name: SPDX licence headers
         run: pnpm check:headers
+      - name: Component CSS uses tokens and logical properties
+        run: pnpm check:css
       - name: Typecheck
         run: pnpm typecheck
       - name: Tests (incl. WCAG contrast + axe-core)
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Size budget
+        run: pnpm check:size
       - name: Dependency licence allowlist
         run: pnpm check:licenses
       - name: Component explorer is in sync with the registry
