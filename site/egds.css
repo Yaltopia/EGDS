@@ -788,3 +788,45 @@ select.eg-date__in { padding-right: 4px; }
 .egh-row:hover .egh-count, .egh-row:focus-visible .egh-count { background: rgb(255 255 255 / .16); }
 .egh-sheet__body .egh-more { display: flex; }
 .su-copy .m-arrow, .su-copy::after { display: none !important; }
+
+/* ---------- contributor wall (home pages, written by build-components.mjs from community.json) ---------- */
+.eg-wall { position: relative; overflow: hidden; }
+.eg-wall::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 11%, transparent) 1px, transparent 1px); background-size: 18px 18px;
+  -webkit-mask: radial-gradient(80% 70% at 70% 40%, #000 20%, transparent 75%); mask: radial-gradient(80% 70% at 70% 40%, #000 20%, transparent 75%); }
+.eg-wall__eyebrow { margin: 0; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.eg-wall__stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eg-wall__stats li { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: color-mix(in oklab, var(--bg) 35%, #fff); font-size: 14px; color: var(--muted); }
+.eg-wall__stats b { margin-right: 2px; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; }
+.eg-wall__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.eg-wall__person a { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; padding: 22px 12px 18px; border: 1px solid var(--line-strong);
+  border-radius: 18px; background: color-mix(in oklab, var(--bg) 30%, #fff); color: var(--ink); text-align: center; text-decoration: none;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.eg-wall__person a:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 18px 36px -22px rgb(29 26 22 / .45); }
+.eg-wall__person a:focus-visible { outline: 2px solid #0f47af; outline-offset: 3px; }
+.eg-wall__person img, .eg-wall__initial, .eg-wall__plus { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 10px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px color-mix(in oklab, var(--accent) 70%, transparent); }
+.eg-wall__initial { background: var(--accent); color: #fff; font: 600 28px/1 var(--font-display); }
+.eg-wall__name { max-width: 100%; overflow: hidden; font-size: 15px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.eg-wall__n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eg-wall__person--you a { border-style: dashed; border-width: 1.5px; background: transparent; }
+.eg-wall__plus { background: color-mix(in oklab, var(--accent) 12%, #fff); color: var(--accent); box-shadow: 0 0 0 2px #fff, 0 0 0 4px color-mix(in oklab, var(--accent) 35%, transparent);
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.eg-wall__person--you a:hover .eg-wall__plus { background: var(--accent); color: #fff; transform: rotate(90deg); }
+/* empty seats: room still to fill, fading out */
+.eg-wall__ghost { min-height: 168px; border: 1.5px dashed color-mix(in oklab, var(--ink) 16%, transparent); border-radius: 18px;
+  background: radial-gradient(circle at 50% 58px, color-mix(in oklab, var(--ink) 6%, transparent) 36px, transparent 37px);
+  opacity: max(.15, calc(1 - (var(--i) - 1) * .08)); }
+.eg-wall__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 32px 0 0; }
+@media (max-width: 639px) {
+  .eg-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eg-wall__ghost:nth-of-type(n + 7) { display: none; }
+  .eg-wall__foot .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .eg-wall__grid > li { animation: eg-wall-in linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 2%) entry calc(60% + var(--i) * 2%); }
+  }
+}
+@keyframes eg-wall-in { from { opacity: 0; translate: 0 16px; scale: .96; } }
+@media (prefers-reduced-motion: reduce) { .eg-wall__person a, .eg-wall__plus { transition: none; } .eg-wall__person a:hover { transform: none; } }
