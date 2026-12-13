@@ -171,8 +171,14 @@ function main(lang) {
   const stable = components.filter((c) => c.status === 'stable').length;
   const title = navLabel(lang);
   return `<main id="top" class="cx" data-cx-lang-default="${lang}">
+<div class="wrap cx-mbar" data-cx-mbar>
+<button class="cx-mbar__menu" type="button" aria-expanded="false" aria-controls="cx-side" data-cx-open><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="cx-mbar__t"><small>Browse components</small><b data-cx-current>Introduction</b></span><span class="cx-mbar__pos" data-cx-pos></span></button>
+<a class="cx-mbar__step" href="#top" data-cx-prev><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="egds-visually-hidden" data-cx-prev-l>Previous</span></a>
+<a class="cx-mbar__step" href="#top" data-cx-next><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m8 4.5 5.5 5.5L8 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="egds-visually-hidden" data-cx-next-l>Next</span></a>
+</div>
 <div class="wrap cx__wrap">
-<aside class="cx__side" aria-label="Component list">
+<aside class="cx__side" id="cx-side" aria-label="Component list">
+<div class="cx__side-head"><p class="cx__side-title">Components</p><button class="cx__side-close" type="button" aria-label="Close component list" data-cx-close><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div class="cx__filter" role="search" aria-label="Components">
 <label class="egds-visually-hidden" for="cx-filter">Find a component</label>
 <svg class="cx__filter-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
