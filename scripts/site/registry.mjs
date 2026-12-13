@@ -114,7 +114,7 @@ const S = {
 S.aa = S.en; // Afar: translator wanted, English until a native speaker translates
 
 import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
-import { EXTRA, EXTRA_COMPONENTS, searchMarkup, searchResultsMarkup } from './registry-extra.mjs';
+import { EXTRA, EXTRA_COMPONENTS, searchMarkup } from './registry-extra.mjs';
 
 /** Sample strings: the language's own, then English for any key not yet translated. */
 export const strings = (lang) => ({ ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
