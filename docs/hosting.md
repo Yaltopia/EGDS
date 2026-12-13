@@ -104,6 +104,12 @@ curl -sI https://<domain>/en/ | grep -iE 'HTTP/|content-security-policy|strict-t
 | `*.pages.dev` works but the domain shows 522 or 404 | The domain isn't attached to the project. Repeat step 3                                         |
 | "Star" instead of numbers on the contribute page    | `site/community.json` is missing. Run `node scripts/site/update-community.mjs` before deploying |
 
+## Search engines
+
+Every page carries a canonical address, `hreflang` links to the same page in the other languages, social cards (with `site/brand/og-card.png`) and, on the home pages, structured data. The build also writes `site/robots.txt` and `site/sitemap.xml`. All of them use the address in `SITE` at the top of [`scripts/site/seo.mjs`](../scripts/site/seo.mjs): a fork that publishes on another domain changes it there and runs `pnpm site:build`.
+
+After the first deploy, add the site to Google Search Console and Bing Webmaster Tools and submit `https://<domain>/sitemap.xml`.
+
 ## Community numbers
 
 The contribute page and the GitHub links show stars, open issues and contributor counts. These come from `site/community.json`, which `scripts/site/update-community.mjs` writes at deploy time. The visitor's browser never contacts GitHub, so the privacy page's promise holds. For a fork, set `EGDS_REPO=<owner>/<repo>` to count your own repository. The GitHub workflow does this automatically.

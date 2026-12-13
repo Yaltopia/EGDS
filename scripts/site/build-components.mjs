@@ -18,6 +18,7 @@ import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
 import { withLandingPictures } from './pages-landing.mjs';
+import { languageMap, robots, sitemap, withSeo } from './seo.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -609,6 +610,12 @@ for (const { code } of LANGS) {
   }
   outputs.set(`site/search/${code}.json`, JSON.stringify(entries) + '\n');
 }
+
+// ---------------------------------------------------------------- search engines: canonical, hreflang, social cards, sitemap (seo.mjs)
+const langMap = languageMap(outputs);
+for (const [rel, html] of outputs) if (rel.endsWith('.html')) outputs.set(rel, withSeo(rel, html, langMap));
+outputs.set('site/sitemap.xml', sitemap(langMap));
+outputs.set('site/robots.txt', robots());
 
 let stale = 0;
 for (const [rel, content] of outputs) {
