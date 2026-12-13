@@ -78,3 +78,48 @@ describe('Alert', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe('Button icons', () => {
+  const Arrow = () => (
+    <svg data-testid="arrow" viewBox="0 0 20 20">
+      <path d="M7 4l6 6-6 6" />
+    </svg>
+  );
+  it('puts an icon before or after the label, hidden from screen readers', () => {
+    const { container } = render(
+      <Button iconStart={<Arrow />} iconEnd={<Arrow />}>
+        ቀጥል / Continue
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'ቀጥል / Continue' });
+    const parts = [...button.children].map((el) => el.className);
+    expect(parts).toEqual([
+      'egds-button__icon',
+      'egds-button__label',
+      'egds-button__icon egds-button__icon--end',
+    ]);
+    for (const icon of container.querySelectorAll('.egds-button__icon'))
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('keeps the label as the accessible name when only the icon shows', async () => {
+    const { container } = render(
+      <Button variant="secondary" iconStart={<Arrow />} hideLabel>
+        ፈልግ / Search
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'ፈልግ / Search' });
+    expect(button.className).toContain('egds-button--icon-only');
+    await expectNoA11yViolations(container);
+  });
+
+  it('shows the spinner in place of the start icon while loading', () => {
+    render(
+      <Button loading iconStart={<Arrow />}>
+        Sending
+      </Button>,
+    );
+    expect(screen.queryByTestId('arrow')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Sending' }).getAttribute('aria-busy')).toBe('true');
+  });
+});

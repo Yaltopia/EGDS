@@ -58,7 +58,7 @@
   --egds-color-disabled: #ECEEF0;
   --egds-color-disabled-text: #545C67;
   --egds-color-disabled-border: #C3C8CE;
-  --egds-font-family-base: 'Noto Sans Ethiopic', 'Noto Sans', 'Nyala', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --egds-font-family-base: 'Noto Sans Ethiopic', 'Noto Sans', 'Noto Sans Arabic', 'Nyala', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --egds-font-family-mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --egds-font-size-xs: 0.875rem;
   --egds-font-size-sm: 1rem;

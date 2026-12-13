@@ -4,6 +4,8 @@
 
 Components must support at least: **Amharic (am)**, **Afaan Oromoo (om)**, **Tigrinya (ti)**, **Somali (so)**, **Afar (aa)** and **English (en)**. Amharic and Tigrinya use Ethiopic (Ge'ez) script. Afaan Oromoo, Somali and Afar use Latin script.
 
+Components must also work in **Arabic (ar)**, written right to left, which some services use alongside these languages. The component explorer previews every component in Arabic. Set `dir="rtl"` with `lang="ar"`; because components use logical CSS properties, they mirror without extra code. Mirror directional icons, such as arrows, and not others.
+
 ## Rules for components
 
 - Do not hard-code user-facing strings. Every string is a prop with an English default.
@@ -13,12 +15,12 @@ Components must support at least: **Amharic (am)**, **Afaan Oromoo (om)**, **Tig
 
 ## Typography for Ethiopic script
 
-- Recommended font: **Noto Sans Ethiopic** (OFL-1.1). The token stack falls back to Nyala (Windows) and system fonts. Content must stay readable if web fonts fail to load.
+- Recommended font: **Noto Sans Ethiopic** (OFL-1.1), with **Noto Sans Arabic** for Arabic. The token stack falls back to Nyala (Windows) and system fonts. Load each with a `unicode-range`, so a page downloads only the scripts it shows. Content must stay readable if web fonts fail to load.
 - Ethiopic glyphs are visually dense. The base line-height is **1.6**, and body text should not go below 16px.
 - Do not use faux bold or italic on Ethiopic text. Use font weight only, and avoid italics.
 - Ethiopic punctuation (`።` full stop, `፣` comma, `፤` semicolon) must not be replaced with Latin punctuation.
 
-## Ethiopian calendar (planned: DateInput)
+## Ethiopian calendar (Ethiopian date picker and date input)
 
 - 13 months: 12 months of 30 days, plus **Pagume** with 5 days (6 in a leap year).
 - The year is about 7–8 years behind the Gregorian year. New Year (Meskerem 1) falls on 11 September, or 12 September before a Gregorian leap year.

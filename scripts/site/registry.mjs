@@ -21,10 +21,35 @@ export const LANGS = [
   { code: 'en', name: 'English' },
 ];
 
+/**
+ * Preview languages of the component explorer: the site languages, plus Arabic, written right to
+ * left. Arabic is a preview language only (no Arabic site pages yet); strings without an Arabic
+ * version show in English.
+ */
+export const PREVIEW_LANGS = [...LANGS.slice(0, -1), { code: 'ar', name: 'العربية', dir: 'rtl' }, LANGS.at(-1)];
+export const dirOf = (code) => PREVIEW_LANGS.find((l) => l.code === code)?.dir ?? 'ltr';
+
 /** Languages whose sample strings still need sign-off by a native-speaker language reviewer. */
-export const REVIEW = ['om', 'ti', 'so'];
+export const REVIEW = ['om', 'ti', 'so', 'ar'];
 
 const S = {
+  ar: {
+    continue: 'متابعة', back: 'رجوع', delete: 'حذف الطلب',
+    skip: 'تخطَّ إلى المحتوى الرئيسي',
+    received: 'استلمنا طلبك', receivedBody: 'يظهر رقمك المرجعي في الصفحة التالية.',
+    warning: 'تنتهي صلاحية تصريحك خلال 3 أيام',
+    error: 'هناك مشكلة', errDate: 'أدخل تاريخ ميلادك', errPhone: 'أدخل رقم هاتف، مثل 0911 234 567',
+    dob: 'تاريخ الميلاد', dobHint: 'مثلًا: 3 تاهساس 2019', day: 'اليوم', month: 'الشهر', year: 'السنة',
+    phone: 'رقم الهاتف', phoneHint: 'نستخدمه فقط لإرسال تحديثات عن هذا الطلب.',
+    name: 'الاسم الكامل', nameHint: 'كما يظهر في بطاقة هويتك',
+    id: 'رقم فايدا', idHint: '12 رقمًا، مطبوعة تحت صورتك',
+    upload: 'تحميل مستند', uploadHint: 'PDF أو JPG، حتى 5 ميغابايت', choose: 'اختيار ملف', noFile: 'لم يتم اختيار ملف',
+    search: 'ابحث في هذا الموقع', searchBtn: 'بحث',
+    how: 'كيف تريد استلام شهادتك؟', post: 'بالبريد', office: 'استلامها من مكتب الكبلي', email: 'بالبريد الإلكتروني',
+    home: 'الرئيسية', services: 'الخدمات', licences: 'الرخص التجارية',
+    language: 'اللغة',
+    banner: 'هذا موقع خدمة عامة على عنوان ‎.gov.et.', bannerHow: 'كيف تتحقق',
+  },
   en: {
     continue: 'Continue', back: 'Back', delete: 'Delete application',
     skip: 'Skip to main content',
@@ -114,7 +139,7 @@ const S = {
 S.aa = S.en; // Afar: translator wanted, English until a native speaker translates
 
 import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
-import { EXTRA, EXTRA_COMPONENTS } from './registry-extra.mjs';
+import { EXTRA, EXTRA_COMPONENTS, searchMarkup } from './registry-extra.mjs';
 
 /** Sample strings: the language's own, then English for any key not yet translated. */
 export const strings = (lang) => ({ ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
@@ -225,7 +250,11 @@ ${[
 
 <Button>${t.continue}</Button>
 <Button variant="secondary">${t.back}</Button>
-<Button variant="danger">${t.delete}</Button>`,
+<Button variant="danger">${t.delete}</Button>
+
+// An icon before or after the label; hideLabel shows the icon only
+<Button iconEnd={<ArrowIcon className="egds-button__icon--mirror" />}>${t.continue}</Button>
+<Button variant="secondary" iconStart={<SearchIcon />} hideLabel>${t.searchBtn}</Button>`,
     policy: {
       use: ['Use a button to make something happen: submit, save, continue, delete.'],
       dont: [
@@ -236,9 +265,12 @@ ${[
         'One primary button per page section, for the main action.',
         'Danger buttons are only for destructive actions, and are followed by a confirmation step.',
         'Buttons default to `type="button"`. Set `type="submit"` explicitly in forms.',
+        'An icon is optional: before the label (`iconStart`) for the action’s object (search, download), after it (`iconEnd`) for direction (continue). One icon per button. Icons are 1.25em, in the text colour, and follow the writing direction; add `egds-button__icon--mirror` to an arrow so it points the right way in Arabic.',
+        'Icon only (`hideLabel`) is for well-known actions in tight spaces: search, close, menu. The label stays in the button for screen readers and voice control.',
       ],
       a11y: [
         'Minimum target size 44×44px (WCAG 2.5.5). Do not shrink it with custom CSS.',
+        'Icons are decorative (`aria-hidden="true"`); the label names the button, also when it is visually hidden.',
         'The focus ring must stay visible. Never remove the outline.',
         'Icon-only buttons need an accessible name (`aria-label`).',
       ],
@@ -575,21 +607,25 @@ ${['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', '�
     name: 'Search',
     group: 'Forms',
     status: 'draft',
-    summary: 'Site search that accepts Ethiopic and Latin input. Works as a plain GET form without JavaScript.',
-    preview: (t) => `<form class="egds-search" role="search" action="#" method="get">
-  <label class="egds-visually-hidden" for="cx-search">${t.search}</label>
-  <input class="egds-input" id="cx-search" name="q" type="search" placeholder="${t.search}">
-  <button class="egds-button egds-button--primary" type="submit">${t.searchBtn}</button>
-</form>`,
+    summary: 'Search with suggestions as people type, matched across Ethiopic spelling variants. A plain GET form without JavaScript.',
+    preview: (t) => searchMarkup(t),
     policy: {
-      use: ['Use on sites with more than about 20 pages of content.'],
-      dont: ['Do not make search the only way to find content.'],
+      use: ['Use on sites with more than about 20 pages, or when people arrive knowing the name of what they need: a service, a form, an office.'],
+      dont: ['Do not make search the only way to find content.', 'Do not search as people type and move them to a results page; suggest, and let them choose.', 'Do not put a search box on a form page.'],
       rules: [
-        'Submit with GET so results can be bookmarked and shared.',
-        'Match Ethiopic text regardless of fidel variants where possible (ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ).',
+        'Submit with GET (`?q=`) so results can be bookmarked and shared.',
+        'Match Ethiopic spelling variants: ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ, ጸ/ፀ and ሃ/ሀ, ኣ/አ. Say on the results page that you do.',
+        'Suggest at most 6 items, starting after the first character. A suggestion names a page or a service, never a query.',
+        'Results page: the query stays in the box; the heading gives the count and the query; each result shows where it sits in the site.',
+        'No results: say so plainly and give three ways forward.',
       ],
-      a11y: ['The label may be visually hidden here only, because the button and `role="search"` give context.'],
-      content: ['Show the number of results and the query on the results page.'],
+      a11y: [
+        'Use `role="search"` on the form. The label may be visually hidden only here, because the button and the landmark name it.',
+        'Suggestions follow the ARIA combobox pattern: `aria-expanded`, `aria-controls` and `aria-activedescendant` on the input; Up and Down move, Enter chooses, Escape closes and then clears.',
+        'The clear button is a `<button type="button">` with a label, and returns focus to the input.',
+        'Announce the number of suggestions or "No suggestions" through a status message.',
+      ],
+      content: ['The hint inside the box shows an example in two scripts. It never replaces the label.', 'Write result titles as the page’s h1, and snippets in plain language.'],
     },
   },
 ];

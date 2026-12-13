@@ -7,16 +7,17 @@
  *   node scripts/site/build-components.mjs           write the pages
  *   node scripts/site/build-components.mjs --check   fail if any page is missing or stale (CI)
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
+import { components, groups, LANGS, PREVIEW_LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
 import { styles as reactStyles } from '../../packages/react/scripts/css.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
+import { BUDGET, kb, makeWeigher, NETWORKS } from './weight.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -57,6 +58,30 @@ const previewLang = (code) => (code === 'aa' ? 'en' : code);
 const navLabel = (lang) => plain(lang, 'components');
 
 // ---------------------------------------------------------------- page body
+let weigher;
+const weights = new Map();
+function weightOf(c) {
+  if (!weights.has(c.id)) {
+    weigher ??= makeWeigher(ROOT);
+    const all = dedent(c.preview(strings('en'))) + (c.states ?? []).map((s, i) => s.html(strings('en'), `w${i}`)).join('');
+    weights.set(c.id, weigher(c.id, all));
+  }
+  return weights.get(c.id);
+}
+
+function weightPanel(c) {
+  const w = weightOf(c);
+  const max = Math.max(...w.times.map((t) => t.ms), 1);
+  return `<section class="cx-weight" aria-labelledby="c-${c.id}-w">
+<h3 id="c-${c.id}-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>${kb(w.total)}</b> gzipped (HTML ${kb(w.html)}, CSS ${kb(w.css)}${w.js ? `, script ${kb(w.js)}` : ', no script needed'}). The budget is ${kb(BUDGET)} per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars">${w.times
+    .map((t) => `<li><span class="cx-weight__net">${t.name}</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:${Math.max(2, Math.round((t.ms / max) * 100))}%"></i></span><span class="cx-weight__ms">${t.ms < 1000 ? `${t.ms} ms` : `${(t.ms / 1000).toFixed(1)} s`}</span></li>`)
+    .join('')}</ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (${NETWORKS.map((n) => `${n.name} ${n.kbps >= 1000 ? `${n.kbps / 1000} Mbps` : `${n.kbps} kbps`}`).join(', ')}). As its own file it also waits one round trip (${NETWORKS.map((n) => `${n.rtt} ms`).join(', ')}), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.${w.scripts.length ? ` Script: ${w.scripts.map((f) => `<code>${f.replace('site/', '')}</code>`).join(', ')}, shared with other components.` : ''}</p>
+</section>`;
+}
+
 function item(c, lang, i) {
   const t = strings(previewLang(lang));
   const html = dedent(c.preview(t));
@@ -79,7 +104,7 @@ ${tabs.map(([k, l], j) => `<button type="button" role="tab" id="c-${c.id}-tab-${
 </div>
 <div class="cx-demo__tools">
 <label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
-${LANGS.map((l) => `<option value="${l.code}" lang="${l.code}"${l.code === lang ? ' selected' : ''}>${l.name}</option>`).join('\n')}
+${PREVIEW_LANGS.map((l) => `<option value="${l.code}" lang="${l.code}"${l.dir ? ` dir="${l.dir}"` : ''}${l.code === lang ? ' selected' : ''}>${l.name}</option>`).join('\n')}
 </select></label>
 <div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
 </div>
@@ -101,8 +126,8 @@ ${
 </div>`
     : ''
 }
-${LANGS.map((l) => `<template data-cx-tpl="${l.code}">${dedent(c.preview(strings(previewLang(l.code))))}</template>`).join('\n')}
-${c.react ? LANGS.map((l) => `<template data-cx-react-tpl="${l.code}">${esc(dedent(c.react(strings(previewLang(l.code)))))}</template>`).join('\n') : ''}
+${PREVIEW_LANGS.map((l) => `<template data-cx-tpl="${l.code}">${dedent(c.preview(strings(previewLang(l.code))))}</template>`).join('\n')}
+${c.react ? PREVIEW_LANGS.map((l) => `<template data-cx-react-tpl="${l.code}">${esc(dedent(c.react(strings(previewLang(l.code)))))}</template>`).join('\n') : ''}
 </div>
 ${
   c.states
@@ -137,6 +162,7 @@ ${c.policy[k].map((r) => `<li>${inline(r)}</li>`).join('\n')}
 ).join('\n')}
 </div>
 </div>
+${weightPanel(c)}
 <div class="cx-item__foot">
 <p>${c.source ? `Source: <a href="${REPO}/blob/main/${c.source}">${c.source}</a>` : `Reference markup only. <a href="${REPO}/issues/new?template=component_proposal.yml&amp;title=${encodeURIComponent(`RFC: ${c.name}`)}">Take part in the RFC</a>`} · <a href="${REPO}/issues/new?template=bug_report.yml&amp;title=${encodeURIComponent(`${c.name}: `)}">Report a problem</a></p>
 ${c.credit ? `<p class="cx-credit">Credit: ${inline(c.credit)}</p>` : ''}
@@ -146,26 +172,58 @@ ${c.credit ? `<p class="cx-credit">Credit: ${inline(c.credit)}</p>` : ''}
 </section>`;
 }
 
+/** Other words people use for a component, so the filter and the site search find it. */
+const ALIASES = {
+  button: 'cta action submit icon', 'exit-this-page': 'quick exit escape safety', 'skip-link': 'skip to content keyboard',
+  header: 'navbar top bar masthead menu', 'service-navigation': 'navbar menu', 'side-navigation': 'sidebar menu', footer: 'bottom links',
+  breadcrumbs: 'path trail', 'back-link': 'return previous', 'step-indicator': 'progress wizard stepper steps', tabs: 'tab panel',
+  pagination: 'pages next previous pager', 'language-switcher': 'translation locale language', alert: 'message toast callout',
+  'notification-banner': 'toast message announcement', 'phase-banner': 'beta alpha', 'cookie-banner': 'consent privacy',
+  'error-summary': 'validation errors form', 'error-message': 'validation invalid', 'confirmation-panel': 'success done complete receipt',
+  'warning-text': 'caution important', 'inset-text': 'quote callout note', feedback: 'rating survey', tag: 'badge chip pill status label',
+  'public-service-banner': 'emergency notice', 'text-input': 'textbox field input form', fieldset: 'group legend', textarea: 'multiline long text',
+  password: 'secret show hide', 'otp-input': 'one-time code verification sms pin', 'phone-number': 'mobile telephone +251',
+  'ethiopian-date-input': 'calendar birthday date of birth day month year', 'date-picker': 'calendar date ethiopian ቀን',
+  'fayda-id': 'national id identity number', 'fayda-sign-in': 'login sign in authentication account', 'ethiopian-name': 'full name father grandfather',
+  address: 'kebele woreda zone region location', money: 'birr currency price amount payment', radios: 'radio option choice',
+  checkboxes: 'checkbox tick multiple', select: 'dropdown combobox options', 'file-upload': 'attachment document upload',
+  search: 'find query autocomplete suggestions', details: 'disclosure expand collapse more', accordion: 'collapse expand disclosure sections',
+  'summary-list': 'check answers key value review', 'task-list': 'to do checklist steps', 'location-map': 'map address directions',
+  table: 'data grid rows columns', colour: 'color palette tokens brand', typography: 'type font text headings ethiopic',
+};
+export const aliasesOf = (id) => ALIASES[id] ?? '';
+
 function main(lang) {
   const stable = components.filter((c) => c.status === 'stable').length;
   const title = navLabel(lang);
   return `<main id="top" class="cx" data-cx-lang-default="${lang}">
 <div class="wrap cx__wrap">
 <aside class="cx__side" aria-label="Component list">
-<div class="cx__filter"><label class="egds-visually-hidden" for="cx-filter">Filter components</label><input id="cx-filter" type="search" placeholder="Filter components" autocomplete="off" spellcheck="false" data-cx-filter><kbd aria-hidden="true">/</kbd></div>
+<div class="cx__filter" role="search" aria-label="Components">
+<label class="egds-visually-hidden" for="cx-filter">Find a component</label>
+<svg class="cx__filter-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="cx-filter" type="search" placeholder="Find a component" autocomplete="off" spellcheck="false" aria-describedby="cx-filter-count" data-cx-filter>
+<button class="cx__filter-clear" type="button" aria-label="Clear" hidden data-cx-clear><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<kbd aria-hidden="true">/</kbd>
+</div>
+<p class="cx__count" id="cx-filter-count" aria-live="polite" data-cx-count></p>
 <nav class="cx__nav" aria-label="Components">
+<p class="cx__group">Start here</p>
+<ul>
+${guides().map((g) => `<li><a href="#c-${g.id}" data-cx-link="${g.id}" data-cx-keys="${esc(g.body.replace(/<[^>]+>/g, ' ').slice(0, 400))}"><span>${g.title}</span></a></li>`).join('\n')}
+</ul>
 ${groups
   .map(
     (g) => `<p class="cx__group">${g}</p>
 <ul>
 ${components
   .filter((c) => c.group === g)
-  .map((c) => `<li><a href="#c-${c.id}" data-cx-link="${c.id}"><span>${c.name}</span><i class="cx-dot cx-dot--${c.status}" aria-label="${c.status}"></i></a></li>`)
+  .map((c) => `<li><a href="#c-${c.id}" data-cx-link="${c.id}" data-cx-keys="${esc(`${c.group} ${aliasesOf(c.id)} ${c.summary.replace(/`/g, '')}`)}"><span>${c.name}</span><i class="cx-dot cx-dot--${c.status}" aria-label="${c.status}"></i></a></li>`)
   .join('\n')}
 </ul>`,
   )
   .join('\n')}
-<p class="cx__empty" data-cx-empty hidden>No component matches.</p>
+<p class="cx__empty" data-cx-empty hidden>No component matches. Try another word, or <a href="${REPO}/issues/new?template=component_proposal.yml">propose a component</a>.</p>
 </nav>
 <p class="cx__legend"><span><i class="cx-dot cx-dot--stable"></i> Stable, in <code>@egds/react</code></span><span><i class="cx-dot cx-dot--draft"></i> Draft, reference HTML</span></p>
 </aside>
@@ -173,13 +231,39 @@ ${components
 <header class="cx__intro">
 <h1${lang === 'en' ? '' : ` lang="${lang === 'aa' ? 'en' : lang}"`}>${title}</h1>
 <p class="cx__lead">Every EGDS component with a live preview, copy-ready code and its usage policy. Switch the preview language to test it in Ethiopic and Latin script.</p>
-<ul class="cx__stats"><li><b>${stable}</b> stable</li><li><b>${components.length - stable}</b> draft</li><li><b>${LANGS.length}</b> preview languages</li></ul>
-<p class="cx__notice">Sample text in ${REVIEW.map((c) => LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
+<ul class="cx__stats"><li><b>${stable}</b> stable</li><li><b>${components.length - stable}</b> draft</li><li><b>${PREVIEW_LANGS.length}</b> preview languages</li></ul>
+<p class="cx__notice">Sample text in ${REVIEW.map((c) => PREVIEW_LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. Arabic previews are right to left; text not yet translated shows in English. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
 </header>
+${guides().map((g) => guideItem(g, lang)).join('\n')}
 ${components.map((c, i) => item(c, lang, i)).join('\n')}
 </div>
 </div>
 </main>`;
+}
+
+// ---------------------------------------------------------------- explorer guides (content/explorer/*.md), shown before the components
+const GUIDE_DIR = join(ROOT, 'content/explorer');
+let guideCache;
+const guides = () => (guideCache ??= readdirSync(GUIDE_DIR)
+  .filter((f) => /^\d+-.+\.md$/.test(f))
+  .sort()
+  .map((f) => {
+    const file = `content/explorer/${f}`;
+    const html = renderMarkdown(readFileSync(join(ROOT, file), 'utf8'), file);
+    const title = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? f;
+    const body = html
+      .replace(/<h1[^>]*>[\s\S]*?<\/h1>\n?/, '')
+      .replace(/<(\/?)h([2-5])([^>]*)>/g, (_, sl, d, rest) => `<${sl}h${+d + 1}${rest.replace(/id="/, 'id="g-')}>`);
+    return { id: f.replace(/^\d+-|\.md$/g, ''), file, title, body };
+  }));
+
+function guideItem(g, lang) {
+  return `<section class="cx-item cx-guide" id="c-${g.id}" aria-labelledby="c-${g.id}-h" data-cx-item="${g.id}">
+<p class="cx-item__crumb">Start here</p>
+<div class="cx-item__head"><h2 id="c-${g.id}-h"${lang === 'en' || lang === 'aa' ? '' : ' lang="en"'}>${g.title}</h2></div>
+<div class="prose doc-md cx-guide__body" lang="en">${g.body}</div>
+${editBar(g.file)}
+</section>`;
 }
 
 // ---------------------------------------------------------------- page shell from the language's doc page
@@ -223,6 +307,8 @@ const langAttr = (lang) => (lang === 'en' || lang === 'aa' ? '' : ` lang="${lang
 
 /** Repository-relative link in a Markdown file → site page when one exists, else the file on GitHub. */
 function docHref(href, fromFile) {
+  const own = href.match(/^https:\/\/egds\.yaltopia\.com\/en\/([a-z-]+)\/(#.*)?$/);
+  if (own) return `../${own[1]}/index.html${own[2] ?? ''}`;
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const [path, hash = ''] = href.split('#');
   const target = join(dirname(fromFile), path).replace(/\\/g, '/');
@@ -478,6 +564,37 @@ for (const { code } of LANGS) {
   sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
 }
 
+// ---------------------------------------------------------------- site search index, one per language (site/search/<lang>.json)
+// Short keys keep it small: k kind, t title, c context, u URL from the site root, x extra words.
+const SKIP_SEARCH = ['attribution', 'privacy', 'terms'];
+const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
+for (const { code } of LANGS) {
+  const entries = [];
+  entries.push({ k: 'Page', t: 'EGDS home', c: 'EGDS', u: `${code}/`, x: 'home start overview design system ethiopia government' });
+  for (const g of guides()) entries.push({ k: 'Guide', t: g.title, c: 'Start here', u: `${code}/components/#c-${g.id}`, x: strip(g.body).slice(0, 300) });
+  for (const c of components)
+    entries.push({ k: 'Component', t: c.name, c: `${c.group} · ${c.status === 'stable' ? 'Stable' : 'Draft'}`, u: `${code}/components/#c-${c.id}`, x: `${aliasesOf(c.id)} ${strip(inline(c.summary))}` });
+  for (const [rel, html] of outputs) {
+    const m = rel.match(new RegExp(`^site/${code}/([a-z-]+(?:/[a-z0-9-]+)?)/index\\.html$`));
+    if (!m || m[1] === 'components' || SKIP_SEARCH.includes(m[1])) continue;
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const h1 = strip((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? m[1]);
+    const lede = strip((main.match(/<p[^>]*>([\s\S]*?)<\/p>/) ?? [])[1] ?? '').slice(0, 200);
+    const kind = m[1].startsWith('whitepapers/') ? 'Whitepaper' : 'Page';
+    entries.push({ k: kind, t: h1, c: kind === 'Whitepaper' ? 'Whitepapers' : 'EGDS', u: `${code}/${m[1]}/`, x: lede });
+    if (m[1] === 'changelog') continue;
+    for (const [, id, h] of main.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g))
+      entries.push({ k: 'Section', t: strip(h), c: h1, u: `${code}/${m[1]}/#${id}` });
+  }
+  outputs.set(`site/search/${code}.json`, JSON.stringify(entries) + '\n');
+}
+
+const over = components.filter((c) => weightOf(c).total > BUDGET);
+if (over.length) {
+  console.error(`✖ Over the ${kb(BUDGET)} weight budget: ${over.map((c) => `${c.name} (${kb(weightOf(c).total)})`).join(', ')}`);
+  process.exitCode = 1;
+}
+
 let stale = 0;
 for (const [rel, content] of outputs) {
   const file = join(ROOT, rel);
@@ -497,3 +614,5 @@ if (CHECK && stale) {
   process.exit(1);
 }
 console.log(`✔ Component explorer: ${components.length} components × ${LANGS.length} languages${CHECK ? ' up to date' : ''}.`);
+const heaviest = [...components].sort((a, b) => weightOf(b).total - weightOf(a).total)[0];
+console.log(`✔ Every component within ${kb(BUDGET)} gzipped; heaviest: ${heaviest.name}, ${kb(weightOf(heaviest).total)}.`);

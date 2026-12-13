@@ -10,6 +10,16 @@ Each entry uses one of these headings: **Added**, **Changed**, **Deprecated**, *
 
 Nothing has been published to npm yet. Every package is at `0.0.0` until the first release.
 
+### Added: site search, new components, Arabic previews, weight and speed
+
+- **Site search** (<kbd>Ctrl</kbd> <kbd>K</kbd>, <kbd>⌘</kbd> <kbd>K</kbd>, or the header button). Searches every component, guide, page and section, and allows small spelling mistakes ("calender" finds the calendar). Ethiopic letters that sound the same match each other: ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ, ጸ/ፀ. It is keyboard-first: a combobox with grouped results. A search index is built for each language.
+- **Component explorer:** opens on new **Introduction** and **Install** screens, written in Markdown in `content/explorer/`. Its filter now matches summaries and other names people use ("dropdown" finds Select), highlights the match, shows a count and moves with the arrow keys.
+- **Search component**, redesigned: one bar with an icon, a clear button and a submit button. Suggestions follow the ARIA combobox pattern and match Ethiopic spelling variants. New states for the results page and for no results.
+- **New components** (drafts): **Card**, a service link that covers the whole card; **Chips**, filter toggles and removable choices; **Toast**, a confirmation that waits while hovered or focused and is never used for errors.
+- **Button icons** in `@egds/react`: `iconStart`, `iconEnd` and `hideLabel`, with tests, explorer states and usage rules.
+- **Arabic** is a preview language in the explorer, shown right to left with self-hosted Noto Sans Arabic. `Noto Sans Arabic` is added to the token font stack. The Arabic text awaits native-speaker review.
+- **Weight and speed** on every component: its gzipped HTML, CSS and script, and its download time on 2G, 3G and 4G. The build fails if a component is over 14 KB gzipped.
+
 ### Added: one npm package per component, and ministry colours
 
 - **Component packages:** `@egds/react-button`, `@egds/react-skip-link`, `@egds/react-alert`, `@egds/react-typography`, `@egds/react-ethiopian-date-picker` and `@egds/ethiopian-calendar` (no React, no dependencies). Each is built from the `@egds/react` source and ships its own `styles.css`. `scripts/component-packages.mjs` writes their `package.json` files; `pnpm check:packages` fails when one is missing or stale.
