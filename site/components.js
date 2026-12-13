@@ -25,8 +25,86 @@ function show(id, { focus = false } = {}) {
     target.querySelector('h2').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  document.querySelector(`[data-cx-link="${target.dataset.cxItem}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (!narrow.matches || side?.classList.contains('is-open')) currentLink()?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  updateBar(target, name);
 }
+const currentLink = () => document.querySelector('.cx__nav a[aria-current="true"]');
+
+// ---------------------------------------------------------------- phone and tablet: the sticky bar and the sidebar drawer
+const narrow = matchMedia('(max-width: 1023px)');
+const side = document.querySelector('.cx__side');
+const openBtn = document.querySelector('[data-cx-open]');
+const bar = {
+  current: document.querySelector('[data-cx-current]'),
+  pos: document.querySelector('[data-cx-pos]'),
+  prev: document.querySelector('[data-cx-prev]'),
+  next: document.querySelector('[data-cx-next]'),
+};
+function updateBar(target, name) {
+  if (!bar.current) return;
+  const i = items.indexOf(target);
+  bar.current.textContent = name;
+  bar.pos.textContent = `${i + 1}/${items.length}`;
+  bar.pos.setAttribute('aria-label', `${i + 1} of ${items.length}`);
+  for (const [a, other] of [[bar.prev, items[i - 1]], [bar.next, items[i + 1]]]) {
+    const label = a.querySelector('.egds-visually-hidden');
+    const word = a === bar.prev ? 'Previous' : 'Next';
+    if (other) {
+      a.href = `#c-${other.dataset.cxItem}`;
+      a.removeAttribute('aria-disabled');
+      label.textContent = `${word}: ${other.querySelector('h2').textContent}`;
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      label.textContent = word;
+    }
+  }
+}
+
+const scrim = document.createElement('div');
+scrim.className = 'cx-scrim';
+scrim.hidden = true;
+document.body.append(scrim);
+const outside = () => [document.querySelector('.egh'), document.querySelector('.cx__content'), document.querySelector('[data-cx-mbar]'), document.querySelector('footer')].filter(Boolean);
+const isOpen = () => side?.classList.contains('is-open');
+function setDrawer(on, { focus = true } = {}) {
+  if (!side || !openBtn || on === isOpen()) return;
+  side.classList.toggle('is-open', on);
+  openBtn.setAttribute('aria-expanded', String(on));
+  if (on) {
+    side.setAttribute('role', 'dialog');
+    side.setAttribute('aria-modal', 'true');
+    scrim.hidden = false;
+    requestAnimationFrame(() => scrim.classList.add('is-on'));
+  } else {
+    side.removeAttribute('role');
+    side.removeAttribute('aria-modal');
+    scrim.classList.remove('is-on');
+    scrim.hidden = true;
+  }
+  for (const el of outside()) el.inert = on;
+  document.body.classList.toggle('nav-locked', on);
+  if (on) {
+    const here = currentLink();
+    here?.scrollIntoView({ block: 'center' });
+    if (focus) (here ?? filter)?.focus({ preventScroll: true });
+  } else if (focus) openBtn.focus();
+}
+openBtn?.addEventListener('click', () => setDrawer(!isOpen()));
+document.querySelector('[data-cx-close]')?.addEventListener('click', () => setDrawer(false));
+scrim.addEventListener('click', () => setDrawer(false));
+side?.addEventListener('click', (e) => {
+  if (isOpen() && e.target.closest('.cx__nav a[href^="#c-"]')) setDrawer(false, { focus: false });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isOpen()) {
+    e.preventDefault();
+    setDrawer(false);
+  }
+});
+narrow.addEventListener('change', (e) => {
+  if (!e.matches) setDrawer(false, { focus: false });
+});
 const fromHash = () => location.hash.replace(/^#c-/, '');
 window.addEventListener('hashchange', () => {
   if (location.hash.startsWith('#c-')) show(fromHash(), { focus: true });
@@ -65,7 +143,11 @@ const runFilter = () => {
 };
 filter?.addEventListener('input', runFilter);
 filter?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && best) location.hash = best.getAttribute('href');
+  if (e.key === 'Enter' && best) {
+    setDrawer(false, { focus: false });
+    if (location.hash === best.getAttribute('href')) show(fromHash(), { focus: true });
+    else location.hash = best.getAttribute('href');
+  }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     links.find((a) => !a.parentElement.hidden)?.focus();
@@ -95,6 +177,7 @@ document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
     e.preventDefault();
+    if (narrow.matches) setDrawer(true, { focus: false });
     filter?.focus();
     filter?.select();
   }
