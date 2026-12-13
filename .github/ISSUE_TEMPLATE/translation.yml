@@ -30,3 +30,20 @@ body:
       label: Proposed text and reasoning
     validations:
       required: true
+  - type: dropdown
+    id: speaker
+    attributes:
+      label: How well do you know this language?
+      description: Every change is approved by a native or fluent reviewer who did not write it.
+      options:
+        - Native speaker
+        - Fluent
+        - Learning, please check my suggestion
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Language reviewer
+      options:
+        - label: I can review other text in this language too.

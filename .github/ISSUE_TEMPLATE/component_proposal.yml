@@ -29,3 +29,14 @@ body:
         - Yes, I will open the PR
         - I can help with research or testing
         - No, proposing only
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing components and issues, and this is not a duplicate.
+          required: true
+        - label: I understand that code for a new component is reviewed only after an RFC is accepted (CONTRIBUTING.md Rule 8).
+          required: true
+        - label: I agree to follow this project's Code of Conduct.
+          required: true

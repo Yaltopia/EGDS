@@ -38,11 +38,20 @@ After you change `registry.mjs` or a Markdown page, run `pnpm site:build` to reg
    - **Pull request:** click **Edit this page on GitHub** on any page, or edit the files listed above, and sign off your commit (`git commit -s`).
 3. **Get a second review.** Another fluent speaker approves the pull request. Fluency matters more than job title.
 
+## Who reviews
+
+- Every language has its own reviewers, listed under **Language reviewers** in [MAINTAINERS.md](../MAINTAINERS.md). Until a language has one, its text stays marked as a draft.
+- The reviewer is a native or fluent speaker of that language, and is not the person who wrote the text.
+- A pull request that changes several languages needs a review for each one. If you can, change one language per pull request, so each reviewer sees only their own.
+- To become a language reviewer, review two or three pages in your language, then ask a maintainer to add you.
+
 ## Writing rules
 
 - Write in plain, everyday language. Follow the wording a citizen would use, not the wording of a law.
 - Keep the names of languages in their own script: ትግርኛ, not "Tigrinya", in a language switcher.
 - Never machine-translate and merge. Machine output may be a starting point, but only if a fluent speaker has rewritten it.
+- Use the same word for the same thing everywhere. Before you write a new term, look at how the site already says it in your language. To change an established term, open a **Translation** issue titled `Term: <English word>`, agree it with the other reviewers, then change it everywhere in one pull request.
+- Don't translate names of products, code, prop names or class names (`Button`, `egds-alert`).
 - Ethiopic text runs shorter than English, and Afaan Oromoo, Somali and Afar can run 30–40% longer. Check that buttons and headings still fit at 390 px wide.
 - Mark any text in a different language from the page with `lang`, for example `<span lang="en">EGDS</span>`.
 
