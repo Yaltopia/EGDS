@@ -74,6 +74,47 @@ function build(base, opts) {
   return { primary, changed: primary !== base, tokens, checks };
 }
 
+// ---------------------------------------------------------------- compare: the same page in the EGDS default, wiped over yours
+const wipe = $('[data-th-wipe]');
+const cmp = $('[data-th-cmp]');
+let base = null;
+function refreshBase() {
+  if (!wipe) return;
+  base?.remove();
+  base = stage.cloneNode(true);
+  base.removeAttribute('style');
+  base.removeAttribute('data-th-stage');
+  base.classList.add('th-stage--base');
+  base.setAttribute('aria-hidden', 'true');
+  base.inert = true;
+  for (const el of base.querySelectorAll('[id]')) el.removeAttribute('id');
+  for (const el of base.querySelectorAll('[for], [aria-labelledby], [aria-describedby], [aria-controls]')) {
+    for (const a of ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls']) el.removeAttribute(a);
+  }
+  for (const el of base.querySelectorAll('input[name]')) el.name = `${el.name}-base`;
+  wipe.append(base);
+}
+const setCmp = () => {
+  const v = Number(cmp.value);
+  wipe.style.setProperty('--cmp', `${v}%`);
+  wipe.style.setProperty('--cmp-on', v > 0 ? '1' : '0');
+  cmp.setAttribute('aria-valuetext', v === 0 ? 'Your theme only' : v === 100 ? 'EGDS default only' : `EGDS default on the left ${v}%, your theme on the right`);
+};
+if (cmp) {
+  $('[data-th-compare]').hidden = false;
+  cmp.addEventListener('input', setCmp);
+  setCmp();
+}
+
+// ---------------------------------------------------------------- width: desktop or a 390px phone
+const frame = $('[data-th-frame]');
+for (const b of document.querySelectorAll('[data-th-width]')) {
+  b.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('[data-th-width]')) o.setAttribute('aria-pressed', String(o === b));
+    frame.classList.toggle('is-phone', b.dataset.thWidth === 'phone');
+  });
+}
+
 function render() {
   const base = norm(hexIn.value);
   hexIn.setAttribute('aria-invalid', String(!base));
@@ -87,6 +128,9 @@ function render() {
   for (const [k, v] of Object.entries(t.tokens)) stage.style.setProperty(`--egds-${k}`, v);
   const inst = nameIn.value.trim() || 'Example Institution';
   for (const el of stage.querySelectorAll('[data-th-inst]')) el.textContent = inst;
+  const host = $('[data-th-host]', stage);
+  if (host) host.textContent = inst.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'example-institution';
+  refreshBase();
   report.innerHTML = `${t.changed ? `<p class="th-adj">${base} is too light for white text, so the theme uses <strong>${t.primary}</strong>.</p>` : ''}
 <table class="th-checks"><caption>Contrast (WCAG 2.2 AA)</caption><thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Needs</th></tr></thead><tbody>
 ${t.checks.map((c) => `<tr><td>${c.label}</td><td>${c.r.toFixed(2)}:1</td><td>${c.r >= c.min ? '✓' : '✗'} ${c.min}:1</td></tr>`).join('')}</tbody></table>`;
