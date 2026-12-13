@@ -830,3 +830,109 @@ select.eg-date__in { padding-right: 4px; }
 }
 @keyframes eg-wall-in { from { opacity: 0; translate: 0 16px; scale: .96; } }
 @media (prefers-reduced-motion: reduce) { .eg-wall__person a, .eg-wall__plus { transition: none; } .eg-wall__person a:hover { transform: none; } }
+
+/* ---------- home page pictures drawn with real EGDS components (scripts/site/pages-landing.mjs) ---------- */
+/* the token stack names Noto Sans Ethiopic: serve it under that name from the site's own files (as components.css does) */
+@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2) format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "Noto Sans"; src: url(./fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+.lp-hero .cx-row, .lp-bento .cx-row { display: flex; flex-wrap: wrap; gap: var(--egds-space-3, 12px); }
+.lp-hero .cx-stack, .lp-bento .cx-stack { display: grid; gap: var(--egds-space-3, 12px); }
+.lp-page, .lp-float, .lp-tile__canvas { font-family: var(--egds-font-family-base); color: var(--egds-color-text); line-height: var(--egds-font-line-height-base); text-align: start; }
+
+/* hero: a service page with the date picker open, and three cards floating around it */
+.lp-hero__stage { position: absolute; inset: 0; }
+.lp-hero.hero__window { min-height: clamp(400px, 50svh, 540px); }
+.lp-page { position: absolute; z-index: 2; left: 50%; top: var(--s-6); width: min(940px, calc(100% - 2 * var(--s-6))); translate: -50% 0; overflow: hidden;
+  border-radius: 16px; background: var(--egds-color-surface, #fff); box-shadow: 0 40px 80px -30px rgb(29 26 22 / .45), 0 0 0 1px rgb(29 26 22 / .08); font-size: 15px; }
+.lp-page__bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(29 26 22 / .08); background: #f6f4ef; }
+.lp-dots { display: inline-flex; gap: 6px; }
+.lp-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(29 26 22 / .14); }
+.lp-page__url { display: inline-flex; align-items: center; gap: 6px; margin-inline: auto; padding: 4px 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgb(29 26 22 / .08);
+  font: 12.5px/1.3 var(--font-mono, ui-monospace, monospace); color: #3d444d; }
+.lp-page__url svg { color: #056b26; }
+.lp-page .egds-banner { margin: 0; }
+.lp-page__body { padding: 24px 28px 28px; }
+.lp-page__form { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto; gap: 16px 28px; align-items: start; }
+.lp-page__form > .egds-steps { grid-column: 1; grid-row: 1; margin: 0; }
+.lp-page__go { grid-column: 1; grid-row: 2; }
+.lp-page__form > .egds-datepicker { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); column-gap: 24px; margin: 0; }
+.lp-page .egds-datepicker > :not(.egds-datepicker__pop) { grid-column: 1; }
+.lp-page .egds-datepicker__pop { position: static; grid-column: 2; grid-row: 1 / span 5; margin: 0; }
+.lp-page .egds-datepicker__row { flex-wrap: wrap; }
+.lp-page .egds-datepicker__row .egds-input { width: 100%; max-width: 220px; }
+.lp-page .egds-steps ol { grid-auto-flow: row; gap: 6px; }
+.lp-page .egds-steps li { padding: 2px 0 2px 10px; border-block-start: 0; border-inline-start: 4px solid var(--egds-color-border-subtle); }
+.lp-page .egds-steps li[data-step="done"], .lp-page .egds-steps li[aria-current] { border-inline-start-color: var(--egds-color-action, #056b26); }
+.lp-float { position: absolute; z-index: 3; zoom: .82; width: 236px; padding: 14px; border-radius: 16px; background: var(--egds-color-surface, #fff);
+  box-shadow: 0 28px 60px -24px rgb(29 26 22 / .5), 0 0 0 1px rgb(29 26 22 / .08); font-size: 14px; }
+.lp-float__k { display: block; margin-bottom: 10px; font: 600 11px/1.2 var(--font-text); letter-spacing: .07em; text-transform: uppercase; color: #5c574f; }
+.lp-float--lang { left: max(16px, 50% - 640px); top: 110px; rotate: -3deg; }
+.lp-float--lang .egds-lang ul { display: grid; gap: 4px; }
+.lp-float--done { right: max(16px, 50% - 660px); top: 60px; width: 250px; padding: 0; overflow: hidden; rotate: 2.5deg; }
+.lp-float--done .egds-panel { margin: 0; }
+.lp-float--tags { right: max(24px, 50% - 640px); top: 330px; rotate: -1.5deg; }
+.lp-float--tags .cx-row { gap: 6px; }
+.lp-aa { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 10px 4px 4px; border-radius: 999px; background: #eef6f0; font: 500 12.5px/1.3 var(--font-text); color: #034d1d; }
+.lp-aa b { padding: 2px 7px; border-radius: 999px; background: #056b26; color: #fff; font-size: 11px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-float { animation: lp-bob 7s ease-in-out infinite alternate; }
+  .lp-float--done { animation-duration: 8s; animation-delay: -2s; }
+  .lp-float--tags { animation-duration: 9s; animation-delay: -4s; }
+  .lp-page { animation: lp-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes lp-bob { to { translate: 0 -10px; } }
+@keyframes lp-rise { from { opacity: 0; translate: -50% 24px; } }
+@media (max-width: 1279px) { .lp-float--tags, .lp-float--lang { display: none; } .lp-float--done { top: auto; bottom: 14%; right: 12px; } }
+@media (max-width: 1023px) { .lp-page__form { grid-template-columns: minmax(0, 1fr); } .lp-page__form > .egds-steps, .lp-page__go { display: none; } .lp-page__form > .egds-datepicker { grid-column: 1; } }
+@media (max-width: 767px) {
+  .lp-float { display: none; }
+  .lp-page { width: calc(100% - 2 * var(--s-4)); top: var(--s-4); font-size: 14px; }
+  .lp-page__body { padding: 16px; }
+  .lp-page__form { grid-template-columns: minmax(0, 1fr); }
+  .lp-page__form > .egds-steps, .lp-page__go { display: none; }
+  .lp-page__form > .egds-datepicker { grid-column: 1; }
+  .lp-page__url { font-size: 11px; }
+}
+
+/* components: a bento of live components, each a link into the explorer */
+.lp-bento { margin-top: var(--s-7); }
+.lp-bento__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.lp-bento__hint { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+.lp-bento__langs { display: flex; gap: 2px; max-width: 100%; padding: 3px; overflow-x: auto; border-radius: 12px; background: color-mix(in oklab, var(--ink) 6%, var(--bg)); scrollbar-width: none; }
+.lp-bento__langs[hidden] { display: none; }
+.lp-bento__langs button { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 500 14px/1 var(--font-text); cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lp-bento__langs button:hover { color: var(--ink); }
+.lp-bento__langs button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px var(--line); }
+.lp-bento__langs button:focus-visible { outline: 2px solid #0f47af; outline-offset: 1px; }
+.lp-bento__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 25svh, 250px); grid-auto-flow: dense; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.lp-tile { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 18px; background: #fff;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.lp-tile--tall { grid-row: span 2; }
+.lp-tile--wide { grid-column: span 2; }
+.lp-tile:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 22px 44px -26px rgb(29 26 22 / .5); }
+.lp-tile:has(.lp-tile__link:focus-visible) { outline: 2px solid #0f47af; outline-offset: 3px; }
+.lp-tile__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.lp-tile__link { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.lp-tile__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.lp-tile__link:focus-visible { outline: 0; }
+.lp-tile__st { padding: 3px 9px; border-radius: 999px; font: 600 11.5px/1.2 var(--font-text); }
+.lp-tile__st--stable { background: color-mix(in oklab, var(--accent) 14%, #fff); color: color-mix(in oklab, var(--accent) 70%, var(--ink)); }
+.lp-tile__st--draft { border: 1px dashed var(--line-strong); color: var(--muted); }
+.lp-tile__view { position: relative; flex: 1; min-height: 0; padding: 22px; overflow: hidden;
+  background-color: #faf8f4; background-image: radial-gradient(color-mix(in oklab, var(--ink) 12%, transparent) 1px, transparent 1px); background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
+.lp-tile__canvas { padding: 18px; border-radius: 12px; background: var(--egds-color-surface, #fff); box-shadow: 0 0 0 1px var(--line), 0 10px 24px -20px rgb(29 26 22 / .4);
+  font-size: 15px; transform-origin: top center; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.lp-tile:hover .lp-tile__canvas { transform: scale(1.02); }
+.lp-tile__canvas.is-swap { animation: lp-swap .32s ease both; }
+@keyframes lp-swap { from { opacity: 0; translate: 0 6px; } }
+.lp-tile__canvas .egds-fayda, .lp-tile__canvas .egds-panel, .lp-tile__canvas .egds-otp, .lp-tile__canvas .egds-field { margin: 0; }
+@media (max-width: 1023px) { .lp-bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .lp-bento__grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 240px; }
+  .lp-tile--tall { grid-row: span 2; }
+  .lp-tile--wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-tile, .lp-tile__canvas { transition: none; } .lp-tile:hover, .lp-tile:hover .lp-tile__canvas { transform: none; } }

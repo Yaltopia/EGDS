@@ -17,6 +17,7 @@ import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
+import { withLandingPictures } from './pages-landing.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -534,7 +535,7 @@ function applyChrome(html, lang, { up, home = false, section = null }) {
   if (start < 0) throw new Error(`no <header class="nav"> in a ${lang} page`);
   html = html.slice(0, start) + nav(lang, { up, home, current: CURRENT[section] ?? null }) + html.slice(end);
   if (home) {
-    html = withWall(html, lang, up);
+    html = withLandingPictures(withWall(html, lang, up), lang, up);
     const a = html.indexOf('<div class="closing__links">');
     if (a < 0) throw new Error(`no closing__links on the ${lang} home page`);
     html = html.replace(/<p class="close__word" aria-hidden="true">[\s\S]*?<\/p>/, '').replace('closing__cta close--word', 'closing__cta close--type');
