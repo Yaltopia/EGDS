@@ -21,7 +21,7 @@ Setup
 Components
 4. Take every component's HTML from ${SITE}/en/components/ and keep its classes (egds-*), ARIA attributes and structure exactly. Change only the text.
 5. In Laravel Blade, Django, Rails or any server template, put each component in a partial and escape all text with the template engine.
-6. In React, use @egds/react once it is published on npm, importing one component at a time: import { Button } from '@egds/react/button' with import '@egds/react/css/button.css'. Until it is published, use the HTML.
+6. In React, once the packages are published on npm, install one package per component: pnpm add @egds/tokens @egds/react-button, then import '@egds/tokens/tokens.css', import '@egds/react-button/styles.css' and import { Button } from '@egds/react-button'. Until they are published, use the HTML.
 7. If EGDS has no component for a need, build it from EGDS tokens only, and tell me that it is not an EGDS component.
 
 Rules
@@ -58,10 +58,11 @@ ${code('blade', `{{-- resources/views/components/egds/button.blade.php --}}
 </button>
 
 <x-egds.button type="submit">{{ __('Continue') }}</x-egds.button>`)}`),
-    step(5, 'Or use React', `<p><code>@egds/react</code> installs one component at a time. It is not on npm yet; until the first release, use the HTML.</p>
+    step(5, 'Or use React', `<p>Each component is its own package: install only the ones you use, or <code>@egds/react</code> for all of them. They are not on npm yet; until the first release, use the HTML.</p>
+${code('sh', `pnpm add @egds/tokens @egds/react-button`)}
 ${code('tsx', `import '@egds/tokens/tokens.css';
-import '@egds/react/css/button.css';
-import { Button } from '@egds/react/button';
+import '@egds/react-button/styles.css';
+import { Button } from '@egds/react-button';
 
 <Button variant="primary">ቀጥል</Button>`)}`),
     step(6, 'Use your institution’s colour', `<p>Make a theme with the <a href="../themes/index.html">theme generator</a>. It checks contrast and gives you a few CSS variables; load them after <code>tokens.css</code>.</p>`),

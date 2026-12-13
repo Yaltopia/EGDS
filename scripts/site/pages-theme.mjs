@@ -21,11 +21,27 @@ export const PRESETS = [
   ['Courts charcoal', '#334155'],
 ];
 
+/**
+ * Colours that federal ministries use on their own websites, measured from each site's header and
+ * buttons on 13 December 2026. Only the colour: no logo, emblem or name styling, and no endorsement.
+ * [name as the site gives it, main colour, accent colour, website]. Sites that did not load from
+ * our checks (an expired certificate, no DNS answer) are left out rather than guessed.
+ */
+export const MINISTRY_PRESETS = [
+  ['Ministry of Education', '#1F48A2', '#F8BE15', 'moe.gov.et'],
+  ['Ministry of Finance', '#003366', '#D2AC47', 'mofed.gov.et'],
+  ['Ministry of Water and Energy', '#1371A0', null, 'mowe.gov.et'],
+  ['Ministry of Labor and Skills', '#0859A8', '#16B7CC', 'mols.gov.et'],
+  ['Ministry of National Strategy', '#0D4A37', '#E2B03A', 'mopd.gov.et'],
+  ['Ministry of Culture and Tourism', '#034B64', '#BA936F', 'mot.gov.et'],
+];
+
+const presetButton = (name, hex, pressed, accent) =>
+  `<button type="button" class="th-preset" data-hex="${hex}" aria-pressed="${pressed}"><span class="th-preset__sw${accent ? ' th-preset__sw--pair' : ''}" style="background-color:${hex}${accent ? `;--accent:${accent}` : ''}" aria-hidden="true"></span>${name}</button>`;
+
 export function themePage(lang, { head, tail }) {
-  const presets = PRESETS.map(
-    ([name, hex], i) =>
-      `<button type="button" class="th-preset" data-hex="${hex}" aria-pressed="${i === 0}"><span class="th-preset__sw" style="background:${hex}" aria-hidden="true"></span>${name}</button>`,
-  ).join('');
+  const presets = PRESETS.map(([name, hex], i) => presetButton(name, hex, i === 0)).join('');
+  const ministries = MINISTRY_PRESETS.map(([name, hex, accent]) => presetButton(name, hex, false, accent)).join('');
   return `${head}<main id="top" class="th-page"><div class="wrap">
 <header class="th-head" lang="en"><p class="ct-eyebrow">Tools</p><h1>Theme generator</h1>
 <p class="th-lede">Every institution has its own colour. Pick yours: the generator turns it into EGDS tokens that still pass WCAG 2.2 AA, shows the components in your theme, and gives you the CSS to copy.</p></header>
@@ -33,6 +49,8 @@ ${note(lang)}
 <div class="th-grid" lang="en">
 <form class="th-controls" data-th-form>
   <fieldset class="th-set"><legend>Start from an example</legend><div class="th-presets">${presets}</div></fieldset>
+  <fieldset class="th-set"><legend>Colours from ministry websites</legend><div class="th-presets">${ministries}</div>
+  <p class="th-hint">The main colour each ministry uses on its own website (the dot shows its accent too), measured on 13 December 2026. Only the colour: a ministry adopting EGDS sets its own theme and adds its own marks. Not an endorsement.</p></fieldset>
   <div class="th-field"><label for="th-name">Institution name</label><input id="th-name" class="th-input" value="Example Institution" autocomplete="organization"></div>
   <div class="th-field"><label for="th-hex">Brand colour</label>
     <div class="th-colour"><input id="th-pick" type="color" value="#056B26" aria-label="Brand colour picker"><input id="th-hex" class="th-input th-input--mono" value="#056B26" spellcheck="false" autocomplete="off" pattern="#?[0-9a-fA-F]{6}" aria-describedby="th-hex-hint"></div>

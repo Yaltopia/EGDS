@@ -1,0 +1,11 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "../../react/src",
+    "noEmit": false,
+    "sourceMap": false,
+    "declarationMap": false
+  },
+  "files": ["../../react/src/components/Button/Button.tsx"]
+}

@@ -126,7 +126,7 @@ export function nav(lang, { up, home = false, current = null }) {
     groupRows,
     [l.cx(), `All ${n} components`],
     feature(l.cx('button'), 'Every state, every component', `${n} components with live previews in six languages, copy-ready HTML and a usage policy.`, states, 'Open the explorer'),
-    darkCard(`${REPO}/tree/main/packages/react#readme`, 'Install only what you use: <code>@egds/react/button</code>', 'React package') +
+    darkCard(`${REPO}/tree/main/packages/react#readme`, 'Install only what you use: <code>@egds/react-button</code>', 'React package') +
       darkCard(`${REPO}/issues/new?template=component_proposal.yml`, 'Need a component for your service?', 'Propose one', { soft: true }),
   );
   const designPanel = panel(

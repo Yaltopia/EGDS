@@ -1,0 +1,42 @@
+{
+  "name": "@egds/react-typography",
+  "version": "0.0.0",
+  "description": "Typography: headings, text, links and lists set for Ethiopic and Latin script. Part of the Ethiopian Government Design System.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/components/Typography/Typography.js",
+  "types": "./dist/components/Typography/Typography.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/Typography/Typography.d.ts",
+      "default": "./dist/components/Typography/Typography.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../react/scripts/css.mjs --only typography --out dist/styles.css"
+  },
+  "dependencies": {
+    "@egds/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaltopia/EGDS.git",
+    "directory": "packages/components/react-typography"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
