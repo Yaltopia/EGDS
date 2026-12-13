@@ -125,19 +125,9 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 <td>Allowlist in Rule 5</td>
 </tr>
 <tr>
-<td>Dependency review</td>
+<td>PR rules</td>
 <td>GitHub</td>
-<td>No known vulnerable (moderate+) or copyleft dependencies</td>
-</tr>
-<tr>
-<td>CodeQL</td>
-<td>GitHub</td>
-<td>Static security analysis</td>
-</tr>
-<tr>
-<td>DCO / PR title</td>
-<td>GitHub</td>
-<td>Rules 2 and 3</td>
+<td>Rules 2 and 3: DCO sign-off, Conventional Commit PR title, a changeset when package source changes</td>
 </tr>
 </tbody></table>
 </div><p>Run everything locally with <code>pnpm check</code>. Git hooks (installed by <code>pnpm install</code>) check sign-off, commit format, formatting and headers before you push.</p>
@@ -188,7 +178,7 @@ Scopes: <code>tokens</code>, <code>react</code>, <code>docs</code>, <code>ci</co
 10.2 Every PR needs approval from <strong>two maintainers who are not the author</strong>. At least one of them must be an accessibility reviewer for changes to components or templates. A code owner for the affected paths must also approve (<a href="https://github.com/Yaltopia/EGDS/tree/main/.github/CODEOWNERS">CODEOWNERS</a>).
 10.3 Changes to user-facing strings also need approval from a <strong>native-speaker language reviewer</strong> for each language changed. Machine translations are never merged without that review.
 10.4 Changes to licensing, governance or these rules need a Steering Group vote, as described in <a href="../governance/index.html">GOVERNANCE.md</a>.
-10.5 All CI gates are required status checks. All review conversations must be resolved.
+10.5 Two CI jobs are required status checks: the main CI job and PR rules. CodeQL scans <code>main</code> weekly and after each merge. All review conversations must be resolved.
 10.6 Reviewers respond within <strong>5 working days</strong>. Authors who don&#39;t respond for <strong>30 days</strong> may have their PR closed. They can reopen it at any time.
 10.7 Only maintainers merge. When a PR is ready, the author doesn&#39;t merge it, even with the right permissions. Maintainers squash-merge it once every check passes and every approval is in.
 10.8 To take an issue, comment on it. If there is no draft PR or update within <strong>14 days</strong>, the issue is free for someone else to take.
