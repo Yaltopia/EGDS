@@ -488,6 +488,45 @@ function docLayout(html, lang) {
   return html.slice(0, end) + toc + html.slice(end);
 }
 
+// ---------------------------------------------------------------- the contributor wall on the home pages
+// From site/community.json (scripts/site/update-community.mjs): avatars are served from this site, never GitHub.
+const WALL_MIN = 12;
+function wall(lang, up) {
+  let people = [];
+  let stars = null;
+  try {
+    const data = JSON.parse(readFileSync(join(SITE, 'community.json'), 'utf8'));
+    people = data.people ?? [];
+    stars = data.stars ?? null;
+  } catch {
+    /* no file yet: the wall shows only the invitation */
+  }
+  const enLang = lang === 'en' || lang === 'aa' ? '' : ' lang="en"';
+  const contribute = `${up}${lang}/contribute/index.html`;
+  const total = people.reduce((sum, p) => sum + p.n, 0);
+  const face = (p, i) => {
+    const pic = p.avatar
+      ? `<img src="${up}${esc(p.avatar)}" alt="" width="96" height="96" loading="lazy" decoding="async">`
+      : `<span class="eg-wall__initial" aria-hidden="true">${esc(p.login[0].toUpperCase())}</span>`;
+    return `<li class="eg-wall__person" style="--i:${i}"><a href="https://github.com/${esc(p.login)}" rel="noopener">${pic}<span class="eg-wall__name">@${esc(p.login)}</span><span class="eg-wall__n">${p.n} ${p.n === 1 ? 'contribution' : 'contributions'}</span></a></li>`;
+  };
+  const invite = `<li class="eg-wall__person eg-wall__person--you" style="--i:${people.length}"><a href="${contribute}"><span class="eg-wall__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="eg-wall__name">You, next</span><span class="eg-wall__n">Contributor #${people.length + 1}</span></a></li>`;
+  const ghosts = Array.from({ length: Math.max(0, WALL_MIN - people.length - 1) }, (_, k) => `<li class="eg-wall__ghost" style="--i:${people.length + 1 + k}" aria-hidden="true"></li>`).join('');
+  return `<!--eg-wall--><section class="section eg-wall" id="contributors" aria-labelledby="contributors-h"${enLang}><div class="wrap">
+<div class="section-head section-head--split"><div><p class="t-label eg-wall__eyebrow">Contributor wall</p><h2 id="contributors-h">The people building EGDS</h2><p class="muted-lead">Every name here has changed EGDS in public: code, translations, reviews and accessibility fixes. Add yours.</p></div>
+<ul class="eg-wall__stats" role="list"><li><b>${people.length}</b> ${people.length === 1 ? 'contributor' : 'contributors'}</li><li><b>${total}</b> contributions</li>${typeof stars === 'number' ? `<li><b>${stars}</b> GitHub ${stars === 1 ? 'star' : 'stars'}</li>` : ''}</ul></div>
+<ul class="eg-wall__grid" role="list">${people.map(face).join('')}${invite}${ghosts}</ul>
+<p class="eg-wall__foot"><a class="btn btn--primary" href="${contribute}">Make your first contribution</a><a class="link" href="${REPO}/graphs/contributors" rel="noopener">See every contribution on GitHub</a></p>
+</div></section><!--/eg-wall-->`;
+}
+function withWall(html, lang, up) {
+  html = html.replace(/<!--eg-wall-->[\s\S]*?<!--\/eg-wall-->/, '');
+  const at = html.indexOf('<section class="section" id="contribute"');
+  if (at < 0) throw new Error(`no #contribute section on the ${lang} home page`);
+  const end = html.indexOf('</section>', at) + '</section>'.length;
+  return html.slice(0, end) + wall(lang, up) + html.slice(end);
+}
+
 /** Writes the shared nav and footer into a page (idempotent: run it on a page as often as you like). */
 function applyChrome(html, lang, { up, home = false, section = null }) {
   const start = html.indexOf('<header class="nav');
@@ -495,6 +534,7 @@ function applyChrome(html, lang, { up, home = false, section = null }) {
   if (start < 0) throw new Error(`no <header class="nav"> in a ${lang} page`);
   html = html.slice(0, start) + nav(lang, { up, home, current: CURRENT[section] ?? null }) + html.slice(end);
   if (home) {
+    html = withWall(html, lang, up);
     const a = html.indexOf('<div class="closing__links">');
     if (a < 0) throw new Error(`no closing__links on the ${lang} home page`);
     html = html.replace(/<p class="close__word" aria-hidden="true">[\s\S]*?<\/p>/, '').replace('closing__cta close--word', 'closing__cta close--type');
