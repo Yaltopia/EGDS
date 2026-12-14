@@ -1,0 +1,2020 @@
+# EGDS components: HTML, React and usage policy
+
+Generated from the component registry. Sample text is English; translate it. https://egds.yaltopia.com/llms.txt is the index.
+
+Build Ethiopian public-service websites with the Ethiopian Government Design System (EGDS): https://egds.yaltopia.com. Read https://egds.yaltopia.com/llms-full.txt for the HTML and usage rules of every component before writing any. Follow these rules.
+
+Setup
+1. Download these files into the project's static folder (for example public/css/egds/) and load them in this order in the base layout. Do not hotlink them.
+   - https://egds.yaltopia.com/vendor/egds/tokens.css (design tokens)
+   - https://egds.yaltopia.com/vendor/egds/styles.css (stable components)
+   - https://egds.yaltopia.com/egds-drafts.css (draft components, only if a page uses one)
+2. Self-host the Noto Sans Ethiopic font (SIL Open Font License 1.1) and use it through the tokens: font-family: var(--egds-font-family-base).
+3. Set <html lang> to the page language (am, om, ti, so, aa or en), and lang on any passage in another language.
+
+Components
+4. Take every component's HTML from https://egds.yaltopia.com/en/components/ and keep its classes (egds-*), ARIA attributes and structure exactly. Change only the text.
+5. In Laravel Blade, Django, Rails or any server template, put each component in a partial and escape all text with the template engine.
+6. In React, once the packages are published on npm, install one package per component: pnpm add @egds/tokens @egds/react-button, then import '@egds/tokens/tokens.css', import '@egds/react-button/styles.css' and import { Button } from '@egds/react-button'. Until they are published, use the HTML.
+7. If EGDS has no component for a need, build it from EGDS tokens only, and tell me that it is not an EGDS component.
+
+Rules
+8. Meet WCAG 2.2 AA: a visible label on every field, errors linked with aria-describedby and listed in an error summary, targets at least 44px, the focus ring never removed, never colour alone.
+9. Write plain language in every language the service supports. Show dates in the Ethiopian calendar first, amounts in birr, phone numbers as +251.
+10. Do not use the national emblem, the flag or any agency logo, and do not present the site as an official government product unless the institution owns it.
+11. For the institution's colours, use the theme generator at https://egds.yaltopia.com/en/themes/ and override only the tokens it gives.
+
+## Colour
+
+Group: Foundations. Status: stable. https://egds.yaltopia.com/en/components/#c-colour
+
+Semantic colour tokens from @egds/tokens. Every text and UI pairing is tested in CI against WCAG 2.2 AA.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-swatches">
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary);color:var(--egds-color-action-primary-text)"><b>Primary action</b><code>--egds-color-action-primary</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-action-primary-hover);color:var(--egds-color-action-primary-text)"><b>Primary hover</b><code>--egds-color-action-primary-hover</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-link);color:var(--egds-color-text-inverse)"><b>Link</b><code>--egds-color-link</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-danger);color:var(--egds-color-danger-text)"><b>Danger</b><code>--egds-color-danger</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-warning-surface);color:var(--egds-color-text)"><b>Warning surface</b><code>--egds-color-warning-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-info-surface);color:var(--egds-color-text)"><b>Info surface</b><code>--egds-color-info-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-success-surface);color:var(--egds-color-text)"><b>Success surface</b><code>--egds-color-success-surface</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-focus);color:var(--egds-color-focus-text)"><b>Focus</b><code>--egds-color-focus</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-text);color:var(--egds-color-text-inverse)"><b>Text</b><code>--egds-color-text</code></div>
+  <div class="cx-swatch" style="background:var(--egds-color-surface-muted);color:var(--egds-color-text)"><b>Muted surface</b><code>--egds-color-surface-muted</code></div>
+</div>
+```
+
+Use it when:
+- Use the semantic tokens (`--egds-color-action-primary`, `--egds-color-text`) in every component and page.
+- Use the palette tokens only to build new semantic tokens, through an RFC.
+
+Do not use it when:
+- Do not write raw hex values in component CSS. Lint and review reject them.
+- Do not combine the flag colours with the national emblem or a ministry logo to imitate an official site.
+
+Rules:
+- Every new foreground/background pair is added to `contrast.test.ts` and must reach 4.5:1 for text, 3:1 for UI.
+- Focus is a 2px ring in `--egds-color-focus-ring` (blue), 2px off the control. Flag yellow (`--egds-color-focus`) is for highlights only. It fails contrast as text on white.
+
+Accessibility:
+- Never convey meaning by colour alone: pair it with text, an icon or a border (WCAG 1.4.1).
+
+Content and language:
+- Name colours by purpose ("danger"), not by hue ("red"), in code and in guidance.
+
+---
+
+## Typography
+
+Group: Foundations. Status: stable. https://egds.yaltopia.com/en/components/#c-typography
+
+An Ethiopic-first type stack and scale. Ge’ez script gets its own leading and is never faux-bolded or italicised.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-type">
+  <p class="cx-type__xl" lang="am">ኢትዮጵያ</p>
+  <p class="cx-type__lg">We received your application</p>
+  <p class="cx-type__md">Your reference number is shown on the next page.</p>
+  <p class="cx-type__sm"><code>--egds-font-family-base</code> · <code>--egds-font-line-height-base: 1.6</code></p>
+</div>
+```
+
+Use it when:
+- Use `--egds-font-family-base` for all interface text. It loads Noto Sans Ethiopic first, then system fonts.
+
+Do not use it when:
+- Do not use italics for Ethiopic text. The script has no italic form.
+- Do not set body text below 16px. Ethiopic glyphs are dense and become illegible.
+
+Rules:
+- Line height is at least 1.6 for running text in Ethiopic script.
+- Keep Ethiopic punctuation (`።` `፣` `፤`). Never replace it with Latin punctuation.
+- Content must stay readable if web fonts fail to load.
+
+Accessibility:
+- Text must reflow at 200% zoom and 320px width without loss of content (WCAG 1.4.4, 1.4.10).
+
+Content and language:
+- Set `lang` on every element whose language differs from the page, so screen readers switch voice.
+
+---
+
+## Button
+
+Group: Actions. Status: stable. https://egds.yaltopia.com/en/components/#c-button
+
+Starts an action: submits a form, continues a journey, deletes something. Never used for navigation.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-row">
+  <button type="button" class="egds-button egds-button--primary">Continue</button>
+  <button type="button" class="egds-button egds-button--secondary">Back</button>
+  <button type="button" class="egds-button egds-button--danger">Delete application</button>
+</div>
+```
+
+React:
+
+```tsx
+import { Button } from '@egds/react';
+
+<Button>Continue</Button>
+<Button variant="secondary">Back</Button>
+<Button variant="danger">Delete application</Button>
+```
+
+Use it when:
+- Use a button to make something happen: submit, save, continue, delete.
+
+Do not use it when:
+- Do not use a button to go to another page. Use a link.
+- Do not disable a button to signal missing input. Let people submit and show an error summary.
+
+Rules:
+- One primary button per page section, for the main action.
+- Danger buttons are only for destructive actions, and are followed by a confirmation step.
+- Buttons default to `type="button"`. Set `type="submit"` explicitly in forms.
+
+Accessibility:
+- Minimum target size 44×44px (WCAG 2.5.5). Do not shrink it with custom CSS.
+- The focus ring must stay visible. Never remove the outline.
+- Icon-only buttons need an accessible name (`aria-label`).
+
+Content and language:
+- Start with a verb and say what happens: "Submit application", not "OK" or "Click here".
+
+---
+
+## Exit this page
+
+Group: Actions. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-exit-this-page
+
+Lets someone leave a sensitive service quickly, to a neutral website, with one tap or three presses of Shift.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-exit" data-egds-exit><a class="egds-button egds-button--danger egds-exit__button" href="#" rel="nofollow noreferrer" data-exit-to="https://www.google.com"><span>Exit this page</span></a><p class="egds-exit__hint">Or press Shift 3 times</p></div>
+```
+
+Use it when:
+- Use on services where someone may be at risk if another person sees the page: domestic violence, abuse, mental health, sexual health.
+
+Do not use it when:
+- Do not use on ordinary services. It worries people for no reason.
+
+Rules:
+- Put it at the top of every page of the service, and keep it in view when the page scrolls.
+- Send people to a neutral website that opens fast, and replace the page in the history so Back does not return to the service.
+- Pressing Shift 3 times within 2 seconds does the same.
+
+Accessibility:
+- It is a link styled as a button. Its text says what it does, in the page language.
+
+Content and language:
+- Pair it with advice on clearing the browser history, on its own page.
+
+---
+
+## Skip link
+
+Group: Navigation. Status: stable. https://egds.yaltopia.com/en/components/#c-skip-link
+
+The first focusable element on every page. Lets keyboard users jump past the header to the content.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-skip-demo">
+  <a href="#cx-main-demo" class="egds-skip-link cx-skip-visible">Skip to main content</a>
+  <p class="cx-note">Press Tab on any EGDS page to reveal it.</p>
+  <p id="cx-main-demo" class="cx-note" tabindex="-1">Main content starts here.</p>
+</div>
+```
+
+React:
+
+```tsx
+import { SkipLink } from '@egds/react';
+
+<SkipLink>Skip to main content</SkipLink>
+<main id="main-content">…</main>
+```
+
+Use it when:
+- Use on every page, as the first element inside `<body>`.
+
+Do not use it when:
+- Do not hide it permanently with `display:none`. It must appear on focus.
+
+Rules:
+- It links to the `<main>` element, which has `id="main-content"`.
+- Translate the text into the page language.
+
+Accessibility:
+- Required by WCAG 2.4.1 Bypass Blocks. It must be visible on focus and not covered by a fixed header.
+
+Content and language:
+- Keep the wording "Skip to main content", translated.
+
+---
+
+## Header
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-header
+
+The top of every page: the institution’s name and logo, the language links and the name of the service.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+```
+
+Use it when:
+- Use on every page of a public website or service.
+
+Do not use it when:
+- Do not use the national emblem or flag unless your institution is allowed to by law.
+- Do not put a search box, a sign-in and a menu all in the header of a one-page form.
+- Do not hide the language links behind the menu button.
+
+Rules:
+- The institution’s name links to its home page; the service name links to the start of the service.
+- Language links come first after the name, so a reader finds them before reading anything.
+- Four or five section links at most. On screens narrower than 48rem they fold behind the menu button; wider, they show in a row.
+- Sign-in goes last. With Fayda, the link starts the Fayda sign-in pattern.
+
+Accessibility:
+- Inside `<header>`, after the skip link. The language links and the sections are separate `<nav>`s, each with its own label.
+- The menu button is a `<button>` with `aria-expanded` and `aria-controls`; it keeps its visible word next to the icon.
+- The current section has `aria-current="page"` and a bar under it, not only a colour.
+
+Content and language:
+- Write the institution’s name in full in the page language. The service name says what people can do: “Apply for a business licence”.
+
+---
+
+## Service navigation
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-service-navigation
+
+The main sections of one service, under the header: up to five links, the current one marked.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+```
+
+Use it when:
+- Use when a service has a few sections people move between: apply, track, pay.
+
+Do not use it when:
+- Do not use on a single form. People should go through it step by step.
+
+Rules:
+- Five links at most. Mark the current section with `aria-current="page"`.
+- On a phone the links wrap onto two lines; they never hide behind a menu button.
+
+Accessibility:
+- A `<nav>` with a label, a list of links. The current section is marked by more than colour: a thick bar under it.
+
+Content and language:
+- One or two words each, verbs first: Apply, Track, Pay.
+
+---
+
+## Side navigation
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-side-navigation
+
+A tree of nested pages beside the content: sections open and close, the page you are on is marked.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav>
+```
+
+Use it when:
+- Use for guidance with many pages in levels: a section, its pages, their sub-pages.
+
+Do not use it when:
+- Do not go deeper than three levels. Split the content instead.
+- Do not use in a step-by-step form.
+
+Rules:
+- Open the branch that holds the current page when the page loads. Keep the others closed.
+- A section has its own page and a separate button that opens its children, so both work.
+- On a phone, put it after the content, not before.
+
+Accessibility:
+- Nested lists in a `<nav>` with a label. Each toggle is a `<button>` with `aria-expanded` and `aria-controls`, and a hidden name: “Show pages in …”.
+- The current page has `aria-current="page"` and a bar, not only a colour.
+
+Content and language:
+- Use the page titles as they are, so people recognise them.
+
+---
+
+## Footer
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-footer
+
+The bottom of every page: the required links (accessibility, privacy, contact, terms) and the licence line.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<footer class="egds-footer">
+  <nav aria-label="Support links"><ul class="egds-footer__links"><li><a href="#">Accessibility statement</a></li><li><a href="#">Privacy</a></li><li><a href="#">Contact</a></li><li><a href="#">Terms of use</a></li></ul></nav>
+  <p class="egds-footer__meta">© 2019 E.C. Example Institution. Content is available under an open licence unless stated otherwise.</p>
+</footer>
+```
+
+Use it when:
+- Use on every page.
+
+Do not use it when:
+- Do not hide the accessibility statement or privacy notice anywhere else. The footer is where people look.
+
+Rules:
+- Link the accessibility statement, privacy notice, contact page and terms of use. The website standard requires them.
+- Date the copyright line in the Ethiopian calendar, the Gregorian year after it if you need it.
+
+Accessibility:
+- Inside `<footer>`; the links are a `<nav>` with its own label.
+
+Content and language:
+- Keep it short. Long lists of links belong on a sitemap page.
+
+---
+
+## Breadcrumbs
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-breadcrumbs
+
+Shows where a page sits in the site, on sites with more than two levels.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><span aria-current="page">Business licences</span></li>
+  </ol>
+</nav>
+```
+
+Use it when:
+- Use on sites with three or more levels of hierarchy.
+
+Do not use it when:
+- Do not use in a transaction (a form journey). Use a back link there.
+- Do not use as the only navigation.
+
+Rules:
+- The current page is the last item, not a link, and carries `aria-current="page"`.
+- Items wrap on narrow screens. They never truncate.
+
+Accessibility:
+- Wrap in `<nav aria-label="Breadcrumb">` with an ordered list.
+
+Content and language:
+- Use the page titles exactly as they appear in each page’s `<h1>`.
+
+---
+
+## Back link
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-back-link
+
+Takes people to the previous step of a form or journey. Placed above the page heading.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<a class="egds-back" href="#">Back</a>
+```
+
+Use it when:
+- Use on every page of a step-by-step form except the first.
+
+Do not use it when:
+- Do not use with breadcrumbs on the same page.
+- Do not rely on it as the only way back. The browser’s Back button must work too.
+
+Rules:
+- Link to the previous step, with the answers already given kept.
+- Place it at the top, before the `<main>` heading.
+
+Accessibility:
+- It is a link, not a button: it goes somewhere. The arrow is drawn with CSS and never announced.
+
+Content and language:
+- Use the word "Back", translated. Not "Return" or "Previous page".
+
+---
+
+## Step indicator
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-step-indicator
+
+Shows where people are in a form of up to six steps, and how many are left.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav>
+```
+
+Use it when:
+- Use on forms with three to six clear steps that people go through in order.
+
+Do not use it when:
+- Do not use for forms whose steps change with the answers.
+- Do not make the steps clickable links.
+
+Rules:
+- Mark the current step with `aria-current="step"` and completed steps in words, not colour alone.
+- On a phone only the current step’s name shows; the "Step 2 of 4" line stays.
+
+Accessibility:
+- The caption gives the position in words, so screen readers do not count list items.
+
+Content and language:
+- Name steps with nouns people recognise: "Payment", not "Stage 3".
+
+---
+
+## Tabs
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-tabs
+
+Switches between short, related panels of content on one page, such as requirements and fees of a service.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-tabs" data-egds-tabs>
+  <div class="egds-tabs__list" role="tablist" aria-label="Service information">
+    <button class="egds-tabs__tab" type="button" role="tab" id="cx-tabs-tab-0" aria-controls="cx-tabs-panel-0" aria-selected="true" tabindex="0">Requirements</button>
+    <button class="egds-tabs__tab" type="button" role="tab" id="cx-tabs-tab-1" aria-controls="cx-tabs-panel-1" aria-selected="false" tabindex="-1">Fees</button>
+    <button class="egds-tabs__tab" type="button" role="tab" id="cx-tabs-tab-2" aria-controls="cx-tabs-panel-2" aria-selected="false" tabindex="-1">Processing time</button>
+  </div>
+  <div class="egds-tabs__panel" role="tabpanel" id="cx-tabs-panel-0" aria-labelledby="cx-tabs-tab-0" tabindex="0"><p>A valid kebele ID and two passport photos.</p></div>
+  <div class="egds-tabs__panel" role="tabpanel" id="cx-tabs-panel-1" aria-labelledby="cx-tabs-tab-1" tabindex="0" hidden><p>250 birr, paid at the office.</p></div>
+  <div class="egds-tabs__panel" role="tabpanel" id="cx-tabs-panel-2" aria-labelledby="cx-tabs-tab-2" tabindex="0" hidden><p>5 working days.</p></div>
+</div>
+```
+
+Use it when:
+- Use when people need only one of a few panels and are unlikely to compare them.
+
+Do not use it when:
+- Do not hide information everyone needs behind a tab.
+- Do not use tabs as page navigation. Use links.
+
+Rules:
+- Three to five tabs, each label one or two words.
+- Arrow keys move between tabs; Tab moves into the panel.
+- Without JavaScript all panels show, one after another.
+
+Accessibility:
+- Uses `role="tablist"`, `tab` and `tabpanel` with `aria-selected` and `aria-controls` (WAI-ARIA tabs pattern).
+
+Content and language:
+- Labels must fit on one line on a phone in every language.
+
+---
+
+## Pagination
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-pagination
+
+Moves between pages of search results or long lists.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav>
+```
+
+Use it when:
+- Use for search results and lists of more than about 20 items.
+
+Do not use it when:
+- Do not use for content people read in order. Make it one page.
+- Do not use infinite scroll for public-service content.
+
+Rules:
+- Show the first, last, current and neighbouring pages; replace gaps with an ellipsis.
+- Keep the page number in the URL (`?page=3`) so it can be shared.
+- Hide Previous on the first page and Next on the last.
+
+Accessibility:
+- Wrap in `<nav>` with a label; mark the current page with `aria-current="page"`. Every target is 44px.
+
+Content and language:
+- Numbers use the digits the page uses elsewhere.
+
+---
+
+## Language switcher
+
+Group: Navigation. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-language-switcher
+
+Lets people read the same page in another working language. Each language is named in its own script.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<nav class="egds-lang" aria-label="Language">
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">Language</span><span class="egds-lang__current" lang="en">English</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en" aria-current="true"><span class="egds-lang__name">English</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </details>
+</nav>
+```
+
+Use it when:
+- Use in the header of every page of a multilingual service, at the inline end of the header.
+
+Do not use it when:
+- Do not use flags. A flag stands for a country, and all these languages belong to one.
+- Do not use a globe on its own. The Ethiopic and Latin letters say "language" to readers of both scripts.
+- Do not build it as an ARIA menu (`role="menu"`). It is a disclosure of links, so Tab and Enter work as people expect.
+- Do not auto-redirect by browser language without a visible way back.
+
+Rules:
+- The closed trigger shows the current language by name, and the word "Language" in the page language and in English.
+- Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English. Show its code beside it.
+- Mark the current language with a tick and `aria-current="true"`. Keep it in the list, in the same place.
+- Link to the same page in the other language, not to its home page.
+- Only list a language when the page really exists in it.
+
+Accessibility:
+- Built on `<details>` and `<summary>`: it opens with Enter or Space and works without JavaScript.
+- With JavaScript, Escape closes it and returns focus to the trigger, and a click outside closes it.
+- Set `lang` and `hreflang` on each link so screen readers pronounce the names correctly.
+
+Content and language:
+- Translate the "Language" label. Do not translate the language names.
+
+---
+
+## Alert
+
+Group: Feedback. Status: stable. https://egds.yaltopia.com/en/components/#c-alert
+
+A message box for information, success, warnings and errors. Tone is shown by text and border, not colour alone.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div>
+```
+
+React:
+
+```tsx
+import { Alert } from '@egds/react';
+
+<Alert tone="success" title="We received your application" live>
+  Your reference number is shown on the next page.
+</Alert>
+<Alert tone="warning" title="Your permit expires in 3 days" />
+```
+
+Use it when:
+- Use to confirm an action, warn about a deadline or explain why something cannot be done.
+
+Do not use it when:
+- Do not use for form validation errors. Use the error summary and inline messages.
+- Do not stack more than one alert at the top of a page.
+
+Rules:
+- Set `live` only when the alert appears after the page has loaded.
+- Errors use `role="alert"`, everything else `role="status"`. The component chooses.
+
+Accessibility:
+- The title is always text. An icon alone never carries the tone (WCAG 1.4.1).
+
+Content and language:
+- Say what happened and what to do next, in one or two sentences.
+
+---
+
+## Notification banner
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-notification-banner
+
+Tells people about something that affects the whole service, or confirms that an action worked.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-notification" role="region" aria-labelledby="cx-nb-t"><h2 class="egds-notification__title" id="cx-nb-t">Important</h2><div class="egds-notification__body"><p class="egds-notification__heading">The office is closed on Friday 15 Tir for a public holiday. <a href="#">See opening hours</a></p></div></div>
+```
+
+Use it when:
+- Use for news that affects everyone using the service: a closure, a change of fee.
+- Use the success style after an action on the same page worked.
+
+Do not use it when:
+- Do not use for errors in a form. Use the error summary.
+- Do not show more than one at a time.
+
+Rules:
+- Put it at the top of the main content, before the h1.
+- The success style takes `role="alert"` so it is read out; the neutral style is a labelled region.
+
+Accessibility:
+- Its title (“Important”, “Success”) is an h2 that labels it.
+
+Content and language:
+- One sentence. Link to more detail rather than writing it here.
+
+---
+
+## Phase banner
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-phase-banner
+
+Says a service is new and still being tested, and asks for feedback.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-phase"><strong class="egds-tag egds-tag--info">Beta</strong><p>This is a new service. Your <a href="#">feedback</a> will help us improve it.</p></div>
+```
+
+Use it when:
+- Use while a service is in alpha or beta.
+
+Do not use it when:
+- Do not keep it after the service is finished.
+
+Rules:
+- Put it under the header, before the main content. Link to a feedback form.
+
+Accessibility:
+- The tag is text, not only a colour.
+
+Content and language:
+- Say it is new, then ask for feedback in one sentence.
+
+---
+
+## Cookie banner
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-cookie-banner
+
+Asks people to accept or reject cookies that are not essential, and confirms their choice.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-cookie" role="region" aria-label="Cookies on this service" data-egds-cookie data-accepted="You have accepted analytics cookies. You can change your cookie settings at any time." data-rejected="You have rejected analytics cookies. You can change your cookie settings at any time.">
+  <div class="egds-cookie__ask"><h2 class="egds-cookie__title">Cookies on this service</h2><p>We use some essential cookies to make this service work. We would also like to use analytics cookies to understand how you use it.</p>
+  <div class="egds-button-group"><button class="egds-button egds-button--primary" type="button" data-cookie="accept">Accept analytics cookies</button><button class="egds-button egds-button--primary" type="button" data-cookie="reject">Reject analytics cookies</button><a href="#">View cookies</a></div></div>
+  <div class="egds-cookie__done" role="status" hidden><p data-cookie-msg>You have accepted analytics cookies. You can change your cookie settings at any time.</p><div class="egds-button-group"><button class="egds-button egds-button--primary" type="button" data-cookie="hide">Hide cookie message</button></div></div>
+</div>
+```
+
+Use it when:
+- Use only when your service sets cookies that are not essential, such as analytics. With no such cookies, do not show a banner at all.
+
+Do not use it when:
+- Do not set analytics cookies before people accept.
+- Do not make Accept bigger or brighter than Reject.
+
+Rules:
+- Put it first in `<body>`, before the skip link, so keyboard users meet it first.
+- Remember the choice for a year, and link to a cookies page where people can change it.
+
+Accessibility:
+- A labelled region. After a choice, the confirmation is a status message and focus moves to it.
+
+Content and language:
+- Say which cookies and why, in plain words. Never “We value your privacy”.
+
+---
+
+## Error summary
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-error-summary
+
+Lists every error in a form at the top of the page, each linking to its field.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-error-summary" role="alert" tabindex="-1" aria-labelledby="cx-es">
+  <h2 class="egds-error-summary__title" id="cx-es">There is a problem</h2>
+  <ul>
+    <li><a href="#cx-dob-day">Enter your date of birth</a></li>
+    <li><a href="#cx-phone">Enter a phone number, like 0911 234 567</a></li>
+  </ul>
+</div>
+```
+
+Use it when:
+- Use whenever a form submission has one or more validation errors.
+
+Do not use it when:
+- Do not show it before the person has submitted the form.
+
+Rules:
+- Move focus to the summary when the page reloads with errors.
+- Each item links to the field with the error, and uses the same words as the inline message.
+- Prefix the page `<title>` with "Error:" (translated).
+
+Accessibility:
+- Uses `role="alert"` and receives focus, so screen readers announce it immediately (WCAG 3.3.1).
+
+Content and language:
+- Say how to fix the error: "Enter your date of birth", not "Invalid input".
+
+---
+
+## Error message
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-error-message
+
+Tells people what went wrong with one answer and how to fix it, between the hint and the field.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field egds-field--error"><label class="egds-label" for="cx-em-tin">Taxpayer identification number (TIN)</label><p class="egds-hint" id="cx-em-tin-hint">It is 10 digits, on your TIN certificate</p><p class="egds-error-message" id="cx-em-tin-error"><span class="egds-visually-hidden">Error:</span> Enter your TIN in the correct format, like 0012345678</p><input class="egds-input egds-input--w12 egds-input--mono" id="cx-em-tin" name="tin" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-em-tin-hint cx-em-tin-error" aria-invalid="true" value="12345"></div>
+```
+
+Use it when:
+- Use when an answer fails validation, together with the error summary at the top of the page.
+
+Do not use it when:
+- Do not validate while people are still typing.
+- Do not clear what they typed.
+
+Rules:
+- Put it after the hint and before the field, and add `aria-invalid="true"` and the message id to `aria-describedby`.
+- Use the same words in the error summary.
+
+Accessibility:
+- Start the message with a hidden “Error:” so screen readers say it is an error. The red bar repeats it; colour is never the only signal.
+
+Content and language:
+- Say how to fix it: “Enter your TIN in the correct format, like 0012345678”. Not “Invalid input”.
+
+---
+
+## Confirmation panel
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-confirmation-panel
+
+Tells people their application went through and gives them the reference number to keep.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-panel">
+  <h2 class="egds-panel__title">Application complete</h2>
+  <p class="egds-panel__body">Your reference number<strong class="egds-panel__ref">EGD-4821-77KQ</strong></p>
+</div>
+```
+
+Use it when:
+- Use once, on the page that follows a successful submission.
+
+Do not use it when:
+- Do not use for anything but the end of a transaction.
+- Do not put the next steps inside the panel; write them below it.
+
+Rules:
+- The reference number is plain text people can select and copy.
+- Also send the reference by SMS or email if you have consent.
+
+Accessibility:
+- The title is the page’s `<h1>`; move focus to the top of the page on load.
+
+Content and language:
+- Say what happens next and when, below the panel.
+
+---
+
+## Warning text
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-warning-text
+
+A short legal or safety warning people must read before they continue.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-warning">
+  <span class="egds-warning__icon" aria-hidden="true">!</span>
+  <p><span class="egds-visually-hidden">Warning: </span>You can be fined up to 5,000 birr if you give false information.</p>
+</div>
+```
+
+Use it when:
+- Use for consequences people need to know: a fine, a deadline, a legal duty.
+
+Do not use it when:
+- Do not use for general information. Use an alert.
+- Do not use more than one per page.
+
+Rules:
+- Keep it to one sentence.
+- Place it just before the action it warns about.
+
+Accessibility:
+- The word "Warning" is hidden text before the sentence, so the icon is never the only signal.
+
+Content and language:
+- State the consequence plainly, with the amount or date.
+
+---
+
+## Inset text
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-inset-text
+
+Sets a short piece of content apart: a quote, an example or extra information.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-inset"><p>It can take up to 10 working days to get your licence if your trade name needs to be checked.</p></div>
+```
+
+Use it when:
+- Use to set apart information people should notice but that is not a warning.
+
+Do not use it when:
+- Do not use for warnings. Use warning text.
+- Do not use more than once on a page.
+
+Rules:
+- Keep it to one or two sentences.
+
+Accessibility:
+- It is plain text in a `<div>`; the bar is decoration.
+
+Content and language:
+- Write it as part of the page, not as a heading.
+
+---
+
+## Page feedback
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-feedback
+
+Asks “Is this page useful?” at the foot of a page, and links to a form to report a problem.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-feedback" data-egds-feedback><div class="egds-feedback__ask"><h2 class="egds-feedback__q" id="cx-fb-q">Is this page useful?</h2><div class="egds-feedback__answers" role="group" aria-labelledby="cx-fb-q"><button class="egds-button egds-button--secondary" type="button" data-answer="yes">Yes</button><button class="egds-button egds-button--secondary" type="button" data-answer="no">No</button></div></div><p class="egds-feedback__thanks" role="status" hidden>Thank you for your feedback.</p><a class="egds-feedback__report" href="#">Report a problem with this page</a></div>
+```
+
+Use it when:
+- Use at the foot of guidance pages, before the footer.
+
+Do not use it when:
+- Do not ask for personal details in the feedback form.
+
+Rules:
+- Record the answer with the page address, and nothing that identifies the person.
+- After an answer, replace the question with a thank-you message.
+
+Accessibility:
+- The two buttons are a group labelled by the question. The thank-you is a status message.
+
+Content and language:
+- Keep the question as it is, so answers compare across pages.
+
+---
+
+## Tag
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-tag
+
+Shows the status of an application or item in a word: received, in review, approved.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-row">
+  <strong class="egds-tag egds-tag--neutral">Received</strong>
+  <strong class="egds-tag egds-tag--info">In review</strong>
+  <strong class="egds-tag egds-tag--success">Approved</strong>
+  <strong class="egds-tag egds-tag--warning">Action needed</strong>
+  <strong class="egds-tag egds-tag--danger">Not approved</strong>
+</div>
+```
+
+Use it when:
+- Use to show a status that people check, in a table or summary list.
+
+Do not use it when:
+- Do not make a tag a link or a button.
+- Do not use tags for categories or keywords.
+
+Rules:
+- One tag per item. Use the same word for the same status everywhere.
+
+Accessibility:
+- The word carries the status; colour only repeats it (WCAG 1.4.1). Every tone passes 4.5:1.
+
+Content and language:
+- One or two words, in the language of the page.
+
+---
+
+## Public service banner
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-public-service-banner
+
+Tells people how to recognise a genuine public-service website before they enter personal details.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<section class="egds-banner" aria-label="This is a public-service website on a .gov.et address.">
+  <div class="egds-banner__tibeb" aria-hidden="true"></div>
+  <details class="egds-banner__details">
+    <summary>This is a public-service website on a .gov.et address. <span class="egds-banner__how">How to check</span></summary>
+    <div class="egds-banner__body">
+      <p><b>.gov.et</b> — Look for .gov.et at the end of the address before you type personal details.</p>
+      <p><b>https://</b> — The lock means your connection to the site is encrypted.</p>
+    </div>
+  </details>
+</section>
+```
+
+Use it when:
+- Use only on websites that are actually run by a public body on a `.gov.et` domain.
+
+Do not use it when:
+- Do not use on demos, prototypes, vendor sites or this documentation site.
+- Do not add the national emblem to it.
+
+Rules:
+- Place it above the header, on every page.
+- Misusing the banner to imitate a government site is a breach of the Code of Conduct and the brand policy.
+
+Accessibility:
+- Built on `<details>`, so it opens with Enter or Space and works without JavaScript.
+
+Content and language:
+- Keep the wording exact, translated. People learn to trust it because it never changes.
+
+---
+
+## Text input
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-text-input
+
+A single-line field with a visible label and optional hint. The base for every other field.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-name">Full name</label>
+  <p class="egds-hint" id="cx-name-hint">As it appears on your ID</p>
+  
+  <input class="egds-input" id="cx-name" name="name" type="text" autocomplete="name" spellcheck="false" aria-describedby="cx-name-hint">
+</div>
+```
+
+Use it when:
+- Use for short answers of one line: a name, a reference number, a town.
+
+Do not use it when:
+- Do not use placeholders as labels. They disappear when people type.
+
+Rules:
+- Every input has a visible `<label>`. Hints go between label and input and are linked with `aria-describedby`.
+- Set `autocomplete` for personal data (name, tel, email, address).
+- Size the field to the expected answer length.
+
+Accessibility:
+- Labels are visible and programmatically linked (WCAG 1.3.1, 3.3.2).
+
+Content and language:
+- Ask for one thing per field. Accept names in any script and of any length.
+
+---
+
+## Fieldset
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-fieldset
+
+Groups related fields under one question, such as the parts of an address.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset"><legend class="egds-legend egds-legend--l"><h1 class="egds-legend__heading">What is your address?</h1></legend>
+<div class="egds-field"><label class="egds-label" for="cx-fs-sc">Sub-city</label><input class="egds-input egds-input--w16" id="cx-fs-sc" autocomplete="address-level2"></div>
+<div class="egds-field"><label class="egds-label" for="cx-fs-wo">Woreda</label><input class="egds-input egds-input--w4" id="cx-fs-wo" inputmode="numeric"></div>
+<div class="egds-field"><label class="egds-label" for="cx-fs-hn">House number (optional)</label><input class="egds-input egds-input--w4" id="cx-fs-hn"></div>
+</fieldset>
+```
+
+Use it when:
+- Use when several fields answer one question: an address, a name, a date.
+
+Do not use it when:
+- Do not nest fieldsets.
+
+Rules:
+- When the fieldset is the only question on the page, put the h1 inside the `<legend>`.
+
+Accessibility:
+- Screen readers say the legend before each field, so keep it short.
+
+Content and language:
+- Write the legend as a question.
+
+---
+
+## Textarea and character count
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-textarea
+
+A multi-line field for longer answers, with a live count when there is a limit.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field" data-egds-count="500">
+  <label class="egds-label" for="cx-request">Describe your request</label>
+  <p class="egds-hint" id="cx-request-hint">Do not include personal details such as your ID number.</p>
+  
+  <textarea class="egds-textarea" id="cx-request" name="request" rows="5" aria-describedby="cx-request-hint cx-request-count"></textarea>
+  <p class="egds-count" id="cx-request-count" aria-live="polite">You have 500 characters remaining</p>
+</div>
+```
+
+Use it when:
+- Use when people need to explain something in their own words.
+
+Do not use it when:
+- Do not use for answers that fit on one line. Use a text input.
+- Do not cut people off with `maxlength`. Let them type and show the count.
+
+Rules:
+- Count characters as people type and announce the count politely, not on every key.
+- Ethiopic characters count as one each, whatever their byte length.
+
+Accessibility:
+- The count is linked with `aria-describedby` and lives in an `aria-live="polite"` region.
+
+Content and language:
+- Say in the hint what to include and what to leave out.
+
+---
+
+## Password
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-password
+
+A password field with a Show button, so people can check what they typed.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-pw">Password</label>
+  <p class="egds-hint" id="cx-pw-hint">At least 8 characters</p>
+  
+  <div class="egds-password" data-egds-password>
+    <input class="egds-input" id="cx-pw" name="password" type="password" autocomplete="current-password" spellcheck="false" value="" aria-describedby="cx-pw-hint">
+    <button class="egds-button egds-button--secondary" type="button" aria-controls="cx-pw" aria-pressed="false" data-show="Show" data-hide="Hide">Show</button>
+  </div>
+</div>
+```
+
+Use it when:
+- Use for signing in or setting a password, only when the service needs an account.
+
+Do not use it when:
+- Do not block pasting.
+- Do not set rules beyond a minimum length of 8.
+
+Rules:
+- Set `autocomplete="current-password"` to sign in and `new-password` to create one, so password managers work.
+- The Show button changes the field to plain text and back; it never submits.
+
+Accessibility:
+- The button says what it will do and carries `aria-pressed` and `aria-controls`.
+
+Content and language:
+- Tell people the minimum length before they type, not after.
+
+---
+
+## One-time code
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-otp-input
+
+Confirms a phone number or a sign-in with a 6-digit code sent by SMS, with a way to send a new one.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+```
+
+Use it when:
+- Use to confirm a phone number, or as the second step of a sign-in.
+
+Do not use it when:
+- Do not split the code into six boxes. One field works with paste, autofill and screen readers.
+- Do not put a time limit on the page itself; let the code expire on the server.
+
+Rules:
+- Use `autocomplete="one-time-code"` and `inputmode="numeric"`, so phones offer the code from the SMS.
+- Accept spaces and hyphens, and Ethiopic or Latin digits.
+- Let people ask for a new code after 30 seconds, and say which phone number it went to, partly hidden.
+- Lock the code after 5 wrong tries and say what to do next.
+
+Accessibility:
+- The wait before a new code is a polite live region. The resend button stays focusable while it waits and says why it does not work yet.
+
+Content and language:
+- Send the SMS in the language of the page, with the service name and “Do not share this code”.
+
+---
+
+## Phone number
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-phone-number
+
+An Ethiopian phone number field that opens the phone keypad and accepts any common format.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field egds-field--error">
+  <label class="egds-label" for="cx-phone">Phone number</label>
+  <p class="egds-hint" id="cx-phone-hint">We only use it to send you updates about this application.</p>
+  <p class="egds-error-message" id="cx-phone-error"><span class="egds-visually-hidden">Error:</span> Enter a phone number, like 0911 234 567</p>
+  <div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="cx-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="cx-phone-hint cx-phone-error"></div>
+</div>
+```
+
+Use it when:
+- Use when you need to contact the person by phone or SMS.
+
+Do not use it when:
+- Do not ask for a phone number you will not use.
+
+Rules:
+- Accept `09…`, `07…`, `+2519…`, `+2517…`, with or without spaces and dashes. Normalise on the server.
+- Use `type="tel"` and `autocomplete="tel-national"`.
+- Never reject a number only because of its formatting.
+
+Accessibility:
+- The +251 prefix is decorative. The label and hint carry the meaning.
+
+Content and language:
+- Say why you need the number and how you will use it.
+
+---
+
+## Ethiopian date input
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-ethiopian-date-input
+
+Day, month and year in the Ethiopian calendar, with the Gregorian equivalent shown as people type.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset egds-date" data-egds-date role="group" aria-describedby="cx-dob-hint">
+  <legend class="egds-label">Date of birth</legend>
+  <p class="egds-hint" id="cx-dob-hint">For example, 3 Tahsas 2019</p>
+  <div class="egds-date__fields">
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-day">Day</label><input class="egds-input egds-input--w2" id="cx-dob-day" name="dob-day" inputmode="numeric" value="3"></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-month">Month</label><select class="egds-select" id="cx-dob-month" name="dob-month">
+      <option value="1" lang="am">መስከረም</option>
+      <option value="2" lang="am">ጥቅምት</option>
+      <option value="3" lang="am">ኅዳር</option>
+      <option value="4" lang="am" selected>ታኅሣሥ</option>
+      <option value="5" lang="am">ጥር</option>
+      <option value="6" lang="am">የካቲት</option>
+      <option value="7" lang="am">መጋቢት</option>
+      <option value="8" lang="am">ሚያዝያ</option>
+      <option value="9" lang="am">ግንቦት</option>
+      <option value="10" lang="am">ሰኔ</option>
+      <option value="11" lang="am">ሐምሌ</option>
+      <option value="12" lang="am">ነሐሴ</option>
+      <option value="13" lang="am">ጳጉሜ</option>
+    </select></div>
+    <div class="egds-date__item"><label class="egds-date__label" for="cx-dob-year">Year</label><input class="egds-input egds-input--w4" id="cx-dob-year" name="dob-year" inputmode="numeric" value="2019"></div>
+  </div>
+  <p class="egds-date__out" data-egds-date-out aria-live="polite"></p>
+</fieldset>
+```
+
+Use it when:
+- Use for dates people know without looking them up, in the Ethiopian calendar: date of birth, a past event.
+
+Do not use it when:
+- Do not use a calendar picker for dates of birth.
+- Do not force the Gregorian calendar on people who think in the Ethiopian one.
+
+Rules:
+- Months 1–12 have 30 days. Pagume has 5, or 6 in the year before a Gregorian leap year. Validate accordingly.
+- Store dates in ISO 8601 (Gregorian) on the server, and record which calendar the person used.
+- Show the other calendar’s equivalent when it helps, as text that updates politely.
+
+Accessibility:
+- Group the fields in a `<fieldset>` with a `<legend>`. Each field has its own visible label.
+
+Content and language:
+- Give an example in the hint, written in the same calendar.
+
+---
+
+## Ethiopian date picker
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-date-picker
+
+A calendar in the Ethiopian calendar, 13 months with Pagume, the Gregorian day small under each date, for choosing a near date.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field egds-datepicker" data-egds-datepicker>
+<label class="egds-label" for="cx-dp-dp">Date of appointment</label><p class="egds-hint" id="cx-dp-dp-hint">For example, Tahsas 27 2019</p>
+<div class="egds-datepicker__row"><input class="egds-input egds-input--w16" id="cx-dp-dp" name="date" autocomplete="off" aria-describedby="cx-dp-dp-hint cx-dp-dp-greg" value=""><button class="egds-button egds-button--secondary egds-datepicker__open" type="button" aria-expanded="true" aria-controls="cx-dp-cal">Choose date</button></div>
+<p class="egds-datepicker__greg" id="cx-dp-dp-greg" aria-live="polite" data-label="Gregorian date"></p>
+<div id="cx-dp-cal" class="egds-datepicker__pop"><div class="egds-cal" role="dialog" aria-modal="false" aria-labelledby="cx-dp-cal-h" data-egds-cal data-year="2019" data-month="4" data-selected="27" data-months='["Meskerem","Tikimt","Hidar","Tahsas","Tir","Yekatit","Megabit","Miyazya","Ginbot","Sene","Hamle","Nehase","Pagume"]' data-wd='["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]'>
+<div class="egds-cal__head"><button class="egds-cal__nav" type="button" data-cal="prev" aria-label="Previous month">‹</button><h3 class="egds-cal__title" id="cx-dp-cal-h" aria-live="polite">Tahsas 2019</h3><button class="egds-cal__nav" type="button" data-cal="next" aria-label="Next month">›</button></div>
+<table class="egds-cal__grid" aria-labelledby="cx-dp-cal-h"><thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Thursday 1 Tahsas 2019" data-day="1"><span class="egds-cal__eth" aria-hidden="true">1</span><span class="egds-cal__greg" aria-hidden="true">Dec 10</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Friday 2 Tahsas 2019" data-day="2"><span class="egds-cal__eth" aria-hidden="true">2</span><span class="egds-cal__greg" aria-hidden="true">11</span></button></td><td><button class="egds-cal__day egds-cal__day--today" type="button" tabindex="-1" aria-label="Saturday 3 Tahsas 2019" data-day="3"><span class="egds-cal__eth" aria-hidden="true">3</span><span class="egds-cal__greg" aria-hidden="true">12</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Sunday 4 Tahsas 2019" data-day="4"><span class="egds-cal__eth" aria-hidden="true">4</span><span class="egds-cal__greg" aria-hidden="true">13</span></button></td></tr><tr><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Monday 5 Tahsas 2019" data-day="5"><span class="egds-cal__eth" aria-hidden="true">5</span><span class="egds-cal__greg" aria-hidden="true">14</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Tuesday 6 Tahsas 2019" data-day="6"><span class="egds-cal__eth" aria-hidden="true">6</span><span class="egds-cal__greg" aria-hidden="true">15</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Wednesday 7 Tahsas 2019" data-day="7"><span class="egds-cal__eth" aria-hidden="true">7</span><span class="egds-cal__greg" aria-hidden="true">16</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Thursday 8 Tahsas 2019" data-day="8"><span class="egds-cal__eth" aria-hidden="true">8</span><span class="egds-cal__greg" aria-hidden="true">17</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Friday 9 Tahsas 2019" data-day="9"><span class="egds-cal__eth" aria-hidden="true">9</span><span class="egds-cal__greg" aria-hidden="true">18</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Saturday 10 Tahsas 2019" data-day="10"><span class="egds-cal__eth" aria-hidden="true">10</span><span class="egds-cal__greg" aria-hidden="true">19</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Sunday 11 Tahsas 2019" data-day="11"><span class="egds-cal__eth" aria-hidden="true">11</span><span class="egds-cal__greg" aria-hidden="true">20</span></button></td></tr><tr><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Monday 12 Tahsas 2019" data-day="12"><span class="egds-cal__eth" aria-hidden="true">12</span><span class="egds-cal__greg" aria-hidden="true">21</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Tuesday 13 Tahsas 2019" data-day="13"><span class="egds-cal__eth" aria-hidden="true">13</span><span class="egds-cal__greg" aria-hidden="true">22</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Wednesday 14 Tahsas 2019" data-day="14"><span class="egds-cal__eth" aria-hidden="true">14</span><span class="egds-cal__greg" aria-hidden="true">23</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Thursday 15 Tahsas 2019" data-day="15"><span class="egds-cal__eth" aria-hidden="true">15</span><span class="egds-cal__greg" aria-hidden="true">24</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Friday 16 Tahsas 2019" data-day="16"><span class="egds-cal__eth" aria-hidden="true">16</span><span class="egds-cal__greg" aria-hidden="true">25</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Saturday 17 Tahsas 2019" data-day="17"><span class="egds-cal__eth" aria-hidden="true">17</span><span class="egds-cal__greg" aria-hidden="true">26</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Sunday 18 Tahsas 2019" data-day="18"><span class="egds-cal__eth" aria-hidden="true">18</span><span class="egds-cal__greg" aria-hidden="true">27</span></button></td></tr><tr><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Monday 19 Tahsas 2019" data-day="19"><span class="egds-cal__eth" aria-hidden="true">19</span><span class="egds-cal__greg" aria-hidden="true">28</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Tuesday 20 Tahsas 2019" data-day="20"><span class="egds-cal__eth" aria-hidden="true">20</span><span class="egds-cal__greg" aria-hidden="true">29</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Wednesday 21 Tahsas 2019" data-day="21"><span class="egds-cal__eth" aria-hidden="true">21</span><span class="egds-cal__greg" aria-hidden="true">30</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Thursday 22 Tahsas 2019" data-day="22"><span class="egds-cal__eth" aria-hidden="true">22</span><span class="egds-cal__greg" aria-hidden="true">31</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Friday 23 Tahsas 2019" data-day="23"><span class="egds-cal__eth" aria-hidden="true">23</span><span class="egds-cal__greg" aria-hidden="true">Jan 1</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Saturday 24 Tahsas 2019" data-day="24"><span class="egds-cal__eth" aria-hidden="true">24</span><span class="egds-cal__greg" aria-hidden="true">2</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Sunday 25 Tahsas 2019" data-day="25"><span class="egds-cal__eth" aria-hidden="true">25</span><span class="egds-cal__greg" aria-hidden="true">3</span></button></td></tr><tr><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Monday 26 Tahsas 2019" data-day="26"><span class="egds-cal__eth" aria-hidden="true">26</span><span class="egds-cal__greg" aria-hidden="true">4</span></button></td><td><button class="egds-cal__day" type="button" tabindex="0" aria-label="Tuesday 27 Tahsas 2019" data-day="27" aria-pressed="true"><span class="egds-cal__eth" aria-hidden="true">27</span><span class="egds-cal__greg" aria-hidden="true">5</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Wednesday 28 Tahsas 2019" data-day="28"><span class="egds-cal__eth" aria-hidden="true">28</span><span class="egds-cal__greg" aria-hidden="true">6</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Thursday 29 Tahsas 2019" data-day="29"><span class="egds-cal__eth" aria-hidden="true">29</span><span class="egds-cal__greg" aria-hidden="true">7</span></button></td><td><button class="egds-cal__day" type="button" tabindex="-1" aria-label="Friday 30 Tahsas 2019" data-day="30"><span class="egds-cal__eth" aria-hidden="true">30</span><span class="egds-cal__greg" aria-hidden="true">8</span></button></td><td></td><td></td></tr></tbody></table>
+<div class="egds-cal__foot"><button class="egds-button egds-button--secondary" type="button" data-cal="today">Today</button><button class="egds-button egds-button--secondary" type="button" data-cal="close">Close</button></div>
+</div></div>
+</div>
+```
+
+Use it when:
+- Use for dates close to today that people pick from a calendar: an appointment, a delivery, a start date.
+
+Do not use it when:
+- Do not use for dates people know, such as a date of birth. Use the Ethiopian date input.
+- Do not make the calendar the only way in: people can always type the date.
+
+Rules:
+- Show the Ethiopian calendar first, 13 months, Pagume with 5 days or 6 in a leap year. Show the Gregorian day under each date and the full Gregorian date under the field.
+- Weeks start on Monday. Today is marked; days that cannot be chosen are disabled and say why.
+- Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week’s ends, Escape closes and returns focus to the button.
+
+Accessibility:
+- The days are buttons in a table; each has a full name: “Monday 27 Tahsas 2019”. Only the chosen day is in the tab order.
+- The month title is a polite live region, so moving month is announced.
+
+Content and language:
+- Month names in the page language: ታኅሣሥ in Amharic, Tahsas in English.
+
+Credit: The calendar with the Gregorian day under each Ethiopian date follows ethiopian-datepicker-shadcn by Henaorth16 (MIT).
+
+---
+
+## Fayda ID field
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-fayda-id
+
+Collects a Fayda national ID number, grouped for reading and validated for length only.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-fayda">Fayda number</label>
+  <p class="egds-hint" id="cx-fayda-hint">12 digits, printed under your photo</p>
+  
+  <input class="egds-input egds-input--w16 egds-input--mono" id="cx-fayda" name="fayda" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cx-fayda-hint">
+</div>
+```
+
+Use it when:
+- Use only when the service legally needs to verify identity through Fayda.
+
+Do not use it when:
+- Do not ask for an ID number "just in case". Collecting it creates privacy obligations.
+- Do not show real ID numbers in examples, tests or screenshots.
+
+Rules:
+- Accept spaces and dashes; strip them before validating length.
+- Mask the number when you show it back to the person (only the last 4 digits visible).
+- Follow the Personal Data Protection Proclamation for storage and retention.
+
+Accessibility:
+- Use `inputmode="numeric"`, not `type="number"`. Number inputs drop leading zeros and add spinners.
+
+Content and language:
+- Tell people where to find the number on their card.
+
+---
+
+## Sign in with Fayda
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-fayda-sign-in
+
+Sends people to Fayda to prove who they are, says what the service will receive, and handles their return.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-fayda">
+
+<h2 class="egds-fayda__title">Prove who you are with Fayda</h2><p>You will go to the Fayda sign-in page to confirm your identity with your Fayda number and a one-time code. Then you come back here.</p>
+<p class="egds-fayda__share">This service will receive:</p><ul class="egds-fayda__list"><li>your full name</li><li>your date of birth</li><li>your phone number</li></ul>
+<a class="egds-button egds-button--primary egds-fayda__go" href="#">Continue with Fayda</a>
+<p><a href="#">Prove who you are another way</a></p>
+</div>
+```
+
+Use it when:
+- Use when a service must know who someone is, and your institution is registered as a relying party with the National ID Program.
+
+Do not use it when:
+- Do not use Fayda’s logo or colours unless the National ID Program gives you its brand files.
+- Do not ask for more than the service needs. Each item you request is listed on this page.
+
+Rules:
+- Fayda sign-in uses OpenID Connect. Redirect with the authorization-code flow and PKCE, and check `state` and `nonce` when people return.
+- List what the service will receive before people leave, in the same words as your consent request.
+- Always offer another way to prove identity, for people without a Fayda number.
+
+Accessibility:
+- It is a link: it leaves the service. While it redirects it says so, and it cannot be pressed twice.
+
+Content and language:
+- Say “Fayda” in the page language and script: ፋይዳ in Amharic and Tigrinya.
+
+---
+
+## Ethiopian name
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-ethiopian-name
+
+Given name, father’s name and grandfather’s name, as most Ethiopian IDs record them.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset">
+  <legend class="egds-legend">Your full name</legend>
+  <div class="egds-name">
+    <div class="egds-field">
+  <label class="egds-label" for="cx-nm-given">Given name</label>
+  
+  
+  <input class="egds-input" id="cx-nm-given" type="text" name="given-name" autocomplete="given-name" spellcheck="false">
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-nm-father">Father’s name</label>
+  
+  
+  <input class="egds-input" id="cx-nm-father" type="text" name="father-name" autocomplete="additional-name" spellcheck="false">
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-nm-gf">Grandfather’s name</label>
+  
+  
+  <input class="egds-input" id="cx-nm-gf" type="text" name="grandfather-name" autocomplete="family-name" spellcheck="false">
+</div>
+  </div>
+</fieldset>
+```
+
+Use it when:
+- Use when you must match a name to a Fayda or kebele ID record.
+
+Do not use it when:
+- Do not use "first name" and "last name" labels. Most Ethiopians have no family surname.
+- Do not require the grandfather’s name when the record does not.
+
+Rules:
+- Accept any script and any length. Store the three parts separately and in the script typed.
+- Use one "Full name" text input when you do not need to match a record.
+
+Accessibility:
+- Each part has its own visible label inside one `<fieldset>`.
+
+Content and language:
+- Ask for the name as it appears on the ID.
+
+---
+
+## Ethiopian address
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-address
+
+Region, city or zone, woreda and kebele. House numbers are optional; postcodes are not used.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset">
+  <legend class="egds-legend">Your address</legend>
+  <div class="egds-address">
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-region">Region</label>
+  
+  
+  <select class="egds-select" id="cx-addr-region" name="region" autocomplete="address-level1">
+    <option value="">Choose a region</option>
+    <option>Addis Ababa</option>
+    <option>Afar</option>
+    <option>Amhara</option>
+    <option>Benishangul-Gumuz</option>
+    <option>Dire Dawa</option>
+    <option>Gambela</option>
+    <option>Harari</option>
+    <option>Oromia</option>
+    <option>Sidama</option>
+    <option>Somali</option>
+    <option>South Ethiopia</option>
+    <option>Tigray</option>
+  </select>
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-city">City or zone</label>
+  
+  
+  <input class="egds-input" id="cx-addr-city" type="text" autocomplete="address-level2">
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-woreda">Woreda</label>
+  
+  
+  <input class="egds-input" id="cx-addr-woreda" type="text" autocomplete="address-level3">
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-kebele">Kebele</label>
+  
+  
+  <input class="egds-input egds-input--w4" id="cx-addr-kebele" type="text" inputmode="numeric" autocomplete="address-level4">
+</div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-house">House number (optional)</label>
+  
+  
+  <input class="egds-input egds-input--w12" id="cx-addr-house" type="text" autocomplete="address-line1">
+</div>
+  </div>
+</fieldset>
+```
+
+Use it when:
+- Use when you need to send something or visit, and only the parts you need.
+
+Do not use it when:
+- Do not ask for a postcode or a street name; most addresses have neither.
+- Do not make house number required.
+
+Rules:
+- Region is a select; city, woreda and kebele are free text, because lists change.
+- Accept a landmark ("near the post office") as a valid address line.
+
+Accessibility:
+- Group the parts in a `<fieldset>`; set `autocomplete` on each part.
+
+Content and language:
+- Use the words people use locally: "Sub-city" in Addis Ababa and Dire Dawa, "Woreda" elsewhere.
+
+---
+
+## Amount in birr
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-money
+
+An amount of money in birr, with the unit shown after the number.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-amt">Amount to pay</label>
+  <p class="egds-hint" id="cx-amt-hint">In birr, for example 1,250.50</p>
+  <div class="egds-input-group"><input class="egds-input egds-input--w12 egds-input--num" id="cx-amt" name="amount" inputmode="decimal" spellcheck="false" aria-describedby="cx-amt-hint"><span class="egds-input-group__suffix" aria-hidden="true">birr</span></div>
+</div>
+```
+
+Use it when:
+- Use for any amount people type: a fee, a declared income, a payment.
+
+Do not use it when:
+- Do not use `type="number"`; it rejects commas and adds spinners.
+
+Rules:
+- Accept commas and spaces as thousands separators and up to 2 decimals (santim).
+- Store amounts in santim as whole numbers.
+
+Accessibility:
+- The unit is in the hint as text, so the decorative suffix can be hidden.
+
+Content and language:
+- Show the amount back with separators: 1,250.50 birr.
+
+---
+
+## Radios
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-radios
+
+Lets people choose exactly one option from a short list.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">How do you want to receive your certificate?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">By post</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Collect it from a kebele office</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">By email</label></div>
+  </div>
+</fieldset>
+```
+
+Use it when:
+- Use when people must choose one option from up to about 7.
+
+Do not use it when:
+- Do not pre-select an option unless most people choose it and a wrong default does no harm.
+- Do not use for yes/no questions with a single checkbox meaning.
+
+Rules:
+- Wrap in a `<fieldset>` with a `<legend>` that asks the question.
+- Order options logically (alphabetically or by frequency), never randomly.
+
+Accessibility:
+- The whole label is clickable and the target is at least 44px tall.
+
+Content and language:
+- Write options so they are mutually exclusive and cover every case, or add "Other".
+
+---
+
+## Checkboxes
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-checkboxes
+
+Lets people choose any number of options from a list, or answer one yes-or-no statement.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset>
+```
+
+Use it when:
+- Use when people may select more than one option, or need to confirm one statement.
+
+Do not use it when:
+- Do not use when only one answer is allowed. Use radios.
+- Do not pre-tick consent boxes.
+
+Rules:
+- Wrap a group in `<fieldset>` with a `<legend>` that asks the question, and say "Select all that apply".
+- Offer "None of these" when no option may fit, separated from the rest.
+
+Accessibility:
+- Native inputs only. The label is clickable and the row is at least 44px tall.
+
+Content and language:
+- Options start with a capital and end without a full stop.
+
+---
+
+## Select
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-select
+
+A drop-down list for choosing one option from a long list that people know, such as their region.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-region">Region</label>
+  <p class="egds-hint" id="cx-region-hint">Where you live now</p>
+  
+  <select class="egds-select" id="cx-region" name="region" autocomplete="address-level1" aria-describedby="cx-region-hint">
+    <option value="">Choose a region</option>
+    <option>Addis Ababa</option>
+    <option>Afar</option>
+    <option>Amhara</option>
+    <option>Benishangul-Gumuz</option>
+    <option>Dire Dawa</option>
+    <option>Gambela</option>
+    <option>Harari</option>
+    <option>Oromia</option>
+    <option>Sidama</option>
+    <option>Somali</option>
+    <option>South Ethiopia</option>
+    <option>Tigray</option>
+  </select>
+</div>
+```
+
+Use it when:
+- Use only for long lists people know the answer to: region, month, country.
+
+Do not use it when:
+- Do not use for fewer than about 7 options. Use radios, so every option is visible.
+- Do not submit or change the page when the value changes.
+
+Rules:
+- Start with an empty option that asks people to choose; never pre-select a region.
+- Sort regions alphabetically in the page’s language.
+
+Accessibility:
+- Use the native `<select>`. Custom drop-downs break screen readers and phone pickers.
+
+Content and language:
+- List the regions and city administrations by their names in the page’s language.
+
+---
+
+## File upload
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-file-upload
+
+Lets people attach a document, with the accepted types and size limit stated up front.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-field">
+  <label class="egds-label" for="cx-file">Upload a document</label>
+  <p class="egds-hint" id="cx-file-hint">PDF or JPG, up to 5 MB</p>
+  
+  <input class="egds-file" id="cx-file" name="document" type="file" accept=".pdf,.jpg,.jpeg" aria-describedby="cx-file-hint">
+</div>
+```
+
+Use it when:
+- Use only when the document cannot be replaced by answering questions.
+
+Do not use it when:
+- Do not ask for scans of documents the government already holds.
+
+Rules:
+- State accepted formats and the maximum size in the hint.
+- Check type and size on the server, and give a specific error when they fail.
+- Keep size limits low enough for slow mobile connections (5 MB or less).
+
+Accessibility:
+- Use the native file input. Custom drop zones still need a keyboard-operable button.
+
+Content and language:
+- Say which document you need, not just "a file".
+
+---
+
+## Search
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-search
+
+Search with suggestions as people type, matched across Ethiopic spelling variants. A plain GET form without JavaScript.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<form class="egds-search" role="search" action="#" method="get" data-egds-search>
+  <label class="egds-visually-hidden" for="cx-search">Search this site</label>
+  <div class="egds-search__bar">
+    <span class="egds-search__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="egds-search__input" id="cx-search" name="q" type="search" value="" placeholder="For example: passport, ፓስፖርት" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cx-search-list">
+    <button class="egds-search__clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="egds-button egds-button--primary egds-search__submit" type="submit">Search</button>
+  </div>
+  <div class="egds-search__pop" hidden>
+    <ul class="egds-search__list" id="cx-search-list" role="listbox" aria-label="Suggestions"><li class="egds-search__option" role="option" id="cx-search-o0" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Apply for a passport</span><span class="egds-search__kind">Service</span></li><li class="egds-search__option" role="option" id="cx-search-o1" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Renew a business licence</span><span class="egds-search__kind">Service</span></li><li class="egds-search__option" role="option" id="cx-search-o2" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Pay a traffic fine</span><span class="egds-search__kind">Service</span></li><li class="egds-search__option" role="option" id="cx-search-o3" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Register a birth</span><span class="egds-search__kind">Service</span></li><li class="egds-search__option" role="option" id="cx-search-o4" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Get your Fayda number</span><span class="egds-search__kind">Service</span></li><li class="egds-search__option" role="option" id="cx-search-o5" aria-selected="false"><span class="egds-search__opt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="egds-search__opt-t">Find your nearest office</span><span class="egds-search__kind">Guide</span></li></ul>
+    <p class="egds-search__none" role="status" hidden>No suggestions. Press Search to look through every page.</p>
+  </div>
+</form>
+```
+
+Use it when:
+- Use on sites with more than about 20 pages, or when people arrive knowing the name of what they need: a service, a form, an office.
+
+Do not use it when:
+- Do not make search the only way to find content.
+- Do not search as people type and move them to a results page; suggest, and let them choose.
+- Do not put a search box on a form page.
+
+Rules:
+- Submit with GET (`?q=`) so results can be bookmarked and shared.
+- Match Ethiopic spelling variants: ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ, ጸ/ፀ and ሃ/ሀ, ኣ/አ. Say on the results page that you do.
+- Suggest at most 6 items, starting after the first character. A suggestion names a page or a service, never a query.
+- Results page: the query stays in the box; the heading gives the count and the query; each result shows where it sits in the site.
+- No results: say so plainly and give three ways forward.
+
+Accessibility:
+- Use `role="search"` on the form. The label may be visually hidden only here, because the button and the landmark name it.
+- Suggestions follow the ARIA combobox pattern: `aria-expanded`, `aria-controls` and `aria-activedescendant` on the input; Up and Down move, Enter chooses, Escape closes and then clears.
+- The clear button is a `<button type="button">` with a label, and returns focus to the input.
+- Announce the number of suggestions or "No suggestions" through a status message.
+
+Content and language:
+- The hint inside the box shows an example in two scripts. It never replaces the label.
+- Write result titles as the page’s h1, and snippets in plain language.
+
+---
+
+## Details
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-details
+
+A short link that opens extra help, for the few people who need it.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<details class="egds-details">
+  <summary>Help with your Fayda number</summary>
+  <div class="egds-details__body">Your Fayda number is the 12 digits under your photo. If you lost your card, go to any registration centre with your kebele ID.</div>
+</details>
+```
+
+Use it when:
+- Use for help most people do not need: where to find a number, what counts as proof.
+
+Do not use it when:
+- Do not hide information everyone needs.
+- Do not nest details inside details.
+
+Rules:
+- Built on `<details>` and `<summary>`: works without JavaScript and finds text with the browser’s search.
+
+Accessibility:
+- Opens with Enter or Space; screen readers announce it as expandable.
+
+Content and language:
+- Write the summary as the question people have.
+
+---
+
+## Accordion
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-accordion
+
+Lets people show and hide sections of related content, one or all at once.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div>
+```
+
+Use it when:
+- Use when people need only some sections of a long page, and the headings tell them which.
+
+Do not use it when:
+- Do not use for content everyone needs. Show it.
+- Do not use for a single section. Use details.
+
+Rules:
+- Each heading is a real heading with a button inside it. Content stays visible when scripts do not run.
+- Offer “Show all sections”.
+
+Accessibility:
+- Buttons with `aria-expanded` and `aria-controls`. Browser find opens a closed section.
+
+Content and language:
+- Headings that say what is inside, not “More information”.
+
+---
+
+## Summary list
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-summary-list
+
+Shows answers back as label and value pairs, with a Change link on each, before people submit.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Full name</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Full name</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Date of birth</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Date of birth</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Phone number</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Phone number</span></a></dd></div>
+</dl>
+```
+
+Use it when:
+- Use on a "Check your answers" page before submission, and to show a record.
+
+Do not use it when:
+- Do not use for data people compare across rows. Use a table.
+
+Rules:
+- Each Change link goes to the question and returns here after saving.
+- Mask sensitive values such as ID numbers.
+
+Accessibility:
+- Built on `<dl>`. Each Change link has hidden text naming what it changes.
+
+Content and language:
+- Show values the way people typed them, in their script.
+
+---
+
+## Task list
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-task-list
+
+Shows the tasks of a long application, their status, and which one to do next.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul>
+```
+
+Use it when:
+- Use for applications with several parts that people may do in any order, over more than one visit.
+
+Do not use it when:
+- Do not use for a short form. Use one question per page.
+
+Rules:
+- Each task links to its first page. A task that cannot start yet is plain text and says why.
+- Statuses: Completed, Incomplete, Cannot start yet. Use the same words everywhere.
+
+Accessibility:
+- The status is read with the task name (`aria-describedby`). The whole row is the target for a pointer.
+
+Content and language:
+- Task names are nouns people recognise: Your details, Business details.
+
+---
+
+## Location map
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-location-map
+
+The address and opening hours of an office, with a map from Gebeta Maps that loads only when people ask for it.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section>
+```
+
+Use it when:
+- Use on contact and office pages, beside the written address.
+
+Do not use it when:
+- Do not show the map without the written address. The address is the content; the map helps.
+- Do not load the map before people ask: it sends their IP address to the map provider.
+
+Rules:
+- Use Gebeta Maps (gebeta.app), the Ethiopian map provider, with your institution’s own account. Request a short-lived access token from your server; never put a key in the page.
+- Write the address as people say it: street, district, sub-city, city.
+- Link to directions in the same provider when you can.
+
+Accessibility:
+- The map is a labelled region and never the only way to find the office. The button that loads it says what happens.
+
+Content and language:
+- Say what the map shares, in one sentence, next to the button.
+
+Credit: Maps by Gebeta Maps (gebeta.app). Check Gebeta’s terms for the attribution your service must show.
+
+---
+
+## Table
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-table
+
+Lays out data people compare across rows and columns, such as fees and processing times.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div>
+```
+
+Use it when:
+- Use for data that has rows and columns. Never for layout.
+
+Do not use it when:
+- Do not put form fields in a table.
+
+Rules:
+- Give every table a `<caption>` and `<th scope>` headers.
+- Right-align numbers and use tabular figures.
+- On small screens the table scrolls sideways inside its own focusable region.
+
+Accessibility:
+- The scroll wrapper is a labelled region with `tabindex="0"`, so keyboard users can scroll it.
+
+Content and language:
+- Put the unit in the column header, not in every cell.

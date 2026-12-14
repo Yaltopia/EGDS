@@ -17,6 +17,7 @@ import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
+import { llmsFull, llmsIndex, rulesFile } from './llms.mjs';
 import { withLandingPictures } from './pages-landing.mjs';
 import { languageMap, robots, sitemap, withSeo } from './seo.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
@@ -585,6 +586,12 @@ for (const { code } of LANGS) {
     outputs.set(`site/${code}/whitepapers/${p.slug}/index.html`, applyChrome(whitepaperPage(code, p), code, { up: '../../../', section: 'whitepapers' }));
   sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
 }
+
+// ---------------------------------------------------------------- files for AI coding assistants (llms.mjs)
+const en = strings('en');
+outputs.set('site/llms.txt', llmsIndex(components, groups));
+outputs.set('site/llms-full.txt', llmsFull(components, groups, (c) => ({ html: dedent(c.preview(en)), react: c.react ? dedent(c.react(en)) : '' })));
+outputs.set('site/egds-rules.md', rulesFile());
 
 // ---------------------------------------------------------------- site search index, one per language (site/search/<lang>.json)
 // Short keys keep it small: k kind, t title, c context, u URL from the site root, x extra words.
