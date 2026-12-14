@@ -29,7 +29,7 @@ const CHECK =
  */
 export function languageSwitcher(t, { open = false, focus, label = t.language } = {}) {
   const now = LANGS.find((l) => l.code === t.langCode) ?? LANGS.at(-1);
-  const en = now.code === 'en' ? '' : ` <span class="egds-lang__en" lang="en">· Language</span>`;
+  const en = (t.langCode ?? now.code) === 'en' ? '' : ` <span class="egds-lang__en" lang="en">· Language</span>`;
   const item = (l) => {
     const current = l.code === now.code;
     const state = focus === l.code ? ' data-state="focus"' : '';

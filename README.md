@@ -4,30 +4,40 @@ An open-source design system for building **accessible, multilingual, fast** pub
 
 > **Status: early development (pre-1.0).** EGDS is a community-led project initiated by Yaltopia. It is **not** an official product of the Government of Ethiopia. Services that use it are responsible for their own official branding. See [GOVERNANCE.md](GOVERNANCE.md).
 
-## Packages
+## Get started
 
-| Package                           | Description                                                                              |
-| --------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`@egds/tokens`](packages/tokens) | Colour, Ethiopic-first typography, spacing, and breakpoints as CSS variables and JS/TS   |
-| [`@egds/react`](packages/react)   | Accessible React components: Button, SkipLink, Alert (more on the [roadmap](ROADMAP.md)) |
+The quickest way in is the **[setup guide](https://egds.yaltopia.com/en/get-started/)**. It has the steps by hand and a prompt to paste into an AI coding assistant. The component explorer opens on an [introduction and install screen](content/explorer/).
+
+| Package                                                              | Description                                                                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`@egds/tokens`](packages/tokens)                                    | Colour, Ethiopic-first typography, spacing and breakpoints as CSS variables and JS/TS                  |
+| [`@egds/react`](packages/react)                                      | Every stable React component: Button (with icons), SkipLink, Alert, Typography, Ethiopian date picker  |
+| [`@egds/react-*`](packages/components)                               | The same components, one npm package each: `@egds/react-button`, `@egds/react-ethiopian-date-picker` … |
+| [`@egds/ethiopian-calendar`](packages/components/ethiopian-calendar) | Ethiopian ↔ Gregorian date conversion, no React and no dependencies                                    |
 
 ```sh
-pnpm add @egds/tokens @egds/react
+pnpm add @egds/tokens @egds/react            # everything
+pnpm add @egds/tokens @egds/react-button     # or one component
 ```
 
 ```tsx
 import '@egds/tokens/tokens.css';
-import '@egds/react/styles.css';
-import { Button } from '@egds/react';
+import '@egds/react-button/styles.css';
+import { Button } from '@egds/react-button';
 
-<Button>ቀጥል</Button>;
+<Button iconEnd={<ArrowIcon />}>ቀጥል</Button>;
 ```
+
+The packages are not on npm yet. Until the first release, copy the HTML and CSS from the explorer.
 
 ## Website
 
-**<https://egds.yaltopia.com>**: a static site in six languages (Amharic, Afaan Oromoo, Tigrinya, Somali, Afar, English), in [`site/`](site). It is deployed to Cloudflare Pages from `main` (see [docs/hosting.md](docs/hosting.md)).
+**<https://egds.yaltopia.com>** is a static site in six languages: Amharic, Afaan Oromoo, Tigrinya, Somali, Afar and English. It lives in [`site/`](site) and is deployed to Cloudflare Pages from `main` (see [docs/hosting.md](docs/hosting.md)).
 
-- **Component explorer:** `/<lang>/components/` gives a live preview, HTML and React code, a preview-language switch and the **usage policy** for every component. It is generated from [`scripts/site/registry.mjs`](scripts/site/registry.mjs). Add a component there and run `pnpm site:build`. CI fails if the pages are stale or a component has no usage policy.
+- **Component explorer:** `/<lang>/components/` covers 54 components, 5 stable and the rest drafts open for comment. Each has a live preview, HTML and React code, every state, the **usage policy**, and its **weight and speed**: gzipped size and download time on 2G, 3G and 4G. Previews switch between the six languages and Arabic, which is shown right to left. The explorer is generated from [`scripts/site/registry.mjs`](scripts/site/registry.mjs): add a component there and run `pnpm site:build`. CI fails if the pages are stale, a component has no usage policy, or a component is over its 14 KB budget.
+- **Site search:** press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) on any page. It searches components, guides, pages and sections, and treats different spellings of the same Ethiopic sound as one (ሀ/ሐ/ኀ). The index is built with the site.
+- **Theme generator:** turn an institution's colour into tokens that pass WCAG 2.2 AA. Includes colours from six federal ministries' websites.
+- **Whitepapers:** studies of Ethiopian systems, written in Markdown in [`content/whitepapers/`](content/whitepapers).
 - **Local preview:** run `pnpm site:dev`.
 
 ## Contributing
@@ -50,12 +60,12 @@ EGDS components are plain HTML and CSS. Copy a component's HTML from the explore
 ## What makes it different
 
 - **WCAG 2.2 AA, enforced in CI.** Every colour pairing is contrast-tested, every component is axe-tested, and the lint rules include `jsx-a11y` strict.
-- **Ethiopic-first.** Typography is tuned for Ge'ez script, and every component is tested with Amharic text. Planned work includes Ethiopian calendar date inputs and Ethiopian-time support ([docs/localisation.md](docs/localisation.md)).
-- **Multilingual by design.** Components contain no hard-coded strings and are built for Amharic, Afaan Oromoo, Tigrinya, Somali, Afar, and English.
-- **Built for real conditions.** It keeps dependencies small, aims to work without JavaScript where possible, and is designed for low-end Android phones.
+- **Ethiopic-first.** Typography is tuned for Ge'ez script, and every component is tested with Amharic text. The Ethiopian calendar comes first in the date picker and the date input. Ethiopian time is planned ([docs/localisation.md](docs/localisation.md)).
+- **Multilingual by design.** Components contain no hard-coded strings and are built for Amharic, Afaan Oromoo, Tigrinya, Somali, Afar and English. They use logical CSS properties, so they also mirror for right-to-left Arabic.
+- **Built for 2G, 3G and 4G.** Each component has a 14 KB gzipped budget, checked in CI, and its download time on each network is shown in the explorer. Components work without JavaScript wherever possible, and fonts load only for the scripts a page uses. It is designed for low-end Android phones.
 - **Open and vendor-neutral.** Code is MIT-licensed and documentation is CC BY 4.0. Contributions use a DCO with no CLA, and governance is public.
 
-## Contributing
+## Contribution rules
 
 Read **[CONTRIBUTING.md](CONTRIBUTING.md)**, which sets out the project's contribution rules. In short:
 

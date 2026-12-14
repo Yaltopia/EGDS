@@ -128,6 +128,10 @@ import { Button } from '@egds/react';
 <Button>Continue</Button>
 <Button variant="secondary">Back</Button>
 <Button variant="danger">Delete application</Button>
+
+// An icon before or after the label; hideLabel shows the icon only
+<Button iconEnd={<ArrowIcon className="egds-button__icon--mirror" />}>Continue</Button>
+<Button variant="secondary" iconStart={<SearchIcon />} hideLabel>Search</Button>
 ```
 
 Use it when:
@@ -141,9 +145,12 @@ Rules:
 - One primary button per page section, for the main action.
 - Danger buttons are only for destructive actions, and are followed by a confirmation step.
 - Buttons default to `type="button"`. Set `type="submit"` explicitly in forms.
+- An icon is optional: before the label (`iconStart`) for the action’s object (search, download), after it (`iconEnd`) for direction (continue). One icon per button. Icons are 1.25em, in the text colour, and follow the writing direction; add `egds-button__icon--mirror` to an arrow so it points the right way in Arabic.
+- Icon only (`hideLabel`) is for well-known actions in tight spaces: search, close, menu. The label stays in the button for screen readers and voice control.
 
 Accessibility:
 - Minimum target size 44×44px (WCAG 2.5.5). Do not shrink it with custom CSS.
+- Icons are decorative (`aria-hidden="true"`); the label names the button, also when it is visually hidden.
 - The focus ring must stay visible. Never remove the outline.
 - Icon-only buttons need an accessible name (`aria-label`).
 
@@ -756,6 +763,51 @@ Accessibility:
 
 Content and language:
 - Say which cookies and why, in plain words. Never “We value your privacy”.
+
+---
+
+## Toast
+
+Group: Feedback. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-toast
+
+A short message that confirms what someone just did, such as “Your draft is saved”, and goes away on its own. Never for errors.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-toast-demo" data-egds-toast-demo>
+  <button class="egds-button egds-button--secondary" type="button" data-egds-toast-trigger>Save draft</button>
+  <div class="egds-toast-region" role="status" aria-live="polite" data-egds-toasts></div>
+  <template data-egds-toast-template><div class="egds-toast egds-toast--success">
+    <svg class="egds-toast__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="m6.5 10.2 2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="egds-toast__text">Your draft is saved.</p>
+    <button class="egds-toast__action" type="button">Undo</button>
+    <button class="egds-toast__close" type="button" aria-label="Dismiss"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div></template>
+</div>
+```
+
+Use it when:
+- Use to confirm a small action that worked on the same page: saved, copied, removed, sent.
+
+Do not use it when:
+- Do not use for errors, warnings or anything people must act on: use an error message, error summary or notification banner.
+- Do not put the only copy of important information in a toast, such as a reference number.
+- Do not show more than one at a time.
+
+Rules:
+- Show it near the bottom: centred on a phone, at the bottom start corner on a wide screen, above any fixed bar.
+- It stays at least 6 seconds, longer for longer text (about 1 second per 10 words more), and does not go while the pointer is over it or focus is in it (WCAG 2.2.1).
+- An action (Undo) is optional; the same action must also be possible elsewhere on the page.
+- It has a close button.
+
+Accessibility:
+- Put one live region (`role="status"`, `aria-live="polite"`) in the page when it loads, and add the toast into it; a region created with its message is not read out.
+- Do not move focus to the toast. A keyboard user reaches Undo with Tab; the toast waits while focus is in it.
+- Respect reduced motion: no slide, just appear.
+
+Content and language:
+- Under 10 words where possible, as a sentence in the past tense: “Your draft is saved.”
 
 ---
 
@@ -1671,6 +1723,55 @@ Content and language:
 
 ---
 
+## Chips
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-chips
+
+Small buttons that turn filters on and off, and removable chips that show what someone has chosen.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div>
+```
+
+Use it when:
+- Use filter chips above a list of results to narrow it: online, free, near me.
+- Use removable chips to show choices made elsewhere, such as regions picked in a select.
+
+Do not use it when:
+- Do not use chips for a status: use a tag.
+- Do not use chips for the questions of a form: use checkboxes or radios, which people know and which send with the form.
+- Do not use more than about 8 filter chips in a row.
+
+Rules:
+- A filter chip is a `<button aria-pressed>`; pressed shows a tick and a filled style, not colour alone.
+- Filters apply at once and the result count updates in a status message.
+- A removable chip has a remove button labelled with the chip’s name; after removing, focus moves to the next chip, or to the field if none is left.
+- Offer “Clear filters” when two or more are on.
+
+Accessibility:
+- Group filter chips with `role="group"` and a label. Each chip is at least 44px tall.
+- Chips wrap onto new lines; they never scroll sideways out of sight.
+
+Content and language:
+- One to three words each, in the page language.
+
+---
+
 ## Select
 
 Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-select
@@ -1805,6 +1906,70 @@ Accessibility:
 Content and language:
 - The hint inside the box shows an example in two scripts. It never replaces the label.
 - Write result titles as the page’s h1, and snippets in plain language.
+
+---
+
+## Card
+
+Group: Content. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-card
+
+One service or page in a box people can tap: a title that links, a line about it, and what it takes. Cards sit in a group.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<section class="egds-card-group" aria-labelledby="cx-cards-h">
+  <h2 class="egds-card-group__title" id="cx-cards-h">Popular services</h2>
+  <ul class="egds-card-group__list"><li><div class="egds-card">
+  <span class="egds-card__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22" focusable="false"><path d="M4 7h12v9H4zM7 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+  <div class="egds-card__body">
+    <h3 class="egds-card__title"><a class="egds-card__link" href="#">Renew a business licence</a></h3>
+    <p class="egds-card__text">Renew online up to 30 days before your licence ends.</p>
+    <p class="egds-card__meta"><span>Online</span><span>About 15 minutes</span></p>
+  </div>
+  <svg class="egds-card__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></li><li><div class="egds-card">
+  <span class="egds-card__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22" focusable="false"><circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 16c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+  <div class="egds-card__body">
+    <h3 class="egds-card__title"><a class="egds-card__link" href="#">Register a birth</a></h3>
+    <p class="egds-card__text">Register within 90 days of the birth at your kebele office.</p>
+    <p class="egds-card__meta"><span>In person</span><span>About 1 hour</span></p>
+  </div>
+  <svg class="egds-card__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></li><li><div class="egds-card">
+  <span class="egds-card__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22" focusable="false"><path d="M3.5 9 10 4l6.5 5M5.5 8v8h9V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+  <div class="egds-card__body">
+    <h3 class="egds-card__title"><a class="egds-card__link" href="#">Pay property tax</a></h3>
+    <p class="egds-card__text">Pay by telebirr, CBE Birr or at a bank. Keep the receipt number.</p>
+    <p class="egds-card__meta"><span>Online</span><span>About 5 minutes</span></p>
+  </div>
+  <svg class="egds-card__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></li></ul>
+</section>
+```
+
+Use it when:
+- Use on a home or landing page to lead people to the few services they come for most.
+- Use for a set of things that are alike: services, offices, documents.
+
+Do not use it when:
+- Do not put a form, a second link or a button inside a card.
+- Do not use cards for long text or for things people need to compare; use a table or a summary list.
+- Do not use more than about 9 cards on a page.
+
+Rules:
+- The title’s link covers the whole card (a stretched link), so the card is one target and one tab stop.
+- Cards in a group are the same kind and the same height in each row; on a phone they stack in one column.
+- The meta line says how and how long: “Online · About 15 minutes”.
+- An icon is optional and decorative; never use the national emblem or an agency logo.
+
+Accessibility:
+- Only the title is a link, so a screen reader reads a short link name; the text and meta follow it.
+- The whole card shows the focus ring when its link has focus; the target is the full card, well over 44px.
+- Cards in a group are list items under a heading.
+
+Content and language:
+- Title: the task as a verb, as on the service’s own page. Text: one sentence, under 20 words.
 
 ---
 

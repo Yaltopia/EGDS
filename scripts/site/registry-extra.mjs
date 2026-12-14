@@ -10,7 +10,39 @@
 import { MONTHS_AM, daysInEthMonth, ethToGregorian } from './calendar.mjs';
 
 export const EXTRA = {
+  ar: {
+    cards: [
+      ['تجديد رخصة تجارية', 'جدّد عبر الإنترنت قبل انتهاء رخصتك بما يصل إلى 30 يومًا.', 'عبر الإنترنت', 'نحو 15 دقيقة'],
+      ['تسجيل مولود', 'سجّل خلال 90 يومًا من الولادة في مكتب الكبلي التابع لك.', 'حضوريًا', 'نحو ساعة'],
+      ['دفع ضريبة العقار', 'ادفع عبر تيلي بِر أو CBE Birr أو في البنك. احتفظ برقم الإيصال.', 'عبر الإنترنت', 'نحو 5 دقائق'],
+    ],
+    cardsLabel: 'خدمات شائعة', cardNew: 'جديد', download: 'تنزيل', close: 'إغلاق',
+    chipsLabel: 'تصفية الخدمات', chips: ['عبر الإنترنت', 'حضوريًا', 'مجانًا', 'أقل من يوم'], chipsRemLabel: 'المناطق المختارة',
+    chipsRem: ['أديس أبابا', 'أمهرة', 'أوروميا'], chipRemove: (x) => `إزالة ${x}`, chipsClear: 'مسح عوامل التصفية',
+    toastSaved: 'تم حفظ المسودة.', toastCopied: 'تم نسخ الرقم المرجعي.', toastSent: 'تم إرسال طلبك. سنرسل إليك رسالة نصية.',
+    toastUndo: 'تراجع', toastDismiss: 'إغلاق', toastTry: 'حفظ المسودة', toastRemoved: 'تمت إزالة المستند.',
+    searchPh: 'مثلًا: جواز سفر، passport', searchClear: 'مسح البحث', searchSug: 'اقتراحات', kindService: 'خدمة', kindGuide: 'دليل',
+    sug: ['التقديم على جواز سفر', 'تجديد رخصة تجارية', 'دفع مخالفة مرورية', 'تسجيل مولود', 'الحصول على رقم فايدا', 'العثور على أقرب مكتب'],
+    sugNone: 'لا توجد اقتراحات. اضغط «بحث» للبحث في جميع الصفحات.',
+    resNote: 'تشمل النتائج أيضًا طرق الكتابة الأخرى.', resA: 'التقديم على جواز سفر', resAB: 'الهجرة › جوازات السفر',
+    resAS: 'قدّم عبر الإنترنت، ثم أحضر بطاقة فايدا وشهادة الميلاد إلى المكتب الذي تختاره.', resB: 'تجديد جواز السفر', resBB: 'الهجرة › جوازات السفر',
+    resBS: 'جدّد قبل انتهائه بما يصل إلى 6 أشهر. يبقى رقم جوازك كما هو.', noRes: (q) => `لا توجد نتائج لـ «${q}»`,
+    noResTips: ['تحقق من الإملاء، أو جرّب كتابة أخرى للكلمة نفسها.', 'استخدم كلمات أقل أو أعمّ.', 'ابحث بلغة أخرى.'],
+    institution: 'مؤسسة نموذجية', serviceName: 'التقديم على رخصة تجارية', menu: 'القائمة', signIn: 'تسجيل الدخول', langLabel: 'اللغة',
+    navApply: 'تقديم', navTrack: 'متابعة طلب', navPay: 'دفع رسوم', navHelp: 'مساعدة',
+    footA11y: 'بيان إمكانية الوصول', footPrivacy: 'الخصوصية', footContact: 'اتصل بنا', footTerms: 'شروط الاستخدام',
+  },
   en: {
+    cards: [
+      ['Renew a business licence', 'Renew online up to 30 days before your licence ends.', 'Online', 'About 15 minutes'],
+      ['Register a birth', 'Register within 90 days of the birth at your kebele office.', 'In person', 'About 1 hour'],
+      ['Pay property tax', 'Pay by telebirr, CBE Birr or at a bank. Keep the receipt number.', 'Online', 'About 5 minutes'],
+    ],
+    cardsLabel: 'Popular services', cardNew: 'New', download: 'Download', close: 'Close',
+    chipsLabel: 'Filter services', chips: ['Online', 'In person', 'Free', 'Takes under a day'], chipsRemLabel: 'Chosen regions',
+    chipsRem: ['Addis Ababa', 'Amhara', 'Oromia'], chipRemove: (x) => `Remove ${x}`, chipsClear: 'Clear filters',
+    toastSaved: 'Your draft is saved.', toastCopied: 'Reference number copied.', toastSent: 'Your application is sent. We will send you an SMS.',
+    toastUndo: 'Undo', toastDismiss: 'Dismiss', toastTry: 'Save draft', toastRemoved: 'Document removed.',
     searchPh: 'For example: passport, ፓስፖርት', searchClear: 'Clear search', searchSug: 'Suggestions', kindService: 'Service', kindGuide: 'Guide',
     sug: ['Apply for a passport', 'Renew a business licence', 'Pay a traffic fine', 'Register a birth', 'Get your Fayda number', 'Find your nearest office'],
     sugNone: 'No suggestions. Press Search to look through every page.',
@@ -67,6 +99,16 @@ export const EXTRA = {
     task4: 'Pay the fee', task5: 'Check and send', completed: 'Completed', incomplete: 'Incomplete', cannotStart: 'Cannot start yet',
   },
   am: {
+    cards: [
+      ['የንግድ ፈቃድ ያድሱ', 'ፈቃድዎ ከማለቁ 30 ቀን በፊት ጀምሮ በመስመር ላይ ያድሱ።', 'በመስመር ላይ', '15 ደቂቃ ገደማ'],
+      ['ልደት ያስመዝግቡ', 'ልጁ በተወለደ በ90 ቀናት ውስጥ በቀበሌ ጽሕፈት ቤትዎ ያስመዝግቡ።', 'በአካል', '1 ሰዓት ገደማ'],
+      ['የንብረት ግብር ይክፈሉ', 'በቴሌብር፣ በሲቢኢ ብር ወይም በባንክ ይክፈሉ። የደረሰኝ ቁጥሩን ይያዙ።', 'በመስመር ላይ', '5 ደቂቃ ገደማ'],
+    ],
+    cardsLabel: 'ተፈላጊ አገልግሎቶች', cardNew: 'አዲስ', download: 'አውርድ', close: 'ዝጋ',
+    chipsLabel: 'አገልግሎቶችን ያጣሩ', chips: ['በመስመር ላይ', 'በአካል', 'ነጻ', 'ከአንድ ቀን በታች'], chipsRemLabel: 'የተመረጡ ክልሎች',
+    chipsRem: ['አዲስ አበባ', 'አማራ', 'ኦሮሚያ'], chipRemove: (x) => `${x}ን ያስወግዱ`, chipsClear: 'ማጣሪያዎችን አጽዳ',
+    toastSaved: 'ረቂቅዎ ተቀምጧል።', toastCopied: 'የማጣቀሻ ቁጥሩ ተቀድቷል።', toastSent: 'ማመልከቻዎ ተልኳል። በኤስኤምኤስ እናሳውቅዎታለን።',
+    toastUndo: 'ቀልብስ', toastDismiss: 'ዝጋ', toastTry: 'ረቂቁን አስቀምጥ', toastRemoved: 'ሰነዱ ተወግዷል።',
     searchPh: 'ለምሳሌ፦ ፓስፖርት፣ passport', searchClear: 'ፍለጋውን አጽዳ', searchSug: 'ጥቆማዎች', kindService: 'አገልግሎት', kindGuide: 'መመሪያ',
     sug: ['ለፓስፖርት ያመልክቱ', 'የንግድ ፈቃድ ያድሱ', 'የትራፊክ ቅጣት ይክፈሉ', 'ልደት ያስመዝግቡ', 'የፋይዳ ቁጥርዎን ያግኙ', 'በአቅራቢያዎ ያለ ቢሮ ያግኙ'],
     sugNone: 'ምንም ጥቆማ የለም። በሁሉም ገጾች ለመፈለግ «ፈልግ»ን ይጫኑ።',
@@ -125,6 +167,64 @@ const st = (state) => (state ? ` data-state="${state}"` : '');
 const errP = (id, msg) => `<p class="egds-error-message" id="${id}-error"><span class="egds-visually-hidden">Error:</span> ${msg}</p>`;
 
 // ---------------------------------------------------------------- navigation
+const CHECK_ICON = '<svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_ICON = '<svg class="egds-card__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CARD_ICONS = [
+  '<path d="M4 7h12v9H4zM7 7V5h6v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  '<circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 16c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  '<path d="M3.5 9 10 4l6.5 5M5.5 8v8h9V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+];
+
+/** Card: one linked service. The heading's link covers the whole card; nothing else in it is a link. */
+export const cardMarkup = (t, i = 0, { state, tag = false, icon = true, h = 3 } = {}) => {
+  const [title, text, mode, time] = t.cards[i];
+  return `<div class="egds-card"${state ? ` data-state="${state}"` : ''}>
+  ${icon ? `<span class="egds-card__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="22" height="22" focusable="false">${CARD_ICONS[i]}</svg></span>` : ''}
+  <div class="egds-card__body">
+    <h${h} class="egds-card__title"><a class="egds-card__link" href="#">${title}</a>${tag ? ` <strong class="egds-tag egds-tag--info">${t.cardNew}</strong>` : ''}</h${h}>
+    <p class="egds-card__text">${text}</p>
+    <p class="egds-card__meta"><span>${mode}</span><span>${time}</span></p>
+  </div>
+  ${ARROW_ICON}
+</div>`;
+};
+export const cardGroupMarkup = (t, opts = {}) =>
+  `<section class="egds-card-group" aria-labelledby="${opts.id ?? 'cx-cards'}-h">
+  <h2 class="egds-card-group__title" id="${opts.id ?? 'cx-cards'}-h">${t.cardsLabel}</h2>
+  <ul class="egds-card-group__list">${t.cards.map((_, i) => `<li>${cardMarkup(t, i, { tag: i === 2 && opts.tag })}</li>`).join('')}</ul>
+</section>`;
+
+/** Chips: filter chips are toggle buttons (aria-pressed); a removable chip carries a labelled remove button. */
+export const chipsMarkup = (t, { pressed = [0], state, stateAt = 1, disabled = -1 } = {}) =>
+  `<div class="egds-chips" role="group" aria-label="${t.chipsLabel}">
+  ${t.chips.map((c, i) => `<button class="egds-chip" type="button" aria-pressed="${pressed.includes(i)}"${i === stateAt && state ? ` data-state="${state}"` : ''}${i === disabled ? ' disabled' : ''}>${CHECK_ICON}${c}</button>`).join('\n  ')}
+</div>`;
+export const removableChipsMarkup = (t, { state } = {}) =>
+  `<div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">${t.chipsRemLabel}</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    ${t.chipsRem.map((c, i) => `<li class="egds-chip egds-chip--input">${c}<button class="egds-chip__remove" type="button" aria-label="${t.chipRemove(c)}"${i === 0 && state ? ` data-state="${state}"` : ''}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>`).join('\n    ')}
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">${t.chipsClear}</button>
+</div>`;
+
+/** Toast: a short confirmation after an action, in a polite live region. Never for errors. */
+const TOAST_ICONS = {
+  success: '<circle cx="10" cy="10" r="8" fill="currentColor"/><path d="m6.5 10.2 2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  info: '<circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M10 9v5M10 6.2v.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+};
+export const toastMarkup = (t, { tone = 'success', text, action = false, region = true, state } = {}) => {
+  const toast = `<div class="egds-toast egds-toast--${tone}">
+    <svg class="egds-toast__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">${TOAST_ICONS[tone]}</svg>
+    <p class="egds-toast__text">${text ?? t.toastSaved}</p>
+    ${action ? `<button class="egds-toast__action" type="button"${state ? ` data-state="${state}"` : ''}>${t.toastUndo}</button>` : ''}
+    <button class="egds-toast__close" type="button" aria-label="${t.toastDismiss}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>`;
+  return region ? `<div class="egds-toast-region egds-toast-region--inline" role="status" aria-live="polite">
+  ${toast}
+</div>` : toast;
+};
+
 const SEARCH_ICON = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const CLEAR_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 /**
@@ -318,6 +418,69 @@ const taskListMarkup = (t, p, { state } = {}) => {
 };
 
 export const EXTRA_COMPONENTS = [
+  // Content: card
+  {
+    id: 'card', name: 'Card', group: 'Content', status: 'draft', after: 'inset-text',
+    summary: 'One service or page in a box people can tap: a title that links, a line about it, and what it takes. Cards sit in a group.',
+    preview: (t) => cardGroupMarkup(t),
+    states: [
+      { label: 'Hover', html: (t) => cardMarkup(t, 0, { state: 'hover' }) },
+      { label: 'Focus', html: (t) => cardMarkup(t, 0, { state: 'focus' }) },
+      { label: 'With a status tag', html: (t) => cardMarkup(t, 2, { tag: true }) },
+      { label: 'Without an icon', html: (t) => cardMarkup(t, 1, { icon: false }) },
+    ],
+    policy: {
+      use: ['Use on a home or landing page to lead people to the few services they come for most.', 'Use for a set of things that are alike: services, offices, documents.'],
+      dont: ['Do not put a form, a second link or a button inside a card.', 'Do not use cards for long text or for things people need to compare; use a table or a summary list.', 'Do not use more than about 9 cards on a page.'],
+      rules: ['The title’s link covers the whole card (a stretched link), so the card is one target and one tab stop.', 'Cards in a group are the same kind and the same height in each row; on a phone they stack in one column.', 'The meta line says how and how long: “Online · About 15 minutes”.', 'An icon is optional and decorative; never use the national emblem or an agency logo.'],
+      a11y: ['Only the title is a link, so a screen reader reads a short link name; the text and meta follow it.', 'The whole card shows the focus ring when its link has focus; the target is the full card, well over 44px.', 'Cards in a group are list items under a heading.'],
+      content: ['Title: the task as a verb, as on the service’s own page. Text: one sentence, under 20 words.'],
+    },
+  },
+  // Feedback: toast
+  {
+    id: 'toast', name: 'Toast', group: 'Feedback', status: 'draft', after: 'notification-banner',
+    summary: 'A short message that confirms what someone just did, such as “Your draft is saved”, and goes away on its own. Never for errors.',
+    preview: (t) => `<div class="cx-toast-demo" data-egds-toast-demo>
+  <button class="egds-button egds-button--secondary" type="button" data-egds-toast-trigger>${t.toastTry}</button>
+  <div class="egds-toast-region" role="status" aria-live="polite" data-egds-toasts></div>
+  <template data-egds-toast-template>${toastMarkup(t, { region: false, action: true })}</template>
+</div>`,
+    states: [
+      { label: 'Success', html: (t) => toastMarkup(t) },
+      { label: 'With an action', html: (t) => toastMarkup(t, { text: t.toastRemoved, action: true }) },
+      { label: 'Action focus', html: (t) => toastMarkup(t, { text: t.toastRemoved, action: true, state: 'focus' }) },
+      { label: 'Information', html: (t) => toastMarkup(t, { tone: 'info', text: t.toastCopied }) },
+      { label: 'Long message', html: (t) => toastMarkup(t, { text: t.toastSent }) },
+    ],
+    policy: {
+      use: ['Use to confirm a small action that worked on the same page: saved, copied, removed, sent.'],
+      dont: ['Do not use for errors, warnings or anything people must act on: use an error message, error summary or notification banner.', 'Do not put the only copy of important information in a toast, such as a reference number.', 'Do not show more than one at a time.'],
+      rules: ['Show it near the bottom: centred on a phone, at the bottom start corner on a wide screen, above any fixed bar.', 'It stays at least 6 seconds, longer for longer text (about 1 second per 10 words more), and does not go while the pointer is over it or focus is in it (WCAG 2.2.1).', 'An action (Undo) is optional; the same action must also be possible elsewhere on the page.', 'It has a close button.'],
+      a11y: ['Put one live region (`role="status"`, `aria-live="polite"`) in the page when it loads, and add the toast into it; a region created with its message is not read out.', 'Do not move focus to the toast. A keyboard user reaches Undo with Tab; the toast waits while focus is in it.', 'Respect reduced motion: no slide, just appear.'],
+      content: ['Under 10 words where possible, as a sentence in the past tense: “Your draft is saved.”'],
+    },
+  },
+  // Forms: chips
+  {
+    id: 'chips', name: 'Chips', group: 'Forms', status: 'draft', after: 'checkboxes',
+    summary: 'Small buttons that turn filters on and off, and removable chips that show what someone has chosen.',
+    preview: (t) => `<div class="cx-stack">${chipsMarkup(t, { pressed: [0, 2] })}${removableChipsMarkup(t)}</div>`,
+    states: [
+      { label: 'Selected', html: (t) => chipsMarkup(t, { pressed: [0] }) },
+      { label: 'Hover', html: (t) => chipsMarkup(t, { pressed: [], state: 'hover' }) },
+      { label: 'Focus', html: (t) => chipsMarkup(t, { pressed: [0], state: 'focus' }) },
+      { label: 'Disabled', html: (t) => chipsMarkup(t, { pressed: [], disabled: 3 }) },
+      { label: 'Removable, remove focus', html: (t) => removableChipsMarkup(t, { state: 'focus' }) },
+    ],
+    policy: {
+      use: ['Use filter chips above a list of results to narrow it: online, free, near me.', 'Use removable chips to show choices made elsewhere, such as regions picked in a select.'],
+      dont: ['Do not use chips for a status: use a tag.', 'Do not use chips for the questions of a form: use checkboxes or radios, which people know and which send with the form.', 'Do not use more than about 8 filter chips in a row.'],
+      rules: ['A filter chip is a `<button aria-pressed>`; pressed shows a tick and a filled style, not colour alone.', 'Filters apply at once and the result count updates in a status message.', 'A removable chip has a remove button labelled with the chip’s name; after removing, focus moves to the next chip, or to the field if none is left.', 'Offer “Clear filters” when two or more are on.'],
+      a11y: ['Group filter chips with `role="group"` and a label. Each chip is at least 44px tall.', 'Chips wrap onto new lines; they never scroll sideways out of sight.'],
+      content: ['One to three words each, in the page language.'],
+    },
+  },
   // Actions
   {
     id: 'exit-this-page', name: 'Exit this page', group: 'Actions', status: 'draft', after: 'button',

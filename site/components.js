@@ -222,6 +222,7 @@ for (const demo of document.querySelectorAll('[data-cx-demo]')) {
     if (!tpl) return;
     canvas.innerHTML = tpl.innerHTML;
     canvas.lang = lang === 'aa' ? 'en' : lang;
+    canvas.dir = lang === 'ar' ? 'rtl' : 'ltr';
     code.textContent = tpl.innerHTML;
     const rt = demo.querySelector(`[data-cx-react-tpl="${lang}"]`);
     if (react && rt) react.innerHTML = rt.innerHTML;
@@ -264,8 +265,8 @@ for (const demo of document.querySelectorAll('[data-cx-demo]')) {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     e.preventDefault();
-    const target = a.getAttribute('href').length > 1 && canvas.querySelector(a.getAttribute('href'));
-    target?.focus();
+    const href = a.getAttribute('href');
+    if (href.length > 1) canvas.querySelector(href)?.focus();
   });
   canvas.addEventListener('submit', (e) => e.preventDefault());
 }
@@ -399,6 +400,57 @@ document.addEventListener('click', (e) => {
   b.setAttribute('aria-expanded', String(open));
   b.closest('.egds-header__service')?.classList.toggle('is-open', open);
 });
+
+// chips: filter chips toggle; a removed chip hands focus to the next chip, else to the clear button
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('button.egds-chip');
+  if (chip && !chip.disabled) chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+  const rm = e.target.closest('.egds-chip__remove');
+  if (rm) {
+    const li = rm.closest('li');
+    const field = li.closest('.egds-chips-field');
+    const next = li.nextElementSibling ?? li.previousElementSibling;
+    li.remove();
+    (next?.querySelector('.egds-chip__remove') ?? field?.querySelector('.egds-chips__clear'))?.focus();
+  }
+  const clear = e.target.closest('.egds-chips__clear');
+  if (clear) clear.closest('.egds-chips-field')?.querySelectorAll('li').forEach((li) => li.remove());
+});
+
+// toast: the live region is in the page from the start; a toast stays 6s or more, and waits while hovered or focused
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-egds-toast-trigger]');
+  if (trigger) {
+    const demo = trigger.closest('[data-egds-toast-demo]');
+    const region = demo.querySelector('[data-egds-toasts]');
+    region.replaceChildren(demo.querySelector('[data-egds-toast-template]').content.cloneNode(true));
+    const toast = region.firstElementChild;
+    const words = toast.textContent.trim().split(/\s+/).length;
+    let left = 6000 + Math.max(0, words - 10) * 1000;
+    let t0 = Date.now();
+    let timer = setTimeout(() => dismiss(toast), left);
+    const pause = () => { clearTimeout(timer); left -= Date.now() - t0; };
+    const resume = () => { if (toast.matches(':hover, :focus-within')) return; t0 = Date.now(); timer = setTimeout(() => dismiss(toast), Math.max(left, 2000)); };
+    toast.addEventListener('pointerenter', pause);
+    toast.addEventListener('focusin', pause);
+    toast.addEventListener('pointerleave', resume);
+    toast.addEventListener('focusout', () => setTimeout(resume));
+  }
+  const close = e.target.closest('.egds-toast__close, .egds-toast__action');
+  if (close) {
+    const toast = close.closest('.egds-toast');
+    const region = toast.closest('[data-egds-toasts]');
+    if (region) {
+      dismiss(toast);
+      region.closest('[data-egds-toast-demo]')?.querySelector('[data-egds-toast-trigger]')?.focus();
+    } else toast.closest('.egds-toast-region')?.setAttribute('hidden', '');
+  }
+});
+function dismiss(toast) {
+  if (!toast.isConnected) return;
+  toast.classList.add('is-leaving');
+  setTimeout(() => toast.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+}
 
 // cookie banner: accept, reject, hide
 document.addEventListener('click', (e) => {

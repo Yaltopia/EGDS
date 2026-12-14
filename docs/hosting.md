@@ -97,12 +97,12 @@ dig +short <domain>                                    # should print Cloudflare
 curl -sI https://<domain>/en/ | grep -iE 'HTTP/|content-security-policy|strict-transport'
 ```
 
-| Symptom                                             | Cause and fix                                                                                   |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| "Server not found" or `NXDOMAIN`                    | The CNAME from step 4 is missing                                                                |
-| Certificate error in the first minutes              | The certificate is still being issued. Wait 5–15 minutes                                        |
-| `*.pages.dev` works but the domain shows 522 or 404 | The domain isn't attached to the project. Repeat step 3                                         |
-| "Star" instead of numbers on the contribute page    | `site/community.json` is missing. Run `node scripts/site/update-community.mjs` before deploying |
+| Symptom                                             | Cause and fix                                                                                                                                                                           |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Server not found" or `NXDOMAIN`                    | The CNAME from step 4 is missing                                                                                                                                                        |
+| Certificate error in the first minutes              | The certificate is still being issued. Wait 5–15 minutes                                                                                                                                |
+| `*.pages.dev` works but the domain shows 522 or 404 | The domain isn't attached to the project. Repeat step 3                                                                                                                                 |
+| "Star" instead of numbers on the contribute page    | Deployed without the `functions/` folder (run `wrangler` from the repository root), and `site/community.json` is missing. Run `node scripts/site/update-community.mjs` before deploying |
 
 ## Search engines
 
@@ -112,7 +112,12 @@ After the first deploy, add the site to Google Search Console and Bing Webmaster
 
 ## Community numbers
 
-The contribute page and the GitHub links show stars, open issues and contributor counts. These come from `site/community.json`, which `scripts/site/update-community.mjs` writes at deploy time. The visitor's browser never contacts GitHub, so the privacy page's promise holds. For a fork, set `EGDS_REPO=<owner>/<repo>` to count your own repository. The GitHub workflow does this automatically.
+The header's star button, the contribute page and the GitHub links show stars, open issues and contributor counts. They update on their own:
+
+- **Live:** `functions/community.json.js` is a Cloudflare Pages Function that answers `/community.json`. It asks GitHub on Cloudflare's servers and caches the answer at the edge for 15 minutes, so a new star shows within about 15 minutes without a redeploy. `wrangler pages deploy` picks up the `functions/` folder when it runs from the repository root, as the commands above do.
+- **Fallback:** `scripts/site/update-community.mjs` writes `site/community.json` at deploy time. The function uses it for any number GitHub does not return, for example when GitHub rate-limits.
+- **Privacy:** the visitor's browser only fetches `/community.json` from the site itself and never contacts GitHub, so the privacy page's promise and the Content Security Policy hold.
+- **Forks and limits:** for a fork, set `EGDS_REPO=<owner>/<repo>`, both for the script and as a Pages environment variable for the function. A `GITHUB_TOKEN` Pages secret raises GitHub's rate limit, but none is needed. The function makes at most 5 GitHub requests every 15 minutes in each Cloudflare location, well within the free plan.
 
 ## Local preview
 

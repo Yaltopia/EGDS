@@ -13,7 +13,25 @@
 import { searchMarkup, searchResultsMarkup } from './registry-extra.mjs';
 import { languageSwitcher } from './language-switcher.mjs';
 
+/** Button icons: 20px line icons in currentColor; directional ones carry --mirror so they flip in Arabic. */
+const svg = (d) => `<svg viewBox="0 0 20 20" focusable="false">${d}</svg>`;
+const STROKE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+export const ICONS = {
+  search: svg(`<circle cx="8.5" cy="8.5" r="5.75" ${STROKE}/><path d="m13 13 4.5 4.5" ${STROKE}/>`),
+  arrow: svg(`<path d="M4 10h12m-5-5 5 5-5 5" ${STROKE}/>`),
+  download: svg(`<path d="M10 3v10m-4-4 4 4 4-4M4 16h12" ${STROKE}/>`),
+  trash: svg(`<path d="M4 6h12M8 6V4h4v2m-6 0 1 10h6l1-10" ${STROKE}/>`),
+  close: svg(`<path d="m5 5 10 10M15 5 5 15" ${STROKE}/>`),
+};
+const btnIcon = (label, variant, icon, where, attrs = '') => {
+  const mirror = icon === ICONS.arrow ? ' egds-button__icon--mirror' : '';
+  const i = (end) => `<span class="egds-button__icon${end ? ' egds-button__icon--end' : ''}${mirror}" aria-hidden="true">${icon}</span>`;
+  if (where === 'only') return `<button type="button" class="egds-button egds-button--${variant} egds-button--icon-only"${attrs ? ` ${attrs}` : ''}>${i(false)}<span class="egds-button__label egds-button__label--hidden">${label}</span></button>`;
+  return `<button type="button" class="egds-button egds-button--${variant}"${attrs ? ` ${attrs}` : ''}>${where === 'start' ? i(false) : ''}<span class="egds-button__label">${label}</span>${where === 'end' ? i(true) : ''}</button>`;
+};
+
 export const MORE = {
+  ar: { query: 'رخصة تجارية', results: (n, q) => `${n} نتيجة لـ «${q}»` },
   en: {
     sending: 'Sending…',
     docs: 'Which documents do you have?', docsHint: 'Select all that apply.',
@@ -247,6 +265,10 @@ export const STATES = {
     { label: 'Pressed', html: (t) => btns(t, 'data-state="active"') },
     { label: 'Disabled', html: (t) => btns(t, 'disabled') },
     { label: 'Loading', html: (t) => btns(t, 'aria-busy="true" aria-disabled="true"', true) },
+    { label: 'Icon before the label', html: (t) => `<div class="cx-row">${btnIcon(t.searchBtn, 'primary', ICONS.search, 'start')}${btnIcon(t.download ?? 'Download', 'secondary', ICONS.download, 'start')}</div>` },
+    { label: 'Icon after the label', html: (t) => `<div class="cx-row">${btnIcon(t.continue, 'primary', ICONS.arrow, 'end')}${btnIcon(t.delete, 'danger', ICONS.trash, 'start')}</div>` },
+    { label: 'Icon after, hover', html: (t) => btnIcon(t.continue, 'primary', ICONS.arrow, 'end', 'data-state="hover"') },
+    { label: 'Icon only', html: (t) => `<div class="cx-row">${btnIcon(t.searchBtn, 'secondary', ICONS.search, 'only')}${btnIcon(t.close ?? 'Close', 'secondary', ICONS.close, 'only')}</div>` },
   ],
   'skip-link': [
     { label: 'Hidden until focused', html: () => '<p class="cx-note">Invisible on the page. The first Tab press shows it.</p>' },

@@ -107,6 +107,48 @@
   outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring);
   outline-offset: 2px;
 }
+/* Icons: before or after the label, sized to the text, never read out. They follow the writing
+   direction (logical order), and an icon marked .egds-button__icon--mirror flips in right-to-left text. */
+.egds-button__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+.egds-button__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+:dir(rtl) .egds-button__icon--mirror {
+  scale: -1 1;
+}
+.egds-button--icon-only {
+  position: relative;
+  padding: 0;
+  inline-size: var(--egds-touch-target-min);
+}
+.egds-button__label--hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.egds-button__icon--end {
+  transition: translate var(--egds-motion-duration-fast) var(--egds-motion-easing);
+}
+.egds-button:is(:hover, [data-state~='hover']) .egds-button__icon--end {
+  translate: 2px 0;
+}
+:dir(rtl) .egds-button:is(:hover, [data-state~='hover']) .egds-button__icon--end {
+  translate: -2px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .egds-button__icon--end {
+    transition: none;
+  }
+}
 
 /* Skip link. Needs @egds/tokens/tokens.css. */
 .egds-skip-link {

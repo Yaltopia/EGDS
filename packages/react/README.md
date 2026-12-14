@@ -12,6 +12,21 @@ import '@egds/react/styles.css';
 import { Button, SkipLink, Alert } from '@egds/react';
 ```
 
+## Button icons
+
+A button can show an icon before its label, after it, or on its own:
+
+```tsx
+<Button iconStart={<SearchIcon />}>ፈልግ</Button>
+<Button iconEnd={<ArrowIcon className="egds-button__icon--mirror" />}>ቀጥል</Button>
+<Button variant="secondary" iconStart={<CloseIcon />} hideLabel>ዝጋ</Button>
+```
+
+- **Hidden from screen readers.** Icons are decorative (`aria-hidden`). The label always names the button, even when `hideLabel` shows only the icon.
+- **Size and colour.** An icon is 1.25em and uses the text colour (`currentColor`).
+- **Writing direction.** Icons follow the writing direction: in Arabic, `iconStart` sits on the right. Add `egds-button__icon--mirror` to an arrow so it points the right way.
+- **Loading.** While `loading` is set, the spinner takes the start icon's place.
+
 ## Install one component
 
 Each component is also its own npm package. Install only the ones a service uses:

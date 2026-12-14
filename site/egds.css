@@ -789,6 +789,30 @@ select.eg-date__in { padding-right: 4px; }
 .egh-sheet__body .egh-more { display: flex; }
 .su-copy .m-arrow, .su-copy::after { display: none !important; }
 
+/* Short desktop screens (a laptop with its browser bars: 1280 x 600 to 800). The kit sizes each section to exactly its
+   screens from 1280px up; on a short screen the content is taller than that and ran into the next section (the
+   pinned standard frame over the type section, the specimen over "Contribute"). Here, as the kit already does below
+   1280px, a section keeps at least its screens and grows with its content. */
+@media (min-width: 1280px) and (max-height: 860px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    display: flex; flex-direction: column;
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+/* A plain table in an article (one not already wrapped in .doc-table) scrolls inside its own box on a narrow screen,
+   instead of pushing the whole page sideways. */
+@media (max-width: 719px) {
+  .prose > table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .prose > table th, .prose > table td { min-width: 9ch; }
+}
+
+/* the self-check card's title and its "4 of 6" count: the title wraps and keeps a gap, never runs into the count */
+.ui-checks__head { gap: var(--s-3, 12px); height: auto; min-height: 48px; padding-block: 8px; }
+.ui-checks__head > .ui-title { flex: 1 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.35; }
+.ui-checks__head > .ui-meta { flex: none; white-space: nowrap; }
+
 /* ---------- contributor wall (home pages, written by build-components.mjs from community.json) ---------- */
 .eg-wall { position: relative; overflow: hidden; }
 .eg-wall::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;

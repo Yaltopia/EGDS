@@ -10,13 +10,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { components, groups, LANGS, REVIEW, strings } from './registry.mjs';
+import { components, groups, LANGS, PREVIEW_LANGS, REVIEW, strings } from './registry.mjs';
 import { flattenTokens } from '../../packages/tokens/src/resolve.mjs';
 import { styles as reactStyles } from '../../packages/react/scripts/css.mjs';
 import { Marked, Renderer } from 'marked';
 import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
+import { BUDGET, kb, makeWeigher, NETWORKS } from './weight.mjs';
 import { llmsFull, llmsIndex, rulesFile } from './llms.mjs';
 import { withLandingPictures } from './pages-landing.mjs';
 import { languageMap, robots, sitemap, withSeo } from './seo.mjs';
@@ -60,6 +61,30 @@ const previewLang = (code) => (code === 'aa' ? 'en' : code);
 const navLabel = (lang) => plain(lang, 'components');
 
 // ---------------------------------------------------------------- page body
+let weigher;
+const weights = new Map();
+function weightOf(c) {
+  if (!weights.has(c.id)) {
+    weigher ??= makeWeigher(ROOT);
+    const all = dedent(c.preview(strings('en'))) + (c.states ?? []).map((s, i) => s.html(strings('en'), `w${i}`)).join('');
+    weights.set(c.id, weigher(c.id, all));
+  }
+  return weights.get(c.id);
+}
+
+function weightPanel(c) {
+  const w = weightOf(c);
+  const max = Math.max(...w.times.map((t) => t.ms), 1);
+  return `<section class="cx-weight" aria-labelledby="c-${c.id}-w">
+<h3 id="c-${c.id}-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>${kb(w.total)}</b> gzipped (HTML ${kb(w.html)}, CSS ${kb(w.css)}${w.js ? `, script ${kb(w.js)}` : ', no script needed'}). The budget is ${kb(BUDGET)} per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars">${w.times
+    .map((t) => `<li><span class="cx-weight__net">${t.name}</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:${Math.max(2, Math.round((t.ms / max) * 100))}%"></i></span><span class="cx-weight__ms">${t.ms < 1000 ? `${t.ms} ms` : `${(t.ms / 1000).toFixed(1)} s`}</span></li>`)
+    .join('')}</ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (${NETWORKS.map((n) => `${n.name} ${n.kbps >= 1000 ? `${n.kbps / 1000} Mbps` : `${n.kbps} kbps`}`).join(', ')}). As its own file it also waits one round trip (${NETWORKS.map((n) => `${n.rtt} ms`).join(', ')}), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.${w.scripts.length ? ` Script: ${w.scripts.map((f) => `<code>${f.replace('site/', '')}</code>`).join(', ')}, shared with other components.` : ''}</p>
+</section>`;
+}
+
 function item(c, lang, i) {
   const t = strings(previewLang(lang));
   const html = dedent(c.preview(t));
@@ -82,7 +107,7 @@ ${tabs.map(([k, l], j) => `<button type="button" role="tab" id="c-${c.id}-tab-${
 </div>
 <div class="cx-demo__tools">
 <label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
-${LANGS.map((l) => `<option value="${l.code}" lang="${l.code}"${l.code === lang ? ' selected' : ''}>${l.name}</option>`).join('\n')}
+${PREVIEW_LANGS.map((l) => `<option value="${l.code}" lang="${l.code}"${l.dir ? ` dir="${l.dir}"` : ''}${l.code === lang ? ' selected' : ''}>${l.name}</option>`).join('\n')}
 </select></label>
 <div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
 </div>
@@ -104,8 +129,8 @@ ${
 </div>`
     : ''
 }
-${LANGS.map((l) => `<template data-cx-tpl="${l.code}">${dedent(c.preview(strings(previewLang(l.code))))}</template>`).join('\n')}
-${c.react ? LANGS.map((l) => `<template data-cx-react-tpl="${l.code}">${esc(dedent(c.react(strings(previewLang(l.code)))))}</template>`).join('\n') : ''}
+${PREVIEW_LANGS.map((l) => `<template data-cx-tpl="${l.code}">${dedent(c.preview(strings(previewLang(l.code))))}</template>`).join('\n')}
+${c.react ? PREVIEW_LANGS.map((l) => `<template data-cx-react-tpl="${l.code}">${esc(dedent(c.react(strings(previewLang(l.code)))))}</template>`).join('\n') : ''}
 </div>
 ${
   c.states
@@ -140,6 +165,7 @@ ${c.policy[k].map((r) => `<li>${inline(r)}</li>`).join('\n')}
 ).join('\n')}
 </div>
 </div>
+${weightPanel(c)}
 <div class="cx-item__foot">
 <p>${c.source ? `Source: <a href="${REPO}/blob/main/${c.source}">${c.source}</a>` : `Reference markup only. <a href="${REPO}/issues/new?template=component_proposal.yml&amp;title=${encodeURIComponent(`RFC: ${c.name}`)}">Take part in the RFC</a>`} · <a href="${REPO}/issues/new?template=bug_report.yml&amp;title=${encodeURIComponent(`${c.name}: `)}">Report a problem</a></p>
 ${c.credit ? `<p class="cx-credit">Credit: ${inline(c.credit)}</p>` : ''}
@@ -214,8 +240,8 @@ ${components
 <header class="cx__intro">
 <h1${lang === 'en' ? '' : ` lang="${lang === 'aa' ? 'en' : lang}"`}>${title}</h1>
 <p class="cx__lead">Every EGDS component with a live preview, copy-ready code and its usage policy. Switch the preview language to test it in Ethiopic and Latin script.</p>
-<ul class="cx__stats"><li><b>${stable}</b> stable</li><li><b>${components.length - stable}</b> draft</li><li><b>${LANGS.length}</b> preview languages</li></ul>
-<p class="cx__notice">Sample text in ${REVIEW.map((c) => LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
+<ul class="cx__stats"><li><b>${stable}</b> stable</li><li><b>${components.length - stable}</b> draft</li><li><b>${PREVIEW_LANGS.length}</b> preview languages</li></ul>
+<p class="cx__notice">Sample text in ${REVIEW.map((c) => PREVIEW_LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. Arabic previews are right to left; text not yet translated shows in English. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
 </header>
 ${guides().map((g) => guideItem(g, lang)).join('\n')}
 ${components.map((c, i) => item(c, lang, i)).join('\n')}
@@ -618,6 +644,11 @@ for (const { code } of LANGS) {
   outputs.set(`site/search/${code}.json`, JSON.stringify(entries) + '\n');
 }
 
+const over = components.filter((c) => weightOf(c).total > BUDGET);
+if (over.length) {
+  console.error(`✖ Over the ${kb(BUDGET)} weight budget: ${over.map((c) => `${c.name} (${kb(weightOf(c).total)})`).join(', ')}`);
+  process.exitCode = 1;
+}
 // ---------------------------------------------------------------- search engines: canonical, hreflang, social cards, sitemap (seo.mjs)
 const langMap = languageMap(outputs);
 for (const [rel, html] of outputs) if (rel.endsWith('.html')) outputs.set(rel, withSeo(rel, html, langMap));
@@ -643,3 +674,5 @@ if (CHECK && stale) {
   process.exit(1);
 }
 console.log(`✔ Component explorer: ${components.length} components × ${LANGS.length} languages${CHECK ? ' up to date' : ''}.`);
+const heaviest = [...components].sort((a, b) => weightOf(b).total - weightOf(a).total)[0];
+console.log(`✔ Every component within ${kb(BUDGET)} gzipped; heaviest: ${heaviest.name}, ${kb(weightOf(heaviest).total)}.`);

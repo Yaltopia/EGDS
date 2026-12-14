@@ -41,6 +41,7 @@ Read https://egds.yaltopia.com/llms-full.txt for the HTML and rules of every com
 - [Notification banner](https://egds.yaltopia.com/en/components/#c-notification-banner) (draft): Tells people about something that affects the whole service, or confirms that an action worked.
 - [Phase banner](https://egds.yaltopia.com/en/components/#c-phase-banner) (draft): Says a service is new and still being tested, and asks for feedback.
 - [Cookie banner](https://egds.yaltopia.com/en/components/#c-cookie-banner) (draft): Asks people to accept or reject cookies that are not essential, and confirms their choice.
+- [Toast](https://egds.yaltopia.com/en/components/#c-toast) (draft): A short message that confirms what someone just did, such as “Your draft is saved”, and goes away on its own. Never for errors.
 - [Error summary](https://egds.yaltopia.com/en/components/#c-error-summary) (draft): Lists every error in a form at the top of the page, each linking to its field.
 - [Error message](https://egds.yaltopia.com/en/components/#c-error-message) (draft): Tells people what went wrong with one answer and how to fix it, between the hint and the field.
 - [Confirmation panel](https://egds.yaltopia.com/en/components/#c-confirmation-panel) (draft): Tells people their application went through and gives them the reference number to keep.
@@ -66,11 +67,13 @@ Read https://egds.yaltopia.com/llms-full.txt for the HTML and rules of every com
 - [Amount in birr](https://egds.yaltopia.com/en/components/#c-money) (draft): An amount of money in birr, with the unit shown after the number.
 - [Radios](https://egds.yaltopia.com/en/components/#c-radios) (draft): Lets people choose exactly one option from a short list.
 - [Checkboxes](https://egds.yaltopia.com/en/components/#c-checkboxes) (draft): Lets people choose any number of options from a list, or answer one yes-or-no statement.
+- [Chips](https://egds.yaltopia.com/en/components/#c-chips) (draft): Small buttons that turn filters on and off, and removable chips that show what someone has chosen.
 - [Select](https://egds.yaltopia.com/en/components/#c-select) (draft): A drop-down list for choosing one option from a long list that people know, such as their region.
 - [File upload](https://egds.yaltopia.com/en/components/#c-file-upload) (draft): Lets people attach a document, with the accepted types and size limit stated up front.
 - [Search](https://egds.yaltopia.com/en/components/#c-search) (draft): Search with suggestions as people type, matched across Ethiopic spelling variants. A plain GET form without JavaScript.
 
 ## Content
+- [Card](https://egds.yaltopia.com/en/components/#c-card) (draft): One service or page in a box people can tap: a title that links, a line about it, and what it takes. Cards sit in a group.
 - [Details](https://egds.yaltopia.com/en/components/#c-details) (draft): A short link that opens extra help, for the few people who need it.
 - [Accordion](https://egds.yaltopia.com/en/components/#c-accordion) (draft): Lets people show and hide sections of related content, one or all at once.
 - [Summary list](https://egds.yaltopia.com/en/components/#c-summary-list) (draft): Shows answers back as label and value pairs, with a Change link on each, before people submit.
