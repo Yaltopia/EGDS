@@ -333,6 +333,26 @@ import { ethToGregorian, gregorianToEth, daysInEthMonth } from './egds-calendar.
 const GREG = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// language switcher: a <details> that works alone. Escape closes it and returns focus to the trigger;
+// a click outside, or opening another, closes it. Only menus a person opened: the "Open" state stays open.
+const userLangMenus = new Set();
+const closeLangMenus = (keep) => {
+  for (const menu of userLangMenus) if (menu !== keep && !menu.contains(keep)) { menu.open = false; userLangMenus.delete(menu); }
+};
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest?.('.egds-lang__trigger');
+  closeLangMenus(trigger?.parentElement ?? e.target);
+  if (trigger && !trigger.parentElement.open) userLangMenus.add(trigger.parentElement);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const menu = e.target.closest?.('.egds-lang__menu[open]');
+  if (!menu) return;
+  menu.open = false;
+  userLangMenus.delete(menu);
+  menu.querySelector('summary').focus();
+});
+
 // accordion: one section, or all
 document.addEventListener('click', (e) => {
   const acc = e.target.closest('.egds-accordion');

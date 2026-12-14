@@ -11,6 +11,7 @@
  * the English text until a translator adds them (see docs/translations.md).
  */
 import { searchMarkup, searchResultsMarkup } from './registry-extra.mjs';
+import { languageSwitcher } from './language-switcher.mjs';
 
 export const MORE = {
   en: {
@@ -256,8 +257,10 @@ export const STATES = {
     { label: 'Focus on a link', html: (t) => `<nav class="egds-breadcrumbs" aria-label="Breadcrumb, focus"><ol><li><a href="#">${t.home}</a></li><li><a href="#" data-state="focus">${t.services}</a></li><li><span aria-current="page">${t.licences}</span></li></ol></nav>` },
   ],
   'language-switcher': [
-    { label: 'Current language', html: () => `<nav class="egds-lang" aria-label="Language, current"><ul><li><a href="#" lang="am" aria-current="true">አማርኛ</a></li><li><a href="#" lang="om">Afaan Oromoo</a></li><li><a href="#" lang="en">English</a></li></ul></nav>` },
-    { label: 'Focus', html: () => `<nav class="egds-lang" aria-label="Language, focus"><ul><li><a href="#" lang="am" aria-current="true">አማርኛ</a></li><li><a href="#" lang="om" data-state="focus">Afaan Oromoo</a></li><li><a href="#" lang="en">English</a></li></ul></nav>` },
+    { label: 'Closed', html: (t) => languageSwitcher(t, { label: `${t.language}, closed` }) },
+    { label: 'Open', html: (t) => languageSwitcher(t, { open: true, label: `${t.language}, open` }) },
+    { label: 'Focus on the trigger', html: (t) => languageSwitcher(t, { focus: 'trigger', label: `${t.language}, focus` }) },
+    { label: 'Focus on a language', html: (t) => languageSwitcher(t, { open: true, focus: 'om', label: `${t.language}, focus on a language` }) },
   ],
   alert: [
     { label: 'Information', html: (t) => `<div class="egds-alert egds-alert--info"><p class="egds-alert__title">${t.receivedBody}</p></div>` },

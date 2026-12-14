@@ -11,15 +11,9 @@
  * (enforced by build-components.mjs).
  */
 
-/** Sample strings per preview language. Non-English samples await language review (see REVIEW). */
-export const LANGS = [
-  { code: 'am', name: 'አማርኛ' },
-  { code: 'om', name: 'Afaan Oromoo' },
-  { code: 'ti', name: 'ትግርኛ' },
-  { code: 'so', name: 'Af-Soomaali' },
-  { code: 'aa', name: 'Qafaraf' },
-  { code: 'en', name: 'English' },
-];
+/** Preview languages: see language-switcher.mjs. Non-English samples await language review (see REVIEW). */
+import { LANGS, languageSwitcher } from './language-switcher.mjs';
+export { LANGS };
 
 /** Languages whose sample strings still need sign-off by a native-speaker language reviewer. */
 export const REVIEW = ['om', 'ti', 'so'];
@@ -117,7 +111,7 @@ import { MORE, STATES, MORE_COMPONENTS } from './registry-states.mjs';
 import { EXTRA, EXTRA_COMPONENTS, searchMarkup } from './registry-extra.mjs';
 
 /** Sample strings: the language's own, then English for any key not yet translated. */
-export const strings = (lang) => ({ ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
+export const strings = (lang) => ({ langCode: lang, ...S.en, ...MORE.en, ...EXTRA.en, ...(S[lang] ?? {}), ...(MORE[lang] ?? {}), ...(EXTRA[lang] ?? {}) });
 
 const field = (id, label, hint, control, error) =>
   `<div class="egds-field${error ? ' egds-field--error' : ''}">
@@ -301,23 +295,27 @@ ${[
     group: 'Navigation',
     status: 'draft',
     summary: 'Lets people read the same page in another working language. Each language is named in its own script.',
-    preview: (t) => `<nav class="egds-lang" aria-label="${t.language}">
-  <ul>
-${LANGS.map((l) => `    <li><a href="#" lang="${l.code}" hreflang="${l.code}"${l.code === 'am' ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('\n')}
-  </ul>
-</nav>`,
+    preview: (t) => languageSwitcher(t),
     policy: {
-      use: ['Use in the header of every page of a multilingual service.'],
+      use: ['Use in the header of every page of a multilingual service, at the inline end of the header.'],
       dont: [
         'Do not use flags. A flag stands for a country, and all these languages belong to one.',
+        'Do not use a globe on its own. The Ethiopic and Latin letters say "language" to readers of both scripts.',
+        'Do not build it as an ARIA menu (`role="menu"`). It is a disclosure of links, so Tab and Enter work as people expect.',
         'Do not auto-redirect by browser language without a visible way back.',
       ],
       rules: [
-        'Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English.',
+        'The closed trigger shows the current language by name, and the word "Language" in the page language and in English.',
+        'Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English. Show its code beside it.',
+        'Mark the current language with a tick and `aria-current="true"`. Keep it in the list, in the same place.',
         'Link to the same page in the other language, not to its home page.',
         'Only list a language when the page really exists in it.',
       ],
-      a11y: ['Set `lang` and `hreflang` on each link so screen readers pronounce the names correctly.'],
+      a11y: [
+        'Built on `<details>` and `<summary>`: it opens with Enter or Space and works without JavaScript.',
+        'With JavaScript, Escape closes it and returns focus to the trigger, and a click outside closes it.',
+        'Set `lang` and `hreflang` on each link so screen readers pronounce the names correctly.',
+      ],
       content: ['Translate the "Language" label. Do not translate the language names.'],
     },
   },

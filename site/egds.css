@@ -868,7 +868,8 @@ select.eg-date__in { padding-right: 4px; }
   box-shadow: 0 28px 60px -24px rgb(29 26 22 / .5), 0 0 0 1px rgb(29 26 22 / .08); font-size: 14px; }
 .lp-float__k { display: block; margin-bottom: 10px; font: 600 11px/1.2 var(--font-text); letter-spacing: .07em; text-transform: uppercase; color: #5c574f; }
 .lp-float--lang { left: max(16px, 50% - 640px); top: 110px; rotate: -3deg; }
-.lp-float--lang .egds-lang ul { display: grid; gap: 4px; }
+.lp-float--lang .egds-lang { display: block; }
+.lp-float--lang .egds-lang__list { position: static; margin-block-start: 6px; min-inline-size: 0; box-shadow: none; }
 .lp-float--done { right: max(16px, 50% - 660px); top: 60px; width: 250px; padding: 0; overflow: hidden; rotate: 2.5deg; }
 .lp-float--done .egds-panel { margin: 0; }
 .lp-float--tags { right: max(24px, 50% - 640px); top: 330px; rotate: -1.5deg; }

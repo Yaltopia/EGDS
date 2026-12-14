@@ -2577,90 +2577,138 @@ import { Button } from &#39;@egds/react-button&#39;;
 <div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-language-switcher-preview" aria-labelledby="c-language-switcher-tab-preview" data-cx-panel="preview">
 <div class="cx-canvas" data-cx-canvas lang="am">
 <nav class="egds-lang" aria-label="ቋንቋ">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
 </nav>
 </div>
 </div>
 <div class="cx-panel" role="tabpanel" id="c-language-switcher-html" aria-labelledby="c-language-switcher-tab-html" data-cx-panel="html">
 <button type="button" class="cx-copy" data-cx-copy>Copy</button>
 <pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-lang&quot; aria-label=&quot;ቋንቋ&quot;&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;am&quot; hreflang=&quot;am&quot; aria-current=&quot;true&quot;&gt;አማርኛ&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;om&quot; hreflang=&quot;om&quot;&gt;Afaan Oromoo&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;ti&quot; hreflang=&quot;ti&quot;&gt;ትግርኛ&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;so&quot; hreflang=&quot;so&quot;&gt;Af-Soomaali&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;aa&quot; hreflang=&quot;aa&quot;&gt;Qafaraf&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;en&quot; hreflang=&quot;en&quot;&gt;English&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
+  &lt;details class=&quot;egds-lang__menu&quot;&gt;
+    &lt;summary class=&quot;egds-lang__trigger&quot;&gt;
+      &lt;span class=&quot;egds-lang__glyph&quot; aria-hidden=&quot;true&quot;&gt;&lt;span lang=&quot;am&quot;&gt;አ&lt;/span&gt;&lt;span lang=&quot;en&quot;&gt;A&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;egds-lang__text&quot;&gt;&lt;span class=&quot;egds-lang__label&quot;&gt;ቋንቋ &lt;span class=&quot;egds-lang__en&quot; lang=&quot;en&quot;&gt;· Language&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;egds-lang__current&quot; lang=&quot;am&quot;&gt;አማርኛ&lt;/span&gt;&lt;/span&gt;
+    &lt;/summary&gt;
+    &lt;ul class=&quot;egds-lang__list&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;am&quot; hreflang=&quot;am&quot; aria-current=&quot;true&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;አማርኛ&lt;/span&gt;&lt;svg class=&quot;egds-lang__check&quot; viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M3 8.5l3.2 3L13 4.5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;om&quot; hreflang=&quot;om&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;Afaan Oromoo&lt;/span&gt;&lt;span class=&quot;egds-lang__code&quot; aria-hidden=&quot;true&quot;&gt;OM&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;ti&quot; hreflang=&quot;ti&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;ትግርኛ&lt;/span&gt;&lt;span class=&quot;egds-lang__code&quot; aria-hidden=&quot;true&quot;&gt;TI&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;so&quot; hreflang=&quot;so&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;Af-Soomaali&lt;/span&gt;&lt;span class=&quot;egds-lang__code&quot; aria-hidden=&quot;true&quot;&gt;SO&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;aa&quot; hreflang=&quot;aa&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;Qafaraf&lt;/span&gt;&lt;span class=&quot;egds-lang__code&quot; aria-hidden=&quot;true&quot;&gt;AA&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; lang=&quot;en&quot; hreflang=&quot;en&quot;&gt;&lt;span class=&quot;egds-lang__name&quot;&gt;English&lt;/span&gt;&lt;span class=&quot;egds-lang__code&quot; aria-hidden=&quot;true&quot;&gt;EN&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/details&gt;
 &lt;/nav&gt;</code></pre>
 </div>
 
 <template data-cx-tpl="am"><nav class="egds-lang" aria-label="ቋንቋ">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
 </nav></template>
 <template data-cx-tpl="om"><nav class="egds-lang" aria-label="Afaan">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">Afaan <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="om">Afaan Oromoo</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om" aria-current="true"><span class="egds-lang__name">Afaan Oromoo</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
 </nav></template>
 <template data-cx-tpl="ti"><nav class="egds-lang" aria-label="ቋንቋ">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="ti">ትግርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti" aria-current="true"><span class="egds-lang__name">ትግርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
 </nav></template>
 <template data-cx-tpl="so"><nav class="egds-lang" aria-label="Luqadda">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">Luqadda <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="so">Af-Soomaali</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so" aria-current="true"><span class="egds-lang__name">Af-Soomaali</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
 </nav></template>
 <template data-cx-tpl="aa"><nav class="egds-lang" aria-label="Language">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">Language</span><span class="egds-lang__current" lang="en">English</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en" aria-current="true"><span class="egds-lang__name">English</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </details>
 </nav></template>
 <template data-cx-tpl="en"><nav class="egds-lang" aria-label="Language">
-  <ul>
-    <li><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a></li>
-    <li><a href="#" lang="om" hreflang="om">Afaan Oromoo</a></li>
-    <li><a href="#" lang="ti" hreflang="ti">ትግርኛ</a></li>
-    <li><a href="#" lang="so" hreflang="so">Af-Soomaali</a></li>
-    <li><a href="#" lang="aa" hreflang="aa">Qafaraf</a></li>
-    <li><a href="#" lang="en" hreflang="en">English</a></li>
-  </ul>
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">Language</span><span class="egds-lang__current" lang="en">English</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am"><span class="egds-lang__name">አማርኛ</span><span class="egds-lang__code" aria-hidden="true">AM</span></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en" aria-current="true"><span class="egds-lang__name">English</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </details>
 </nav></template>
 
 </div>
@@ -2669,15 +2717,87 @@ import { Button } from &#39;@egds/react-button&#39;;
 <p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
 <ul class="cx-states__grid">
 <li class="cx-state">
-<p class="cx-state__label">Current language</p>
+<p class="cx-state__label">Closed</p>
 <div class="cx-canvas cx-state__canvas" lang="am">
-<nav class="egds-lang" aria-label="Language, current"><ul><li><a href="#" lang="am" aria-current="true">አማርኛ</a></li><li><a href="#" lang="om">Afaan Oromoo</a></li><li><a href="#" lang="en">English</a></li></ul></nav>
+<nav class="egds-lang" aria-label="ቋንቋ, closed">
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
+</nav>
 </div>
 </li>
 <li class="cx-state">
-<p class="cx-state__label">Focus</p>
+<p class="cx-state__label">Open</p>
 <div class="cx-canvas cx-state__canvas" lang="am">
-<nav class="egds-lang" aria-label="Language, focus"><ul><li><a href="#" lang="am" aria-current="true">አማርኛ</a></li><li><a href="#" lang="om" data-state="focus">Afaan Oromoo</a></li><li><a href="#" lang="en">English</a></li></ul></nav>
+<nav class="egds-lang" aria-label="ቋንቋ, open">
+  <details class="egds-lang__menu" open>
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
+</nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus on the trigger</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<nav class="egds-lang" aria-label="ቋንቋ, focus">
+  <details class="egds-lang__menu">
+    <summary class="egds-lang__trigger" data-state="focus">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
+</nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus on a language</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<nav class="egds-lang" aria-label="ቋንቋ, focus on a language">
+  <details class="egds-lang__menu" open>
+    <summary class="egds-lang__trigger">
+      <span class="egds-lang__glyph" aria-hidden="true"><span lang="am">አ</span><span lang="en">A</span></span>
+      <span class="egds-lang__text"><span class="egds-lang__label">ቋንቋ <span class="egds-lang__en" lang="en">· Language</span></span><span class="egds-lang__current" lang="am">አማርኛ</span></span>
+    </summary>
+    <ul class="egds-lang__list">
+      <li><a href="#" lang="am" hreflang="am" aria-current="true"><span class="egds-lang__name">አማርኛ</span><svg class="egds-lang__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" lang="om" hreflang="om" data-state="focus"><span class="egds-lang__name">Afaan Oromoo</span><span class="egds-lang__code" aria-hidden="true">OM</span></a></li>
+      <li><a href="#" lang="ti" hreflang="ti"><span class="egds-lang__name">ትግርኛ</span><span class="egds-lang__code" aria-hidden="true">TI</span></a></li>
+      <li><a href="#" lang="so" hreflang="so"><span class="egds-lang__name">Af-Soomaali</span><span class="egds-lang__code" aria-hidden="true">SO</span></a></li>
+      <li><a href="#" lang="aa" hreflang="aa"><span class="egds-lang__name">Qafaraf</span><span class="egds-lang__code" aria-hidden="true">AA</span></a></li>
+      <li><a href="#" lang="en" hreflang="en"><span class="egds-lang__name">English</span><span class="egds-lang__code" aria-hidden="true">EN</span></a></li>
+    </ul>
+  </details>
+</nav>
 </div>
 </li>
 </ul>
@@ -2688,20 +2808,24 @@ import { Button } from &#39;@egds/react-button&#39;;
 <div class="cx-policy__block cx-policy__block--use">
 <h4>Use it when</h4>
 <ul>
-<li>Use in the header of every page of a multilingual service.</li>
+<li>Use in the header of every page of a multilingual service, at the inline end of the header.</li>
 </ul>
 </div>
 <div class="cx-policy__block cx-policy__block--dont">
 <h4>Do not use it when</h4>
 <ul>
 <li>Do not use flags. A flag stands for a country, and all these languages belong to one.</li>
+<li>Do not use a globe on its own. The Ethiopic and Latin letters say &quot;language&quot; to readers of both scripts.</li>
+<li>Do not build it as an ARIA menu (<code>role=&quot;menu&quot;</code>). It is a disclosure of links, so Tab and Enter work as people expect.</li>
 <li>Do not auto-redirect by browser language without a visible way back.</li>
 </ul>
 </div>
 <div class="cx-policy__block cx-policy__block--rules">
 <h4>Rules</h4>
 <ul>
-<li>Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English.</li>
+<li>The closed trigger shows the current language by name, and the word &quot;Language&quot; in the page language and in English.</li>
+<li>Name each language in its own script: አማርኛ, Afaan Oromoo, ትግርኛ, Af-Soomaali, Qafaraf, English. Show its code beside it.</li>
+<li>Mark the current language with a tick and <code>aria-current=&quot;true&quot;</code>. Keep it in the list, in the same place.</li>
 <li>Link to the same page in the other language, not to its home page.</li>
 <li>Only list a language when the page really exists in it.</li>
 </ul>
@@ -2709,6 +2833,8 @@ import { Button } from &#39;@egds/react-button&#39;;
 <div class="cx-policy__block cx-policy__block--a11y">
 <h4>Accessibility</h4>
 <ul>
+<li>Built on <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>: it opens with Enter or Space and works without JavaScript.</li>
+<li>With JavaScript, Escape closes it and returns focus to the trigger, and a click outside closes it.</li>
 <li>Set <code>lang</code> and <code>hreflang</code> on each link so screen readers pronounce the names correctly.</li>
 </ul>
 </div>
