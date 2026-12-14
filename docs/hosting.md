@@ -104,6 +104,12 @@ curl -sI https://<domain>/en/ | grep -iE 'HTTP/|content-security-policy|strict-t
 | `*.pages.dev` works but the domain shows 522 or 404 | The domain isn't attached to the project. Repeat step 3                                                                                                                                 |
 | "Star" instead of numbers on the contribute page    | Deployed without the `functions/` folder (run `wrangler` from the repository root), and `site/community.json` is missing. Run `node scripts/site/update-community.mjs` before deploying |
 
+## Search engines
+
+Every page carries a canonical address, `hreflang` links to the same page in the other languages, social cards (with `site/brand/og-card.png`) and, on the home pages, structured data. The build also writes `site/robots.txt` and `site/sitemap.xml`. All of them use the address in `SITE` at the top of [`scripts/site/seo.mjs`](../scripts/site/seo.mjs): a fork that publishes on another domain changes it there and runs `pnpm site:build`.
+
+After the first deploy, add the site to Google Search Console and Bing Webmaster Tools and submit `https://<domain>/sitemap.xml`.
+
 ## Community numbers
 
 The header's star button, the contribute page and the GitHub links show stars, open issues and contributor counts. They update on their own:

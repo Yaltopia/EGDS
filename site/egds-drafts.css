@@ -21,7 +21,7 @@
 .egds-field--error .egds-input { border-color: var(--egds-color-danger); }
 .egds-input:is(:focus-visible, [data-state~='focus']), .egds-select:is(:focus-visible, [data-state~='focus']), .egds-textarea:is(:focus-visible, [data-state~='focus']),
 .egds-file:focus-visible, .egds-radios__input:focus-visible, .egds-checkboxes__input:focus-visible,
-.egds-breadcrumbs a:focus-visible, .egds-lang a:focus-visible, .egds-error-summary a:focus-visible, .egds-banner summary:focus-visible {
+.egds-breadcrumbs a:focus-visible, .egds-lang a:focus-visible, .egds-lang__trigger:focus-visible, .egds-error-summary a:focus-visible, .egds-banner summary:focus-visible {
   outline: var(--egds-border-width-focus) solid var(--egds-color-focus); outline-offset: 0;
   box-shadow: inset 0 0 0 var(--egds-border-width-thick) var(--egds-color-focus-text);
 }
@@ -67,9 +67,52 @@
 .egds-breadcrumbs [aria-current] { color: var(--egds-color-text-secondary); }
 
 /* language switcher */
-.egds-lang ul { display: flex; flex-wrap: wrap; gap: var(--egds-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--egds-font-family-base); }
-.egds-lang a { display: inline-flex; align-items: center; min-block-size: var(--egds-touch-target-min); padding-inline: var(--egds-space-3); color: var(--egds-color-link); text-decoration: underline; text-underline-offset: 0.2em; }
-.egds-lang a[aria-current] { color: var(--egds-color-text); font-weight: var(--egds-font-weight-bold); text-decoration: none; box-shadow: inset 0 calc(-1 * var(--egds-space-1)) var(--egds-color-action-primary); }
+/* language switcher: a <details> disclosure of links. The trigger pairs an Ethiopic and a Latin letter
+   and says "Language" in English beside the page language, so anyone can find it. */
+.egds-lang { position: relative; display: inline-block; font-family: var(--egds-font-family-base); color: var(--egds-color-text); }
+.egds-lang__menu { position: relative; }
+.egds-lang__trigger {
+  display: inline-flex; align-items: center; gap: var(--egds-space-2); min-block-size: var(--egds-touch-target-min);
+  padding-block: var(--egds-space-1); padding-inline: var(--egds-space-1) var(--egds-space-3); cursor: pointer; list-style: none;
+  border: var(--egds-border-width-thin) solid var(--egds-color-border-input); border-radius: var(--egds-radius-full);
+  background: var(--egds-color-surface); box-shadow: var(--egds-shadow-sm);
+  transition: border-color var(--egds-motion-duration-fast) var(--egds-motion-easing);
+}
+.egds-lang__trigger::-webkit-details-marker { display: none; }
+.egds-lang__trigger::after {
+  content: ''; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: var(--egds-space-1); margin-block-start: -0.25em;
+  border-block-end: 2px solid currentColor; border-inline-end: 2px solid currentColor; rotate: 45deg;
+  transition: rotate var(--egds-motion-duration-fast) var(--egds-motion-easing);
+}
+.egds-lang__menu[open] > .egds-lang__trigger::after { rotate: -135deg; margin-block-start: 0.25em; }
+.egds-lang__trigger:is(:hover, [data-state~='hover']) { border-color: var(--egds-color-text); }
+.egds-lang__glyph {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1px; inline-size: 2.25rem; block-size: 2.25rem; flex: none;
+  border-radius: var(--egds-radius-full); background: var(--egds-color-action-primary); color: var(--egds-color-action-primary-text);
+  font-size: var(--egds-font-size-sm); font-weight: var(--egds-font-weight-bold); line-height: 1;
+}
+.egds-lang__glyph [lang='en'] { font-size: 0.85em; opacity: 0.85; }
+.egds-lang__text { display: grid; line-height: var(--egds-font-line-height-tight); text-align: start; }
+.egds-lang__label { font-size: var(--egds-font-size-xs); color: var(--egds-color-text-secondary); }
+.egds-lang__current { font-size: var(--egds-font-size-sm); font-weight: var(--egds-font-weight-semibold); }
+.egds-lang__list {
+  position: absolute; inset-block-start: calc(100% + var(--egds-space-1)); inset-inline-start: 0; z-index: 10;
+  display: grid; gap: 2px; min-inline-size: 15rem; margin: 0; padding: var(--egds-space-1); list-style: none;
+  border: var(--egds-border-width-thin) solid var(--egds-color-border); border-radius: var(--egds-radius-lg);
+  background: var(--egds-color-surface); box-shadow: var(--egds-shadow-lg);
+}
+.egds-lang a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--egds-space-3);
+  min-block-size: var(--egds-touch-target-min); padding-inline: var(--egds-space-3); border-radius: var(--egds-radius-md);
+  color: var(--egds-color-text); text-decoration: none;
+}
+.egds-lang a:is(:hover, [data-state~='hover']) { background: var(--egds-color-surface-muted); }
+.egds-lang a[aria-current] { font-weight: var(--egds-font-weight-semibold); background: var(--egds-color-surface-muted); }
+.egds-lang a:is(:hover, [aria-current]) .egds-lang__name { text-decoration: underline; text-underline-offset: 0.2em; }
+.egds-lang a[aria-current] .egds-lang__name { text-decoration: none; }
+.egds-lang__code { font-size: var(--egds-font-size-xs); font-weight: var(--egds-font-weight-semibold); letter-spacing: 0.06em; color: var(--egds-color-text-secondary); }
+.egds-lang__check { flex: none; color: var(--egds-color-action-primary); }
+@media (prefers-reduced-motion: reduce) { .egds-lang__trigger, .egds-lang__trigger::after { transition: none; } }
 
 /* public service banner: the tibeb edge is the only place the three flag colours meet */
 .egds-banner { font-family: var(--egds-font-family-base); background: var(--egds-color-surface-muted); color: var(--egds-color-text); font-size: var(--egds-font-size-sm); }
@@ -247,7 +290,7 @@
 
 /* one focus ring for links and toggles: no yellow fill, the same blue ring as the controls */
 :is(.egds-breadcrumbs, .egds-lang, .egds-error-summary, .egds-pagination, .egds-header, .egds-service-nav, .egds-sidenav, .egds-footer, .egds-tasks, .egds-phase, .egds-notification) a:is(:focus-visible, [data-state~='focus']),
-.egds-banner summary:is(:focus-visible, [data-state~='focus']), .egds-details summary:is(:focus-visible, [data-state~='focus']), .egds-back:is(:focus-visible, [data-state~='focus']),
+.egds-banner summary:is(:focus-visible, [data-state~='focus']), .egds-lang__trigger:is(:focus-visible, [data-state~='focus']), .egds-details summary:is(:focus-visible, [data-state~='focus']), .egds-back:is(:focus-visible, [data-state~='focus']),
 .egds-tabs__tab:is(:focus-visible, [data-state~='focus']), .egds-sidenav__toggle:is(:focus-visible, [data-state~='focus']), .egds-accordion button:is(:focus-visible, [data-state~='focus']),
 .egds-cal button:is(:focus-visible, [data-state~='focus']), .egds-table-wrap:focus-visible, .egds-error-summary:focus {
   outline: var(--egds-border-width-thick) solid var(--egds-color-focus-ring); outline-offset: 2px; background: none; color: inherit; box-shadow: none; border-radius: var(--egds-radius-sm);

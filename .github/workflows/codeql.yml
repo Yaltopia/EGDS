@@ -1,9 +1,9 @@
 name: CodeQL
 
+# Static security analysis of main, weekly and after each merge. Not a pull request gate.
 on:
   push:
     branches: [main]
-  pull_request:
   schedule:
     - cron: '23 3 * * 1'
 

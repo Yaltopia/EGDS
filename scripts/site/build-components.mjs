@@ -18,6 +18,9 @@ import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
 import { BUDGET, kb, makeWeigher, NETWORKS } from './weight.mjs';
+import { llmsFull, llmsIndex, rulesFile } from './llms.mjs';
+import { withLandingPictures } from './pages-landing.mjs';
+import { languageMap, robots, sitemap, withSeo } from './seo.mjs';
 import { DIR as WP_DIR, loadPapers, STATUSES } from './whitepapers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -197,8 +200,14 @@ function main(lang) {
   const stable = components.filter((c) => c.status === 'stable').length;
   const title = navLabel(lang);
   return `<main id="top" class="cx" data-cx-lang-default="${lang}">
+<div class="wrap cx-mbar" data-cx-mbar>
+<button class="cx-mbar__menu" type="button" aria-expanded="false" aria-controls="cx-side" data-cx-open><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="cx-mbar__t"><small>Browse components</small><b data-cx-current>Introduction</b></span><span class="cx-mbar__pos" data-cx-pos></span></button>
+<a class="cx-mbar__step" href="#top" data-cx-prev><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="egds-visually-hidden" data-cx-prev-l>Previous</span></a>
+<a class="cx-mbar__step" href="#top" data-cx-next><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="m8 4.5 5.5 5.5L8 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="egds-visually-hidden" data-cx-next-l>Next</span></a>
+</div>
 <div class="wrap cx__wrap">
-<aside class="cx__side" aria-label="Component list">
+<aside class="cx__side" id="cx-side" aria-label="Component list">
+<div class="cx__side-head"><p class="cx__side-title">Components</p><button class="cx__side-close" type="button" aria-label="Close component list" data-cx-close><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div class="cx__filter" role="search" aria-label="Components">
 <label class="egds-visually-hidden" for="cx-filter">Find a component</label>
 <svg class="cx__filter-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -508,6 +517,45 @@ function docLayout(html, lang) {
   return html.slice(0, end) + toc + html.slice(end);
 }
 
+// ---------------------------------------------------------------- the contributor wall on the home pages
+// From site/community.json (scripts/site/update-community.mjs): avatars are served from this site, never GitHub.
+const WALL_MIN = 12;
+function wall(lang, up) {
+  let people = [];
+  let stars = null;
+  try {
+    const data = JSON.parse(readFileSync(join(SITE, 'community.json'), 'utf8'));
+    people = data.people ?? [];
+    stars = data.stars ?? null;
+  } catch {
+    /* no file yet: the wall shows only the invitation */
+  }
+  const enLang = lang === 'en' || lang === 'aa' ? '' : ' lang="en"';
+  const contribute = `${up}${lang}/contribute/index.html`;
+  const total = people.reduce((sum, p) => sum + p.n, 0);
+  const face = (p, i) => {
+    const pic = p.avatar
+      ? `<img src="${up}${esc(p.avatar)}" alt="" width="96" height="96" loading="lazy" decoding="async">`
+      : `<span class="eg-wall__initial" aria-hidden="true">${esc(p.login[0].toUpperCase())}</span>`;
+    return `<li class="eg-wall__person" style="--i:${i}"><a href="https://github.com/${esc(p.login)}" rel="noopener">${pic}<span class="eg-wall__name">@${esc(p.login)}</span><span class="eg-wall__n">${p.n} ${p.n === 1 ? 'contribution' : 'contributions'}</span></a></li>`;
+  };
+  const invite = `<li class="eg-wall__person eg-wall__person--you" style="--i:${people.length}"><a href="${contribute}"><span class="eg-wall__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="eg-wall__name">You, next</span><span class="eg-wall__n">Contributor #${people.length + 1}</span></a></li>`;
+  const ghosts = Array.from({ length: Math.max(0, WALL_MIN - people.length - 1) }, (_, k) => `<li class="eg-wall__ghost" style="--i:${people.length + 1 + k}" aria-hidden="true"></li>`).join('');
+  return `<!--eg-wall--><section class="section eg-wall" id="contributors" aria-labelledby="contributors-h"${enLang}><div class="wrap">
+<div class="section-head section-head--split"><div><p class="t-label eg-wall__eyebrow">Contributor wall</p><h2 id="contributors-h">The people building EGDS</h2><p class="muted-lead">Every name here has changed EGDS in public: code, translations, reviews and accessibility fixes. Add yours.</p></div>
+<ul class="eg-wall__stats" role="list"><li><b>${people.length}</b> ${people.length === 1 ? 'contributor' : 'contributors'}</li><li><b>${total}</b> contributions</li>${typeof stars === 'number' ? `<li><b>${stars}</b> GitHub ${stars === 1 ? 'star' : 'stars'}</li>` : ''}</ul></div>
+<ul class="eg-wall__grid" role="list">${people.map(face).join('')}${invite}${ghosts}</ul>
+<p class="eg-wall__foot"><a class="btn btn--primary" href="${contribute}">Make your first contribution</a><a class="link" href="${REPO}/graphs/contributors" rel="noopener">See every contribution on GitHub</a></p>
+</div></section><!--/eg-wall-->`;
+}
+function withWall(html, lang, up) {
+  html = html.replace(/<!--eg-wall-->[\s\S]*?<!--\/eg-wall-->/, '');
+  const at = html.indexOf('<section class="section" id="contribute"');
+  if (at < 0) throw new Error(`no #contribute section on the ${lang} home page`);
+  const end = html.indexOf('</section>', at) + '</section>'.length;
+  return html.slice(0, end) + wall(lang, up) + html.slice(end);
+}
+
 /** Writes the shared nav and footer into a page (idempotent: run it on a page as often as you like). */
 function applyChrome(html, lang, { up, home = false, section = null }) {
   const start = html.indexOf('<header class="nav');
@@ -515,6 +563,7 @@ function applyChrome(html, lang, { up, home = false, section = null }) {
   if (start < 0) throw new Error(`no <header class="nav"> in a ${lang} page`);
   html = html.slice(0, start) + nav(lang, { up, home, current: CURRENT[section] ?? null }) + html.slice(end);
   if (home) {
+    html = withLandingPictures(withWall(html, lang, up), lang, up);
     const a = html.indexOf('<div class="closing__links">');
     if (a < 0) throw new Error(`no closing__links on the ${lang} home page`);
     html = html.replace(/<p class="close__word" aria-hidden="true">[\s\S]*?<\/p>/, '').replace('closing__cta close--word', 'closing__cta close--type');
@@ -564,6 +613,12 @@ for (const { code } of LANGS) {
   sub('design-guide', guidePage(code, shell(code, 'Design guide', 'Recommendations for designing Ethiopian public websites with EGDS: colour, type, layout, language, speed and trust.')));
 }
 
+// ---------------------------------------------------------------- files for AI coding assistants (llms.mjs)
+const en = strings('en');
+outputs.set('site/llms.txt', llmsIndex(components, groups));
+outputs.set('site/llms-full.txt', llmsFull(components, groups, (c) => ({ html: dedent(c.preview(en)), react: c.react ? dedent(c.react(en)) : '' })));
+outputs.set('site/egds-rules.md', rulesFile());
+
 // ---------------------------------------------------------------- site search index, one per language (site/search/<lang>.json)
 // Short keys keep it small: k kind, t title, c context, u URL from the site root, x extra words.
 const SKIP_SEARCH = ['attribution', 'privacy', 'terms'];
@@ -594,6 +649,11 @@ if (over.length) {
   console.error(`✖ Over the ${kb(BUDGET)} weight budget: ${over.map((c) => `${c.name} (${kb(weightOf(c).total)})`).join(', ')}`);
   process.exitCode = 1;
 }
+// ---------------------------------------------------------------- search engines: canonical, hreflang, social cards, sitemap (seo.mjs)
+const langMap = languageMap(outputs);
+for (const [rel, html] of outputs) if (rel.endsWith('.html')) outputs.set(rel, withSeo(rel, html, langMap));
+outputs.set('site/sitemap.xml', sitemap(langMap));
+outputs.set('site/robots.txt', robots());
 
 let stale = 0;
 for (const [rel, content] of outputs) {

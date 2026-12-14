@@ -1,0 +1,82 @@
+# Ethiopian Government Design System (EGDS)
+
+> Open-source design system for accessible, multilingual Ethiopian public digital services: design tokens, HTML and CSS components, React packages, and a usage policy for every component. Works in Amharic, Afaan Oromoo, Tigrinya, Somali, Afar and English, with the Ethiopian calendar.
+
+Read https://egds.yaltopia.com/llms-full.txt for the HTML and rules of every component in one file. Keep the rules in https://egds.yaltopia.com/egds-rules.md in the project (as AGENTS.md or CLAUDE.md) so they apply in every session.
+
+## Start
+- [Get started](https://egds.yaltopia.com/en/get-started/): set up EGDS in HTML, server templates or React, with a prompt for AI assistants
+- [Rules file for AI assistants](https://egds.yaltopia.com/egds-rules.md)
+- [Design guide](https://egds.yaltopia.com/en/design-guide/): colour, type, layout, language, speed and trust
+- [Theme generator](https://egds.yaltopia.com/en/themes/): an institution's colour as tokens that pass WCAG 2.2 AA
+
+## Files
+- [tokens.css](https://egds.yaltopia.com/vendor/egds/tokens.css): design tokens, load first
+- [styles.css](https://egds.yaltopia.com/vendor/egds/styles.css): stable components
+- [egds-drafts.css](https://egds.yaltopia.com/egds-drafts.css): draft components
+
+## Foundations
+- [Colour](https://egds.yaltopia.com/en/components/#c-colour) (stable): Semantic colour tokens from @egds/tokens. Every text and UI pairing is tested in CI against WCAG 2.2 AA.
+- [Typography](https://egds.yaltopia.com/en/components/#c-typography) (stable): An Ethiopic-first type stack and scale. Ge’ez script gets its own leading and is never faux-bolded or italicised.
+
+## Actions
+- [Button](https://egds.yaltopia.com/en/components/#c-button) (stable): Starts an action: submits a form, continues a journey, deletes something. Never used for navigation.
+- [Exit this page](https://egds.yaltopia.com/en/components/#c-exit-this-page) (draft): Lets someone leave a sensitive service quickly, to a neutral website, with one tap or three presses of Shift.
+
+## Navigation
+- [Skip link](https://egds.yaltopia.com/en/components/#c-skip-link) (stable): The first focusable element on every page. Lets keyboard users jump past the header to the content.
+- [Header](https://egds.yaltopia.com/en/components/#c-header) (draft): The top of every page: the institution’s name and logo, the language links and the name of the service.
+- [Service navigation](https://egds.yaltopia.com/en/components/#c-service-navigation) (draft): The main sections of one service, under the header: up to five links, the current one marked.
+- [Side navigation](https://egds.yaltopia.com/en/components/#c-side-navigation) (draft): A tree of nested pages beside the content: sections open and close, the page you are on is marked.
+- [Footer](https://egds.yaltopia.com/en/components/#c-footer) (draft): The bottom of every page: the required links (accessibility, privacy, contact, terms) and the licence line.
+- [Breadcrumbs](https://egds.yaltopia.com/en/components/#c-breadcrumbs) (draft): Shows where a page sits in the site, on sites with more than two levels.
+- [Back link](https://egds.yaltopia.com/en/components/#c-back-link) (draft): Takes people to the previous step of a form or journey. Placed above the page heading.
+- [Step indicator](https://egds.yaltopia.com/en/components/#c-step-indicator) (draft): Shows where people are in a form of up to six steps, and how many are left.
+- [Tabs](https://egds.yaltopia.com/en/components/#c-tabs) (draft): Switches between short, related panels of content on one page, such as requirements and fees of a service.
+- [Pagination](https://egds.yaltopia.com/en/components/#c-pagination) (draft): Moves between pages of search results or long lists.
+- [Language switcher](https://egds.yaltopia.com/en/components/#c-language-switcher) (draft): Lets people read the same page in another working language. Each language is named in its own script.
+
+## Feedback
+- [Alert](https://egds.yaltopia.com/en/components/#c-alert) (stable): A message box for information, success, warnings and errors. Tone is shown by text and border, not colour alone.
+- [Notification banner](https://egds.yaltopia.com/en/components/#c-notification-banner) (draft): Tells people about something that affects the whole service, or confirms that an action worked.
+- [Phase banner](https://egds.yaltopia.com/en/components/#c-phase-banner) (draft): Says a service is new and still being tested, and asks for feedback.
+- [Cookie banner](https://egds.yaltopia.com/en/components/#c-cookie-banner) (draft): Asks people to accept or reject cookies that are not essential, and confirms their choice.
+- [Toast](https://egds.yaltopia.com/en/components/#c-toast) (draft): A short message that confirms what someone just did, such as “Your draft is saved”, and goes away on its own. Never for errors.
+- [Error summary](https://egds.yaltopia.com/en/components/#c-error-summary) (draft): Lists every error in a form at the top of the page, each linking to its field.
+- [Error message](https://egds.yaltopia.com/en/components/#c-error-message) (draft): Tells people what went wrong with one answer and how to fix it, between the hint and the field.
+- [Confirmation panel](https://egds.yaltopia.com/en/components/#c-confirmation-panel) (draft): Tells people their application went through and gives them the reference number to keep.
+- [Warning text](https://egds.yaltopia.com/en/components/#c-warning-text) (draft): A short legal or safety warning people must read before they continue.
+- [Inset text](https://egds.yaltopia.com/en/components/#c-inset-text) (draft): Sets a short piece of content apart: a quote, an example or extra information.
+- [Page feedback](https://egds.yaltopia.com/en/components/#c-feedback) (draft): Asks “Is this page useful?” at the foot of a page, and links to a form to report a problem.
+- [Tag](https://egds.yaltopia.com/en/components/#c-tag) (draft): Shows the status of an application or item in a word: received, in review, approved.
+- [Public service banner](https://egds.yaltopia.com/en/components/#c-public-service-banner) (draft): Tells people how to recognise a genuine public-service website before they enter personal details.
+
+## Forms
+- [Text input](https://egds.yaltopia.com/en/components/#c-text-input) (draft): A single-line field with a visible label and optional hint. The base for every other field.
+- [Fieldset](https://egds.yaltopia.com/en/components/#c-fieldset) (draft): Groups related fields under one question, such as the parts of an address.
+- [Textarea and character count](https://egds.yaltopia.com/en/components/#c-textarea) (draft): A multi-line field for longer answers, with a live count when there is a limit.
+- [Password](https://egds.yaltopia.com/en/components/#c-password) (draft): A password field with a Show button, so people can check what they typed.
+- [One-time code](https://egds.yaltopia.com/en/components/#c-otp-input) (draft): Confirms a phone number or a sign-in with a 6-digit code sent by SMS, with a way to send a new one.
+- [Phone number](https://egds.yaltopia.com/en/components/#c-phone-number) (draft): An Ethiopian phone number field that opens the phone keypad and accepts any common format.
+- [Ethiopian date input](https://egds.yaltopia.com/en/components/#c-ethiopian-date-input) (draft): Day, month and year in the Ethiopian calendar, with the Gregorian equivalent shown as people type.
+- [Ethiopian date picker](https://egds.yaltopia.com/en/components/#c-date-picker) (draft): A calendar in the Ethiopian calendar, 13 months with Pagume, the Gregorian day small under each date, for choosing a near date.
+- [Fayda ID field](https://egds.yaltopia.com/en/components/#c-fayda-id) (draft): Collects a Fayda national ID number, grouped for reading and validated for length only.
+- [Sign in with Fayda](https://egds.yaltopia.com/en/components/#c-fayda-sign-in) (draft): Sends people to Fayda to prove who they are, says what the service will receive, and handles their return.
+- [Ethiopian name](https://egds.yaltopia.com/en/components/#c-ethiopian-name) (draft): Given name, father’s name and grandfather’s name, as most Ethiopian IDs record them.
+- [Ethiopian address](https://egds.yaltopia.com/en/components/#c-address) (draft): Region, city or zone, woreda and kebele. House numbers are optional; postcodes are not used.
+- [Amount in birr](https://egds.yaltopia.com/en/components/#c-money) (draft): An amount of money in birr, with the unit shown after the number.
+- [Radios](https://egds.yaltopia.com/en/components/#c-radios) (draft): Lets people choose exactly one option from a short list.
+- [Checkboxes](https://egds.yaltopia.com/en/components/#c-checkboxes) (draft): Lets people choose any number of options from a list, or answer one yes-or-no statement.
+- [Chips](https://egds.yaltopia.com/en/components/#c-chips) (draft): Small buttons that turn filters on and off, and removable chips that show what someone has chosen.
+- [Select](https://egds.yaltopia.com/en/components/#c-select) (draft): A drop-down list for choosing one option from a long list that people know, such as their region.
+- [File upload](https://egds.yaltopia.com/en/components/#c-file-upload) (draft): Lets people attach a document, with the accepted types and size limit stated up front.
+- [Search](https://egds.yaltopia.com/en/components/#c-search) (draft): Search with suggestions as people type, matched across Ethiopic spelling variants. A plain GET form without JavaScript.
+
+## Content
+- [Card](https://egds.yaltopia.com/en/components/#c-card) (draft): One service or page in a box people can tap: a title that links, a line about it, and what it takes. Cards sit in a group.
+- [Details](https://egds.yaltopia.com/en/components/#c-details) (draft): A short link that opens extra help, for the few people who need it.
+- [Accordion](https://egds.yaltopia.com/en/components/#c-accordion) (draft): Lets people show and hide sections of related content, one or all at once.
+- [Summary list](https://egds.yaltopia.com/en/components/#c-summary-list) (draft): Shows answers back as label and value pairs, with a Change link on each, before people submit.
+- [Task list](https://egds.yaltopia.com/en/components/#c-task-list) (draft): Shows the tasks of a long application, their status, and which one to do next.
+- [Location map](https://egds.yaltopia.com/en/components/#c-location-map) (draft): The address and opening hours of an office, with a map from Gebeta Maps that loads only when people ask for it.
+- [Table](https://egds.yaltopia.com/en/components/#c-table) (draft): Lays out data people compare across rows and columns, such as fees and processing times.
