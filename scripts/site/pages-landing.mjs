@@ -40,7 +40,7 @@ ${render('public-service-banner', lang, 'lph-psb')}
 <div class="lp-page__form">${render('step-indicator', lang, 'lph-steps')}${render('date-picker', lang, 'lph-dp')}<div class="lp-page__go">${primaryButton(lang)}</div></div>
 </div>
 </div>
-<div class="lp-float lp-float--lang" lang="${pl}"><span class="lp-float__k" lang="en">Language switcher</span>${render('language-switcher', lang, 'lph-lang')}</div>
+<div class="lp-float lp-float--lang" lang="${pl}"><span class="lp-float__k" lang="en">Language switcher</span>${render('language-switcher', lang, 'lph-lang').replace('<details class="egds-lang__menu"', '<details class="egds-lang__menu" open')}</div>
 <div class="lp-float lp-float--done" lang="${pl}">${render('confirmation-panel', lang, 'lph-done')}</div>
 <div class="lp-float lp-float--tags" lang="${pl}"><span class="lp-float__k" lang="en">Status tags</span>${render('tag', lang, 'lph-tag')}<span class="lp-aa" lang="en"><b>AA</b> 7.4 : 1 contrast</span></div>
 </div>

@@ -213,3 +213,6 @@ a.cx-port:hover { color: var(--ink); border-style: solid; }
 .cx-js .egds-accordion__all[hidden] { display: inline-flex; }
 .cx-credit { font-size: 14px; color: var(--muted); }
 .cx-port-note { font-size: 13px; color: var(--muted); }
+
+/* language switcher: in explorer previews the open list takes space, so the canvas does not clip it */
+.cx-canvas .egds-lang__list, .cx-state .egds-lang__list { position: static; margin-block-start: var(--egds-space-1); }
