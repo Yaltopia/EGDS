@@ -4,11 +4,11 @@
  * the same setup by hand: styles, language and fonts, components in HTML, server templates, React,
  * a theme and the checks. English for now; other languages show a note.
  */
-const SITE = 'https://egds.yaltopia.com';
+export const SITE = 'https://egds.yaltopia.com';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** The prompt people copy into Claude, ChatGPT, Copilot, Cursor or any other coding assistant. */
-export const AI_PROMPT = `You are helping me build an Ethiopian public-service website with the Ethiopian Government Design System (EGDS): ${SITE}. Follow these rules.
+/** The rules an assistant follows: in the prompt, in llms-full.txt and in the rules file (llms.mjs). */
+export const AI_RULES = `Build Ethiopian public-service websites with the Ethiopian Government Design System (EGDS): ${SITE}. Read ${SITE}/llms-full.txt for the HTML and usage rules of every component before writing any. Follow these rules.
 
 Setup
 1. Download these files into the project's static folder (for example public/css/egds/) and load them in this order in the base layout. Do not hotlink them.
@@ -28,7 +28,11 @@ Rules
 8. Meet WCAG 2.2 AA: a visible label on every field, errors linked with aria-describedby and listed in an error summary, targets at least 44px, the focus ring never removed, never colour alone.
 9. Write plain language in every language the service supports. Show dates in the Ethiopian calendar first, amounts in birr, phone numbers as +251.
 10. Do not use the national emblem, the flag or any agency logo, and do not present the site as an official government product unless the institution owns it.
-11. For the institution's colours, use the theme generator at ${SITE}/en/themes/ and override only the tokens it gives.
+11. For the institution's colours, use the theme generator at ${SITE}/en/themes/ and override only the tokens it gives.`;
+
+/** The prompt people copy into Claude, ChatGPT, Copilot, Cursor or any other coding assistant. */
+export const AI_PROMPT = `You are helping me build an Ethiopian public-service website. ${AI_RULES}
+12. Save these rules in the project as AGENTS.md (or CLAUDE.md for Claude Code) from ${SITE}/egds-rules.md, so they apply in later sessions.
 
 Start by asking me which pages the service needs and which languages it must support.`;
 
@@ -77,6 +81,13 @@ ${note}
 <button class="btn btn--primary su-copy" type="button" data-copy="su-prompt"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span>Copy prompt</span></button></div>
 <pre class="su-prompt" id="su-prompt" tabindex="0"><code>${esc(AI_PROMPT)}</code></pre>
 <p class="su-copied" role="status" data-copied></p>
+<div class="su-ai__more">
+<h3>Keep the rules in your project</h3>
+<p>Save the rules file in your project so every session follows EGDS without pasting the prompt again. Name it for your assistant: <code>AGENTS.md</code> for Codex, Copilot, Cursor, Gemini and most others, <code>CLAUDE.md</code> for Claude Code, <code>.github/copilot-instructions.md</code> or <code>.cursor/rules/egds.mdc</code>.</p>
+${code('sh', `curl -o AGENTS.md ${SITE}/egds-rules.md`)}
+<p class="su-files"><a href="../../egds-rules.md" download>egds-rules.md</a> <a href="../../llms.txt">llms.txt</a> <a href="../../llms-full.txt">llms-full.txt</a></p>
+<p>Assistants that read the web can also start from <a href="../../llms.txt">llms.txt</a>, an index of EGDS, or <a href="../../llms-full.txt">llms-full.txt</a>, every component's HTML and rules in one file.</p>
+</div>
 </section>
 <h2 class="su-manual">Set up by hand</h2>
 <ol class="su-steps" role="list">${steps}</ol>
