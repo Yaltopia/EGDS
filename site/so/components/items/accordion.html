@@ -1,0 +1,176 @@
+<section class="cx-item" id="c-accordion" aria-labelledby="c-accordion-h" data-cx-item="accordion">
+<p class="cx-item__crumb">Content</p>
+<div class="cx-item__head"><h2 id="c-accordion-h">Accordion</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people show and hide sections of related content, one or all at once.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Accordion views">
+<button type="button" role="tab" id="c-accordion-tab-preview" aria-controls="c-accordion-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-accordion-tab-html" aria-controls="c-accordion-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so" selected>Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-accordion-preview" aria-labelledby="c-accordion-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="so">
+<div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-accordion-html" aria-labelledby="c-accordion-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-accordion&quot; data-egds-accordion data-show=&quot;Show all sections&quot; data-hide=&quot;Hide all sections&quot;&gt;
+&lt;button class=&quot;egds-accordion__all&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; hidden&gt;Show all sections&lt;/button&gt;
+&lt;div class=&quot;egds-accordion__section&quot;&gt;&lt;h3 class=&quot;egds-accordion__heading&quot;&gt;&lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-ac-a0&quot;&gt;Who can apply&lt;/button&gt;&lt;/h3&gt;&lt;div class=&quot;egds-accordion__content&quot; id=&quot;cx-ac-a0&quot; data-closed&gt;&lt;p&gt;Any Ethiopian citizen or registered company with a valid TIN.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;egds-accordion__section&quot;&gt;&lt;h3 class=&quot;egds-accordion__heading&quot;&gt;&lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-ac-a1&quot;&gt;Documents you need&lt;/button&gt;&lt;/h3&gt;&lt;div class=&quot;egds-accordion__content&quot; id=&quot;cx-ac-a1&quot; data-closed&gt;&lt;p&gt;Your kebele ID or Fayda number, your TIN certificate and a lease agreement.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;egds-accordion__section&quot;&gt;&lt;h3 class=&quot;egds-accordion__heading&quot;&gt;&lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-ac-a2&quot;&gt;How long it takes&lt;/button&gt;&lt;/h3&gt;&lt;div class=&quot;egds-accordion__content&quot; id=&quot;cx-ac-a2&quot; data-closed&gt;&lt;p&gt;Most applications are decided in 5 working days.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-accordion" data-egds-accordion data-show="ሁሉንም ክፍሎች አሳይ" data-hide="ሁሉንም ክፍሎች ደብቅ">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>ሁሉንም ክፍሎች አሳይ</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">ማን ማመልከት ይችላል</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>ማንኛውም ኢትዮጵያዊ ዜጋ ወይም ትክክለኛ TIN ያለው የተመዘገበ ኩባንያ።</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">የሚያስፈልጉ ሰነዶች</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>የቀበሌ መታወቂያዎ ወይም የፋይዳ ቁጥርዎ፣ የTIN ሰርተፊኬትዎና የኪራይ ውል።</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">ምን ያህል ጊዜ ይወስዳል</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>አብዛኞቹ ማመልከቻዎች በ5 የሥራ ቀናት ውስጥ ይወሰናሉ።</p></div></div>
+</div></template>
+<template data-cx-tpl="om"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+<template data-cx-tpl="so"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+<template data-cx-tpl="ar"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+<template data-cx-tpl="en"><div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a0">Who can apply</button></h3><div class="egds-accordion__content" id="cx-ac-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a1">Documents you need</button></h3><div class="egds-accordion__content" id="cx-ac-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="cx-ac-a2">How long it takes</button></h3><div class="egds-accordion__content" id="cx-ac-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">One open</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="st-accordion-0-a0">Who can apply</button></h3><div class="egds-accordion__content" id="st-accordion-0-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="true" aria-controls="st-accordion-0-a1">Documents you need</button></h3><div class="egds-accordion__content" id="st-accordion-0-a1"><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="st-accordion-0-a2">How long it takes</button></h3><div class="egds-accordion__content" id="st-accordion-0-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Heading focus</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="false" hidden>Show all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="st-accordion-1-a0" data-state="focus">Who can apply</button></h3><div class="egds-accordion__content" id="st-accordion-1-a0" data-closed><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="st-accordion-1-a1">Documents you need</button></h3><div class="egds-accordion__content" id="st-accordion-1-a1" data-closed><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="false" aria-controls="st-accordion-1-a2">How long it takes</button></h3><div class="egds-accordion__content" id="st-accordion-1-a2" data-closed><p>Most applications are decided in 5 working days.</p></div></div>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">All open</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<div class="egds-accordion" data-egds-accordion data-show="Show all sections" data-hide="Hide all sections">
+<button class="egds-accordion__all" type="button" aria-expanded="true" hidden>Hide all sections</button>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="true" aria-controls="st-accordion-2-a0">Who can apply</button></h3><div class="egds-accordion__content" id="st-accordion-2-a0"><p>Any Ethiopian citizen or registered company with a valid TIN.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="true" aria-controls="st-accordion-2-a1">Documents you need</button></h3><div class="egds-accordion__content" id="st-accordion-2-a1"><p>Your kebele ID or Fayda number, your TIN certificate and a lease agreement.</p></div></div>
+<div class="egds-accordion__section"><h3 class="egds-accordion__heading"><button type="button" aria-expanded="true" aria-controls="st-accordion-2-a2">How long it takes</button></h3><div class="egds-accordion__content" id="st-accordion-2-a2"><p>Most applications are decided in 5 working days.</p></div></div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when people need only some sections of a long page, and the headings tell them which.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for content everyone needs. Show it.</li>
+<li>Do not use for a single section. Use details.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Each heading is a real heading with a button inside it. Content stays visible when scripts do not run.</li>
+<li>Offer “Show all sections”.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Buttons with <code>aria-expanded</code> and <code>aria-controls</code>. Browser find opens a closed section.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Headings that say what is inside, not “More information”.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-accordion-w">
+<h3 id="c-accordion-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.4 KB</b> gzipped (HTML 526 B, CSS 867 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">40 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">7 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Accordion">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Accordion%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-details" rel="prev">← Details</a><a href="#c-summary-list" rel="next">Summary list →</a></p>
+</div>
+</section>

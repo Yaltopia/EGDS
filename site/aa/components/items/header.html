@@ -1,0 +1,286 @@
+<section class="cx-item" id="c-header" aria-labelledby="c-header-h" data-cx-item="header">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-header-h">Header</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">The top of every page: the institution’s name and logo, the language links and the name of the service.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Header views">
+<button type="button" role="tab" id="c-header-tab-preview" aria-controls="c-header-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-header-tab-html" aria-controls="c-header-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa" selected>Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-header-preview" aria-labelledby="c-header-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-header-html" aria-labelledby="c-header-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;header class=&quot;egds-header&quot;&gt;
+  &lt;div class=&quot;egds-header__bar&quot;&gt;
+    &lt;a class=&quot;egds-header__logo&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;egds-header__mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;egds-header__name&quot;&gt;Example Institution&lt;/span&gt;&lt;/a&gt;
+    &lt;nav class=&quot;egds-header__lang&quot; aria-label=&quot;Language&quot;&gt;&lt;a href=&quot;#&quot; lang=&quot;am&quot; hreflang=&quot;am&quot; aria-current=&quot;true&quot;&gt;አማርኛ&lt;/a&gt;&lt;a href=&quot;#&quot; lang=&quot;om&quot; hreflang=&quot;om&quot;&gt;Afaan Oromoo&lt;/a&gt;&lt;a href=&quot;#&quot; lang=&quot;en&quot; hreflang=&quot;en&quot;&gt;English&lt;/a&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;egds-header__service&quot;&gt;
+    &lt;a class=&quot;egds-header__title&quot; href=&quot;#&quot;&gt;Apply for a business licence&lt;/a&gt;
+    
+    &lt;button class=&quot;egds-header__menu&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-hd-nav&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; width=&quot;20&quot; height=&quot;20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h14M3 10h14M3 14h14&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Menu&lt;/span&gt;&lt;/button&gt;
+    &lt;nav class=&quot;egds-header__nav&quot; id=&quot;cx-hd-nav&quot; aria-label=&quot;Menu&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#&quot; aria-current=&quot;page&quot;&gt;Apply&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Track an application&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Pay a fee&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Help&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">የምሳሌ ተቋም</span></a>
+    <nav class="egds-header__lang" aria-label="ቋንቋ"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">የንግድ ፈቃድ ማመልከቻ</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>ማውጫ</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="ማውጫ"><ul><li><a href="#" aria-current="page">ያመልክቱ</a></li><li><a href="#">ማመልከቻን ይከታተሉ</a></li><li><a href="#">ክፍያ ይፈጽሙ</a></li><li><a href="#">እገዛ</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="om"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="ti"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="so"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="aa"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="ar"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">مؤسسة نموذجية</span></a>
+    <nav class="egds-header__lang" aria-label="اللغة"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">التقديم على رخصة تجارية</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>القائمة</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="القائمة"><ul><li><a href="#" aria-current="page">تقديم</a></li><li><a href="#">متابعة طلب</a></li><li><a href="#">دفع رسوم</a></li><li><a href="#">مساعدة</a></li></ul></nav>
+  </div>
+</header></template>
+<template data-cx-tpl="en"><header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="cx-hd-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="cx-hd-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Menu open on a phone</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service is-open">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="true" aria-controls="st-header-0-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="st-header-0-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">With sign-in</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    <a class="egds-header__signin" href="#">Sign in</a>
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="st-header-1-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="st-header-1-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Section link hover</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service is-open">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="true" aria-controls="st-header-2-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="st-header-2-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#" data-state="hover">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Logo focus</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#" data-state="focus"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    <button class="egds-header__menu" type="button" aria-expanded="false" aria-controls="st-header-3-nav"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav class="egds-header__nav" id="st-header-3-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+  </div>
+</header>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Without sections</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<header class="egds-header">
+  <div class="egds-header__bar">
+    <a class="egds-header__logo" href="#"><span class="egds-header__mark" aria-hidden="true"></span><span class="egds-header__name">Example Institution</span></a>
+    <nav class="egds-header__lang" aria-label="Language"><a href="#" lang="am" hreflang="am" aria-current="true">አማርኛ</a><a href="#" lang="om" hreflang="om">Afaan Oromoo</a><a href="#" lang="en" hreflang="en">English</a></nav>
+  </div>
+  <div class="egds-header__service">
+    <a class="egds-header__title" href="#">Apply for a business licence</a>
+    
+    
+  </div>
+</header>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on every page of a public website or service.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use the national emblem or flag unless your institution is allowed to by law.</li>
+<li>Do not put a search box, a sign-in and a menu all in the header of a one-page form.</li>
+<li>Do not hide the language links behind the menu button.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>The institution’s name links to its home page; the service name links to the start of the service.</li>
+<li>Language links come first after the name, so a reader finds them before reading anything.</li>
+<li>Four or five section links at most. On screens narrower than 48rem they fold behind the menu button; wider, they show in a row.</li>
+<li>Sign-in goes last. With Fayda, the link starts the Fayda sign-in pattern.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Inside <code>&lt;header&gt;</code>, after the skip link. The language links and the sections are separate <code>&lt;nav&gt;</code>s, each with its own label.</li>
+<li>The menu button is a <code>&lt;button&gt;</code> with <code>aria-expanded</code> and <code>aria-controls</code>; it keeps its visible word next to the icon.</li>
+<li>The current section has <code>aria-current=&quot;page&quot;</code> and a bar under it, not only a colour.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Write the institution’s name in full in the page language. The service name says what people can do: “Apply for a business licence”.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-header-w">
+<h3 id="c-header-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.9 KB</b> gzipped (HTML 642 B, CSS 1.3 KB, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">55 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">10 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:4%"></i></span><span class="cx-weight__ms">2 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Header">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Header%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-skip-link" rel="prev">← Skip link</a><a href="#c-service-navigation" rel="next">Service navigation →</a></p>
+</div>
+</section>

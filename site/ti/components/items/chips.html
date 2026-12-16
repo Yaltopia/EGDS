@@ -1,0 +1,278 @@
+<section class="cx-item" id="c-chips" aria-labelledby="c-chips-h" data-cx-item="chips">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-chips-h">Chips</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Small buttons that turn filters on and off, and removable chips that show what someone has chosen.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Chips views">
+<button type="button" role="tab" id="c-chips-tab-preview" aria-controls="c-chips-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-chips-tab-html" aria-controls="c-chips-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-chips-preview" aria-labelledby="c-chips-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-chips-html" aria-labelledby="c-chips-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-stack&quot;&gt;&lt;div class=&quot;egds-chips&quot; role=&quot;group&quot; aria-label=&quot;Filter services&quot;&gt;
+  &lt;button class=&quot;egds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;&lt;svg class=&quot;egds-chip__check&quot; viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Online&lt;/button&gt;
+  &lt;button class=&quot;egds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg class=&quot;egds-chip__check&quot; viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;In person&lt;/button&gt;
+  &lt;button class=&quot;egds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;&lt;svg class=&quot;egds-chip__check&quot; viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Free&lt;/button&gt;
+  &lt;button class=&quot;egds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;svg class=&quot;egds-chip__check&quot; viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Takes under a day&lt;/button&gt;
+&lt;/div&gt;&lt;div class=&quot;egds-chips-field&quot;&gt;
+  &lt;p class=&quot;egds-chips__label&quot; id=&quot;cx-chr&quot;&gt;Chosen regions&lt;/p&gt;
+  &lt;ul class=&quot;egds-chips&quot; aria-labelledby=&quot;cx-chr&quot;&gt;
+    &lt;li class=&quot;egds-chip egds-chip--input&quot;&gt;Addis Ababa&lt;button class=&quot;egds-chip__remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Addis Ababa&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; height=&quot;14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m4.5 4.5 7 7m0-7-7 7&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li class=&quot;egds-chip egds-chip--input&quot;&gt;Amhara&lt;button class=&quot;egds-chip__remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Amhara&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; height=&quot;14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m4.5 4.5 7 7m0-7-7 7&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li class=&quot;egds-chip egds-chip--input&quot;&gt;Oromia&lt;button class=&quot;egds-chip__remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Oromia&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; height=&quot;14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;m4.5 4.5 7 7m0-7-7 7&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button class=&quot;egds-button egds-button--link egds-chips__clear&quot; type=&quot;button&quot;&gt;Clear filters&lt;/button&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="አገልግሎቶችን ያጣሩ">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>በመስመር ላይ</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>በአካል</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ነጻ</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ከአንድ ቀን በታች</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">የተመረጡ ክልሎች</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">አዲስ አበባ<button class="egds-chip__remove" type="button" aria-label="አዲስ አበባን ያስወግዱ"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">አማራ<button class="egds-chip__remove" type="button" aria-label="አማራን ያስወግዱ"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">ኦሮሚያ<button class="egds-chip__remove" type="button" aria-label="ኦሮሚያን ያስወግዱ"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">ማጣሪያዎችን አጽዳ</button>
+</div></div></template>
+<template data-cx-tpl="om"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div></template>
+<template data-cx-tpl="ti"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div></template>
+<template data-cx-tpl="so"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div></template>
+<template data-cx-tpl="aa"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div></template>
+<template data-cx-tpl="ar"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="تصفية الخدمات">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>عبر الإنترنت</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>حضوريًا</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>مجانًا</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>أقل من يوم</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">المناطق المختارة</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">أديس أبابا<button class="egds-chip__remove" type="button" aria-label="إزالة أديس أبابا"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">أمهرة<button class="egds-chip__remove" type="button" aria-label="إزالة أمهرة"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">أوروميا<button class="egds-chip__remove" type="button" aria-label="إزالة أوروميا"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">مسح عوامل التصفية</button>
+</div></div></template>
+<template data-cx-tpl="en"><div class="cx-stack"><div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div><div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div></div></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Selected</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Hover</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false" data-state="hover"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="true"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false" data-state="focus"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Disabled</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<div class="egds-chips" role="group" aria-label="Filter services">
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Online</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>In person</button>
+  <button class="egds-chip" type="button" aria-pressed="false"><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</button>
+  <button class="egds-chip" type="button" aria-pressed="false" disabled><svg class="egds-chip__check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takes under a day</button>
+</div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Removable, remove focus</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<div class="egds-chips-field">
+  <p class="egds-chips__label" id="cx-chr">Chosen regions</p>
+  <ul class="egds-chips" aria-labelledby="cx-chr">
+    <li class="egds-chip egds-chip--input">Addis Ababa<button class="egds-chip__remove" type="button" aria-label="Remove Addis Ababa" data-state="focus"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Amhara<button class="egds-chip__remove" type="button" aria-label="Remove Amhara"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+    <li class="egds-chip egds-chip--input">Oromia<button class="egds-chip__remove" type="button" aria-label="Remove Oromia"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>
+  </ul>
+  <button class="egds-button egds-button--link egds-chips__clear" type="button">Clear filters</button>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use filter chips above a list of results to narrow it: online, free, near me.</li>
+<li>Use removable chips to show choices made elsewhere, such as regions picked in a select.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use chips for a status: use a tag.</li>
+<li>Do not use chips for the questions of a form: use checkboxes or radios, which people know and which send with the form.</li>
+<li>Do not use more than about 8 filter chips in a row.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>A filter chip is a <code>&lt;button aria-pressed&gt;</code>; pressed shows a tick and a filled style, not colour alone.</li>
+<li>Filters apply at once and the result count updates in a status message.</li>
+<li>A removable chip has a remove button labelled with the chip’s name; after removing, focus moves to the next chip, or to the field if none is left.</li>
+<li>Offer “Clear filters” when two or more are on.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Group filter chips with <code>role=&quot;group&quot;</code> and a label. Each chip is at least 44px tall.</li>
+<li>Chips wrap onto new lines; they never scroll sideways out of sight.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>One to three words each, in the page language.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-chips-w">
+<h3 id="c-chips-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.6 KB</b> gzipped (HTML 613 B, CSS 1.0 KB, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">47 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:17%"></i></span><span class="cx-weight__ms">8 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:2%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Chips">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Chips%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-checkboxes" rel="prev">← Checkboxes</a><a href="#c-select" rel="next">Select →</a></p>
+</div>
+</section>

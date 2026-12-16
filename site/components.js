@@ -6,7 +6,7 @@ import { enhanceSearch, highlight, score, terms } from './egds-search-core.js';
 const root = document.documentElement;
 root.classList.add('cx-js');
 
-const items = [...document.querySelectorAll('[data-cx-item]')];
+let items = [...document.querySelectorAll('[data-cx-item]')];
 const links = [...document.querySelectorAll('[data-cx-link]')];
 const LANG_KEY = 'egds-preview-lang';
 
@@ -108,6 +108,10 @@ narrow.addEventListener('change', (e) => {
 const fromHash = () => location.hash.replace(/^#c-/, '');
 window.addEventListener('hashchange', () => {
   if (location.hash.startsWith('#c-')) show(fromHash(), { focus: true });
+});
+window.addEventListener('cx:item-loaded', () => {
+  items = [...document.querySelectorAll('[data-cx-item]')];
+  show(fromHash(), { focus: true });
 });
 show(fromHash());
 

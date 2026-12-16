@@ -41,6 +41,6 @@ Older browsers, proxy browsers such as Opera Mini, and feature phones are not fu
 | Web fonts needed to render content          | **0**               | In review                               |
 | Requests to other sites made by a component | **0**               | In review (Rule 5.6)                    |
 
-The 200 KB page budget covers HTML, CSS, JavaScript, fonts and images. The EGDS packages take only a small part of it, so services keep room for their own content.
+The 200 KB page budget covers HTML, CSS, JavaScript, fonts and images. The EGDS packages take only a small part of it, so services keep room for their own content. The generated site enforces this with `pnpm site:check`, using gzip level 9 and a separate 8 KB-per-language budget for search indexes, which are fetched only when search opens. See [site performance measurements](performance.md) for the complete route table and WebPageTest procedure.
 
 Raising a package budget needs maintainer approval in the pull request. Say what the extra size buys and why it can't be avoided.

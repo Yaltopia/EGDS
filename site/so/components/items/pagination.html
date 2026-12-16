@@ -1,0 +1,245 @@
+<section class="cx-item" id="c-pagination" aria-labelledby="c-pagination-h" data-cx-item="pagination">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-pagination-h">Pagination</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Moves between pages of search results or long lists.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Pagination views">
+<button type="button" role="tab" id="c-pagination-tab-preview" aria-controls="c-pagination-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-pagination-tab-html" aria-controls="c-pagination-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so" selected>Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-pagination-preview" aria-labelledby="c-pagination-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="so">
+<nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-pagination-html" aria-labelledby="c-pagination-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-pagination&quot; aria-label=&quot;Pages&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; rel=&quot;prev&quot;&gt;← Previous&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Page &lt;/span&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Page &lt;/span&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Page &lt;/span&gt;3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Page &lt;/span&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;egds-pagination__gap&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Page &lt;/span&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot; rel=&quot;next&quot;&gt;Next →&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-pagination" aria-label="ገጾች">
+  <ul>
+    <li><a href="#" rel="prev">← ቀዳሚ</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">ገጽ </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">ገጽ </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">ገጽ </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">ገጽ </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">ገጽ </span>12</a></li>
+    <li><a href="#" rel="next">ቀጣይ →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="om"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="ti"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="so"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="aa"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="ar"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+<template data-cx-tpl="en"><nav class="egds-pagination" aria-label="Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">First page</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<nav class="egds-pagination" aria-label="First page, Pages">
+  <ul>
+    
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>1</span></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Last page</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<nav class="egds-pagination" aria-label="Last page, Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>11</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>12</span></li>
+    
+  </ul>
+</nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Hover</p>
+<div class="cx-canvas cx-state__canvas" lang="so">
+<nav class="egds-pagination" aria-label="Hover, Pages">
+  <ul>
+    <li><a href="#" rel="prev">← Previous</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>1</a></li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>2</a></li>
+    <li><span aria-current="page"><span class="egds-visually-hidden">Page </span>3</span></li>
+    <li><a href="#" data-state="hover"><span class="egds-visually-hidden">Page </span>4</a></li>
+    <li class="egds-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#"><span class="egds-visually-hidden">Page </span>12</a></li>
+    <li><a href="#" rel="next">Next →</a></li>
+  </ul>
+</nav>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for search results and lists of more than about 20 items.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for content people read in order. Make it one page.</li>
+<li>Do not use infinite scroll for public-service content.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Show the first, last, current and neighbouring pages; replace gaps with an ellipsis.</li>
+<li>Keep the page number in the URL (<code>?page=3</code>) so it can be shared.</li>
+<li>Hide Previous on the first page and Next on the last.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Wrap in <code>&lt;nav&gt;</code> with a label; mark the current page with <code>aria-current=&quot;page&quot;</code>. Every target is 44px.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Numbers use the digits the page uses elsewhere.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-pagination-w">
+<h3 id="c-pagination-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.1 KB</b> gzipped (HTML 310 B, CSS 800 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">32 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:19%"></i></span><span class="cx-weight__ms">6 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Pagination">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Pagination%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-tabs" rel="prev">← Tabs</a><a href="#c-language-switcher" rel="next">Language switcher →</a></p>
+</div>
+</section>

@@ -1,0 +1,178 @@
+<section class="cx-item" id="c-side-navigation" aria-labelledby="c-side-navigation-h" data-cx-item="side-navigation">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-side-navigation-h">Side navigation</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">A tree of nested pages beside the content: sections open and close, the page you are on is marked.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Side navigation views">
+<button type="button" role="tab" id="c-side-navigation-tab-preview" aria-controls="c-side-navigation-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-side-navigation-tab-html" aria-controls="c-side-navigation-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-side-navigation-preview" aria-labelledby="c-side-navigation-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-side-navigation-html" aria-labelledby="c-side-navigation-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-sidenav&quot; aria-label=&quot;Business licences&quot;&gt;&lt;p class=&quot;egds-sidenav__title&quot;&gt;Business licences&lt;/p&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Overview&lt;/a&gt;&lt;/li&gt;
+&lt;li class=&quot;egds-sidenav__branch&quot;&gt;&lt;div class=&quot;egds-sidenav__row&quot;&gt;&lt;a href=&quot;#&quot;&gt;New licence&lt;/a&gt;&lt;button class=&quot;egds-sidenav__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;cx-sn-b0&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Show pages in New licence&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;ul id=&quot;cx-sn-b0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Who can apply&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;egds-sidenav__branch&quot;&gt;&lt;div class=&quot;egds-sidenav__row&quot;&gt;&lt;a href=&quot;#&quot;&gt;Documents you need&lt;/a&gt;&lt;button class=&quot;egds-sidenav__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-sn-b1&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Show pages in Documents you need&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;ul id=&quot;cx-sn-b1&quot; hidden&gt;&lt;li&gt;&lt;a href=&quot;#&quot; aria-current=&quot;page&quot;&gt;Documents you need&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Trade names&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li class=&quot;egds-sidenav__branch&quot;&gt;&lt;div class=&quot;egds-sidenav__row&quot;&gt;&lt;a href=&quot;#&quot;&gt;Renew a licence&lt;/a&gt;&lt;button class=&quot;egds-sidenav__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cx-sn-b2&quot;&gt;&lt;span class=&quot;egds-visually-hidden&quot;&gt;Show pages in Renew a licence&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;ul id=&quot;cx-sn-b2&quot; hidden&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Renew online&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Renew at an office&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Close a business&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-sidenav" aria-label="የንግድ ፈቃዶች"><p class="egds-sidenav__title">የንግድ ፈቃዶች</p><ul>
+<li><a href="#">አጠቃላይ</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">አዲስ ፈቃድ</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">የአዲስ ፈቃድ ገጾችን አሳይ</span></button></div><ul id="cx-sn-b0"><li><a href="#">ማን ማመልከት ይችላል</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">የሚያስፈልጉ ሰነዶች</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">የየሚያስፈልጉ ሰነዶች ገጾችን አሳይ</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">የሚያስፈልጉ ሰነዶች</a></li><li><a href="#">የንግድ ስሞች</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">ፈቃድ ማደስ</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">የፈቃድ ማደስ ገጾችን አሳይ</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">በመስመር ላይ ማደስ</a></li><li><a href="#">በቢሮ ማደስ</a></li></ul></li>
+<li><a href="#">ንግድ መዝጋት</a></li>
+</ul></nav></template>
+<template data-cx-tpl="om"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+<template data-cx-tpl="ti"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+<template data-cx-tpl="so"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+<template data-cx-tpl="aa"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+<template data-cx-tpl="ar"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+<template data-cx-tpl="en"><nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="cx-sn-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="cx-sn-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="cx-sn-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="cx-sn-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="cx-sn-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">All open</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="st-side-navigation-0-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="st-side-navigation-0-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="st-side-navigation-0-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="st-side-navigation-0-b1"><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="st-side-navigation-0-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="st-side-navigation-0-b2"><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">All closed</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#" aria-current="page">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="st-side-navigation-1-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="st-side-navigation-1-b0" hidden><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="st-side-navigation-1-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="st-side-navigation-1-b1" hidden><li><a href="#">Documents you need</a></li><li><a href="#">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="st-side-navigation-1-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="st-side-navigation-1-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Link focus</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<nav class="egds-sidenav" aria-label="Business licences"><p class="egds-sidenav__title">Business licences</p><ul>
+<li><a href="#">Overview</a></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">New licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="true" aria-controls="st-side-navigation-2-b0"><span class="egds-visually-hidden">Show pages in New licence</span></button></div><ul id="st-side-navigation-2-b0"><li><a href="#">Who can apply</a></li><li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Documents you need</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="st-side-navigation-2-b1"><span class="egds-visually-hidden">Show pages in Documents you need</span></button></div><ul id="st-side-navigation-2-b1" hidden><li><a href="#" aria-current="page">Documents you need</a></li><li><a href="#" data-state="focus">Trade names</a></li></ul></li></ul></li>
+<li class="egds-sidenav__branch"><div class="egds-sidenav__row"><a href="#">Renew a licence</a><button class="egds-sidenav__toggle" type="button" aria-expanded="false" aria-controls="st-side-navigation-2-b2"><span class="egds-visually-hidden">Show pages in Renew a licence</span></button></div><ul id="st-side-navigation-2-b2" hidden><li><a href="#">Renew online</a></li><li><a href="#">Renew at an office</a></li></ul></li>
+<li><a href="#">Close a business</a></li>
+</ul></nav>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for guidance with many pages in levels: a section, its pages, their sub-pages.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not go deeper than three levels. Split the content instead.</li>
+<li>Do not use in a step-by-step form.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Open the branch that holds the current page when the page loads. Keep the others closed.</li>
+<li>A section has its own page and a separate button that opens its children, so both work.</li>
+<li>On a phone, put it after the content, not before.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Nested lists in a <code>&lt;nav&gt;</code> with a label. Each toggle is a <code>&lt;button&gt;</code> with <code>aria-expanded</code> and <code>aria-controls</code>, and a hidden name: “Show pages in …”.</li>
+<li>The current page has <code>aria-current=&quot;page&quot;</code> and a bar, not only a colour.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Use the page titles as they are, so people recognise them.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-side-navigation-w">
+<h3 id="c-side-navigation-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.5 KB</b> gzipped (HTML 516 B, CSS 1.0 KB, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">44 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">8 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:2%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Side%20navigation">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Side%20navigation%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-service-navigation" rel="prev">← Service navigation</a><a href="#c-footer" rel="next">Footer →</a></p>
+</div>
+</section>

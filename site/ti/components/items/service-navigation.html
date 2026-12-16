@@ -1,0 +1,109 @@
+<section class="cx-item" id="c-service-navigation" aria-labelledby="c-service-navigation-h" data-cx-item="service-navigation">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-service-navigation-h">Service navigation</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">The main sections of one service, under the header: up to five links, the current one marked.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Service navigation views">
+<button type="button" role="tab" id="c-service-navigation-tab-preview" aria-controls="c-service-navigation-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-service-navigation-tab-html" aria-controls="c-service-navigation-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-service-navigation-preview" aria-labelledby="c-service-navigation-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-service-navigation-html" aria-labelledby="c-service-navigation-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-service-nav&quot; aria-label=&quot;Menu&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#&quot; aria-current=&quot;page&quot;&gt;Apply&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Track an application&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Pay a fee&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Help&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-service-nav" aria-label="ማውጫ"><ul><li><a href="#" aria-current="page">ያመልክቱ</a></li><li><a href="#">ማመልከቻን ይከታተሉ</a></li><li><a href="#">ክፍያ ይፈጽሙ</a></li><li><a href="#">እገዛ</a></li></ul></nav></template>
+<template data-cx-tpl="om"><nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav></template>
+<template data-cx-tpl="ti"><nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav></template>
+<template data-cx-tpl="so"><nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav></template>
+<template data-cx-tpl="aa"><nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav></template>
+<template data-cx-tpl="ar"><nav class="egds-service-nav" aria-label="القائمة"><ul><li><a href="#" aria-current="page">تقديم</a></li><li><a href="#">متابعة طلب</a></li><li><a href="#">دفع رسوم</a></li><li><a href="#">مساعدة</a></li></ul></nav></template>
+<template data-cx-tpl="en"><nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Hover</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#" data-state="hover">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<nav class="egds-service-nav" aria-label="Menu"><ul><li><a href="#" aria-current="page">Apply</a></li><li><a href="#" data-state="focus">Track an application</a></li><li><a href="#">Pay a fee</a></li><li><a href="#">Help</a></li></ul></nav>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when a service has a few sections people move between: apply, track, pay.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use on a single form. People should go through it step by step.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Five links at most. Mark the current section with <code>aria-current=&quot;page&quot;</code>.</li>
+<li>On a phone the links wrap onto two lines; they never hide behind a menu button.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>A <code>&lt;nav&gt;</code> with a label, a list of links. The current section is marked by more than colour: a thick bar under it.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>One or two words each, verbs first: Apply, Track, Pay.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-service-navigation-w">
+<h3 id="c-service-navigation-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>768 B</b> gzipped (HTML 176 B, CSS 592 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">22 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">4 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:5%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Service%20navigation">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Service%20navigation%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-header" rel="prev">← Header</a><a href="#c-side-navigation" rel="next">Side navigation →</a></p>
+</div>
+</section>

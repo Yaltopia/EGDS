@@ -18,6 +18,7 @@ import { directory, footer, nav, plain } from './chrome.mjs';
 import { guidePage, themePage } from './pages-theme.mjs';
 import { setupPage } from './pages-setup.mjs';
 import { BUDGET, kb, makeWeigher, NETWORKS } from './weight.mjs';
+import { checkPageBudgets } from './page-budget.mjs';
 import { llmsFull, llmsIndex, rulesFile } from './llms.mjs';
 import { withLandingPictures } from './pages-landing.mjs';
 import { languageMap, robots, sitemap, withSeo } from './seo.mjs';
@@ -196,6 +197,12 @@ const ALIASES = {
 };
 export const aliasesOf = (id) => ALIASES[id] ?? '';
 
+function placeholderItem(c, lang) {
+  return `<section class="cx-item" id="c-${c.id}" aria-labelledby="c-${c.id}-h" data-cx-item="${c.id}" data-cx-src="items/${c.id}.html">
+<div class="cx-item__head"><h2 id="c-${c.id}-h"${lang === 'en' ? '' : ` lang="${lang === 'aa' ? 'en' : lang}"`}>${c.name}</h2></div>
+</section>`;
+}
+
 function main(lang) {
   const stable = components.filter((c) => c.status === 'stable').length;
   const title = navLabel(lang);
@@ -244,7 +251,7 @@ ${components
 <p class="cx__notice">Sample text in ${REVIEW.map((c) => PREVIEW_LANGS.find((l) => l.code === c).name).join(', ')} awaits review by native-speaker language reviewers. Qafaraf shows English until a translator joins. Arabic previews are right to left; text not yet translated shows in English. <a href="${REPO}/issues/new?template=translation.yml">Suggest a better translation</a></p>
 </header>
 ${guides().map((g) => guideItem(g, lang)).join('\n')}
-${components.map((c, i) => item(c, lang, i)).join('\n')}
+${components.map((c) => placeholderItem(c, lang)).join('\n')}
 </div>
 </div>
 </main>`;
@@ -278,8 +285,15 @@ ${editBar(g.file)}
 // ---------------------------------------------------------------- page shell from the language's doc page
 function page(lang) {
   const tpl = readFileSync(join(SITE, lang, 'attribution', 'index.html'), 'utf8');
-  const head = tpl.slice(0, tpl.indexOf('<main'));
-  const tail = tpl.slice(tpl.indexOf('</main>') + '</main>'.length);
+  const head = tpl
+    .slice(0, tpl.indexOf('<main'))
+    .replace('<script src="../../assets/backgrounds/backgrounds.js"></script>', '')
+    .replace(/<link rel="(?:preload|modulepreload)" href="\.\.\/\.\.\/assets\/[^"]+"[^>]*\/>/g, '')
+    .replace(/<link rel="stylesheet" href="\.\.\/\.\.\/assets\/[^"]+"\/>/g, '');
+  const tail = tpl
+    .slice(tpl.indexOf('</main>') + '</main>'.length)
+    .replace('<script type="module" src="../../egds-community.js"></script>', '')
+    .replace(/<script[^>]+src="\.\.\/\.\.\/(?:assets|egds-community\.js)[^"]+"[^>]*><\/script>/g, '');
   const label = navLabel(lang);
   return (
     head
@@ -290,10 +304,10 @@ function page(lang) {
       )
       .replace(
         '<link rel="stylesheet" href="../../egds.css"/>',
-        '<link rel="stylesheet" href="../../egds.css"/><link rel="stylesheet" href="../../vendor/egds/tokens.css"/><link rel="stylesheet" href="../../vendor/egds/styles.css"/><link rel="stylesheet" href="../../egds-drafts.css"/><link rel="stylesheet" href="../../components.css"/>',
+        '<link rel="stylesheet" href="../../egds.css"/><link rel="stylesheet" href="../../vendor/egds/tokens.css"/><link rel="stylesheet" href="../../vendor/egds/styles.css"/><link rel="stylesheet" href="../../components.css"/>',
       ) +
     main(lang) +
-    tail.replace('</body>', '<script type="module" src="../../components.js"></script></body>')
+    tail.replace('</body>', '<script type="module" src="../../components-loader.js"></script></body>')
   );
 }
 
@@ -601,6 +615,7 @@ outputs.set('site/vendor/egds/styles.css', header + reactStyles());
 for (const { code } of LANGS) {
   const sub = (section, html) => outputs.set(`site/${code}/${section}/index.html`, applyChrome(html, code, { up: '../../', section }));
   sub('components', page(code));
+  components.forEach((c, i) => outputs.set(`site/${code}/components/items/${c.id}.html`, item(c, code, i)));
   for (const d of DOCS) sub(d.page, docPage(code, d));
   sub('contribute', contributePage(code));
   const egdsCss = ['vendor/egds/tokens.css', 'vendor/egds/styles.css', 'egds-drafts.css', 'components.css'].map((f) => `<link rel="stylesheet" href="../../${f}"/>`).join('\n');
@@ -657,6 +672,9 @@ outputs.set('site/robots.txt', robots());
 
 let stale = 0;
 for (const [rel, content] of outputs) {
+  outputs.set(rel, content.replace(/<link rel="preload" href="[^"]*fonts\/[^"]+"[^>]*\/>/g, ''));
+}
+for (const [rel, content] of outputs) {
   const file = join(ROOT, rel);
   const current = existsSync(file) ? readFileSync(file, 'utf8') : null;
   if (current === content) continue;
@@ -676,3 +694,4 @@ if (CHECK && stale) {
 console.log(`✔ Component explorer: ${components.length} components × ${LANGS.length} languages${CHECK ? ' up to date' : ''}.`);
 const heaviest = [...components].sort((a, b) => weightOf(b).total - weightOf(a).total)[0];
 console.log(`✔ Every component within ${kb(BUDGET)} gzipped; heaviest: ${heaviest.name}, ${kb(weightOf(heaviest).total)}.`);
+if (!checkPageBudgets(ROOT)) process.exitCode = 1;

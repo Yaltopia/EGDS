@@ -1,0 +1,215 @@
+<section class="cx-item" id="c-otp-input" aria-labelledby="c-otp-input-h" data-cx-item="otp-input">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-otp-input-h">One-time code</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Confirms a phone number or a sign-in with a 6-digit code sent by SMS, with a way to send a new one.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="One-time code views">
+<button type="button" role="tab" id="c-otp-input-tab-preview" aria-controls="c-otp-input-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-otp-input-tab-html" aria-controls="c-otp-input-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om" selected>Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-otp-input-preview" aria-labelledby="c-otp-input-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="om">
+<form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-otp-input-html" aria-labelledby="c-otp-input-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;form class=&quot;egds-otp&quot; data-egds-otp novalidate&gt;
+
+&lt;div class=&quot;egds-field&quot;&gt;&lt;label class=&quot;egds-label&quot; for=&quot;cx-otp-code&quot;&gt;Enter the 6-digit code&lt;/label&gt;&lt;p class=&quot;egds-hint&quot; id=&quot;cx-otp-code-hint&quot;&gt;We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.&lt;/p&gt;
+&lt;input class=&quot;egds-input egds-otp__input&quot; id=&quot;cx-otp-code&quot; name=&quot;code&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; pattern=&quot;[0-9]{6}&quot; maxlength=&quot;6&quot; spellcheck=&quot;false&quot; aria-describedby=&quot;cx-otp-code-hint&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;egds-button-group&quot;&gt;&lt;button class=&quot;egds-button egds-button--primary&quot; type=&quot;submit&quot;&gt;Confirm&lt;/button&gt;&lt;button class=&quot;egds-button egds-button--secondary&quot; type=&quot;button&quot; data-otp-resend data-wait=&quot;30&quot; aria-disabled=&quot;true&quot;&gt;Send a new code&lt;/button&gt;&lt;/div&gt;
+&lt;p class=&quot;egds-hint egds-otp__wait&quot; data-otp-wait aria-live=&quot;polite&quot;&gt;You can ask for a new code in 30 seconds&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;#&quot;&gt;Change the phone number&lt;/a&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">ባለ 6 አሃዝ ኮዱን ያስገቡ</label><p class="egds-hint" id="cx-otp-code-hint">ኮድ በኤስኤምኤስ ወደ +251 9•• ••• 78 ልከናል። በ10 ደቂቃ ውስጥ ጊዜው ያልፋል።</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">አረጋግጥ</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">አዲስ ኮድ ላክ</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">በ30 ሰከንድ ውስጥ አዲስ ኮድ መጠየቅ ይችላሉ</p>
+<p><a href="#">ስልክ ቁጥሩን ቀይር</a></p>
+</form></template>
+<template data-cx-tpl="om"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+<template data-cx-tpl="ti"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+<template data-cx-tpl="so"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+<template data-cx-tpl="aa"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+<template data-cx-tpl="ar"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+<template data-cx-tpl="en"><form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="cx-otp-code">Enter the 6-digit code</label><p class="egds-hint" id="cx-otp-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="cx-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="cx-otp-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="30" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 30 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field"><label class="egds-label" for="st-otp-input-0-code">Enter the 6-digit code</label><p class="egds-hint" id="st-otp-input-0-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="st-otp-input-0-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="st-otp-input-0-code-hint" value="483" data-state="focus"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="0">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite"></p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Wrong code</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field egds-field--error"><label class="egds-label" for="st-otp-input-1-code">Enter the 6-digit code</label><p class="egds-hint" id="st-otp-input-1-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p><p class="egds-error-message" id="st-otp-input-1-code-error"><span class="egds-visually-hidden">Error:</span> The code is wrong. Check the SMS and enter the 6 digits again</p>
+<input class="egds-input egds-otp__input" id="st-otp-input-1-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="st-otp-input-1-code-hint st-otp-input-1-code-error" aria-invalid="true" value="483912"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="0">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite"></p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Expired</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<form class="egds-otp" data-egds-otp novalidate>
+
+<div class="egds-field egds-field--error"><label class="egds-label" for="st-otp-input-2-code">Enter the 6-digit code</label><p class="egds-hint" id="st-otp-input-2-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p><p class="egds-error-message" id="st-otp-input-2-code-error"><span class="egds-visually-hidden">Error:</span> The code has expired. Ask for a new code</p>
+<input class="egds-input egds-otp__input" id="st-otp-input-2-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="st-otp-input-2-code-hint st-otp-input-2-code-error" aria-invalid="true" value="483912"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="0">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite"></p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">New code sent</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<form class="egds-otp" data-egds-otp novalidate>
+<div class="egds-notification egds-notification--success egds-notification--slim" role="status"><p>We sent a new code. Codes you received before no longer work.</p></div>
+<div class="egds-field"><label class="egds-label" for="st-otp-input-3-code">Enter the 6-digit code</label><p class="egds-hint" id="st-otp-input-3-code-hint">We sent a code by SMS to +251 9•• ••• 78. It expires in 10 minutes.</p>
+<input class="egds-input egds-otp__input" id="st-otp-input-3-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" spellcheck="false" aria-describedby="st-otp-input-3-code-hint"></div>
+<div class="egds-button-group"><button class="egds-button egds-button--primary" type="submit">Confirm</button><button class="egds-button egds-button--secondary" type="button" data-otp-resend data-wait="60" aria-disabled="true">Send a new code</button></div>
+<p class="egds-hint egds-otp__wait" data-otp-wait aria-live="polite">You can ask for a new code in 60 seconds</p>
+<p><a href="#">Change the phone number</a></p>
+</form>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use to confirm a phone number, or as the second step of a sign-in.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not split the code into six boxes. One field works with paste, autofill and screen readers.</li>
+<li>Do not put a time limit on the page itself; let the code expire on the server.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Use <code>autocomplete=&quot;one-time-code&quot;</code> and <code>inputmode=&quot;numeric&quot;</code>, so phones offer the code from the SMS.</li>
+<li>Accept spaces and hyphens, and Ethiopic or Latin digits.</li>
+<li>Let people ask for a new code after 30 seconds, and say which phone number it went to, partly hidden.</li>
+<li>Lock the code after 5 wrong tries and say what to do next.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The wait before a new code is a polite live region. The resend button stays focusable while it waits and says why it does not work yet.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Send the SMS in the language of the page, with the service name and “Do not share this code”.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-otp-input-w">
+<h3 id="c-otp-input-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>2.7 KB</b> gzipped (HTML 795 B, CSS 1.9 KB, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">79 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">14 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">2 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20One-time%20code">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=One-time%20code%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-password" rel="prev">← Password</a><a href="#c-phone-number" rel="next">Phone number →</a></p>
+</div>
+</section>

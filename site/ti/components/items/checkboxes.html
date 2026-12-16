@@ -1,0 +1,239 @@
+<section class="cx-item" id="c-checkboxes" aria-labelledby="c-checkboxes-h" data-cx-item="checkboxes">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-checkboxes-h">Checkboxes</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people choose any number of options from a list, or answer one yes-or-no statement.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Checkboxes views">
+<button type="button" role="tab" id="c-checkboxes-tab-preview" aria-controls="c-checkboxes-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-checkboxes-tab-html" aria-controls="c-checkboxes-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti" selected>ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-checkboxes-preview" aria-labelledby="c-checkboxes-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="ti">
+<fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-checkboxes-html" aria-labelledby="c-checkboxes-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;fieldset class=&quot;egds-fieldset&quot; aria-describedby=&quot;cx-cb-hint&quot;&gt;
+  &lt;legend class=&quot;egds-label&quot;&gt;Which documents do you have?&lt;/legend&gt;
+  &lt;p class=&quot;egds-hint&quot; id=&quot;cx-cb-hint&quot;&gt;Select all that apply.&lt;/p&gt;
+  
+  &lt;div class=&quot;egds-checkboxes&quot;&gt;
+    &lt;div class=&quot;egds-checkboxes__item&quot;&gt;&lt;input class=&quot;egds-checkboxes__input&quot; type=&quot;checkbox&quot; id=&quot;cx-cb-0&quot; name=&quot;cx-cb-c&quot;&gt;&lt;label class=&quot;egds-checkboxes__label&quot; for=&quot;cx-cb-0&quot;&gt;Birth certificate&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-checkboxes__item&quot;&gt;&lt;input class=&quot;egds-checkboxes__input&quot; type=&quot;checkbox&quot; id=&quot;cx-cb-1&quot; name=&quot;cx-cb-c&quot;&gt;&lt;label class=&quot;egds-checkboxes__label&quot; for=&quot;cx-cb-1&quot;&gt;Kebele ID&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-checkboxes__item&quot;&gt;&lt;input class=&quot;egds-checkboxes__input&quot; type=&quot;checkbox&quot; id=&quot;cx-cb-2&quot; name=&quot;cx-cb-c&quot;&gt;&lt;label class=&quot;egds-checkboxes__label&quot; for=&quot;cx-cb-2&quot;&gt;Passport&lt;/label&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">የትኞቹ ሰነዶች አሉዎት?</legend>
+  <p class="egds-hint" id="cx-cb-hint">የሚመለከቱትን ሁሉ ይምረጡ።</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">የልደት የምስክር ወረቀት</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">የቀበሌ መታወቂያ</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">ፓስፖርት</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="om"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="ti"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="so"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="aa"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="ar"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="en"><fieldset class="egds-fieldset" aria-describedby="cx-cb-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="cx-cb-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-0" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-1" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="cx-cb-2" name="cx-cb-c"><label class="egds-checkboxes__label" for="cx-cb-2">Passport</label></div>
+  </div>
+</fieldset></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Checked</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<fieldset class="egds-fieldset" aria-describedby="st-checkboxes-0-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="st-checkboxes-0-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-0-0" name="st-checkboxes-0-c" checked><label class="egds-checkboxes__label" for="st-checkboxes-0-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-0-1" name="st-checkboxes-0-c" checked><label class="egds-checkboxes__label" for="st-checkboxes-0-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-0-2" name="st-checkboxes-0-c"><label class="egds-checkboxes__label" for="st-checkboxes-0-2">Passport</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<fieldset class="egds-fieldset" aria-describedby="st-checkboxes-1-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="st-checkboxes-1-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-1-0" name="st-checkboxes-1-c" data-state="focus"><label class="egds-checkboxes__label" for="st-checkboxes-1-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-1-1" name="st-checkboxes-1-c"><label class="egds-checkboxes__label" for="st-checkboxes-1-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-1-2" name="st-checkboxes-1-c"><label class="egds-checkboxes__label" for="st-checkboxes-1-2">Passport</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Error</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<fieldset class="egds-fieldset egds-field--error" aria-describedby="st-checkboxes-2-hint st-checkboxes-2-error">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="st-checkboxes-2-hint">Select all that apply.</p>
+  <p class="egds-error-message" id="st-checkboxes-2-error"><span class="egds-visually-hidden">Error:</span> Select the documents you have, or select “None of these”</p>
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-2-0" name="st-checkboxes-2-c"><label class="egds-checkboxes__label" for="st-checkboxes-2-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-2-1" name="st-checkboxes-2-c"><label class="egds-checkboxes__label" for="st-checkboxes-2-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-2-2" name="st-checkboxes-2-c"><label class="egds-checkboxes__label" for="st-checkboxes-2-2">Passport</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Option disabled</p>
+<div class="cx-canvas cx-state__canvas" lang="ti">
+<fieldset class="egds-fieldset" aria-describedby="st-checkboxes-3-hint">
+  <legend class="egds-label">Which documents do you have?</legend>
+  <p class="egds-hint" id="st-checkboxes-3-hint">Select all that apply.</p>
+  
+  <div class="egds-checkboxes">
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-3-0" name="st-checkboxes-3-c"><label class="egds-checkboxes__label" for="st-checkboxes-3-0">Birth certificate</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-3-1" name="st-checkboxes-3-c"><label class="egds-checkboxes__label" for="st-checkboxes-3-1">Kebele ID</label></div>
+    <div class="egds-checkboxes__item"><input class="egds-checkboxes__input" type="checkbox" id="st-checkboxes-3-2" name="st-checkboxes-3-c" disabled><label class="egds-checkboxes__label" for="st-checkboxes-3-2">Passport</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when people may select more than one option, or need to confirm one statement.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use when only one answer is allowed. Use radios.</li>
+<li>Do not pre-tick consent boxes.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Wrap a group in <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> that asks the question, and say &quot;Select all that apply&quot;.</li>
+<li>Offer &quot;None of these&quot; when no option may fit, separated from the rest.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Native inputs only. The label is clickable and the row is at least 44px tall.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Options start with a capital and end without a full stop.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-checkboxes-w">
+<h3 id="c-checkboxes-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.5 KB</b> gzipped (HTML 554 B, CSS 1022 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">45 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">8 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:2%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Checkboxes">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Checkboxes%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-radios" rel="prev">← Radios</a><a href="#c-chips" rel="next">Chips →</a></p>
+</div>
+</section>

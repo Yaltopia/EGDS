@@ -1,0 +1,198 @@
+<section class="cx-item" id="c-step-indicator" aria-labelledby="c-step-indicator-h" data-cx-item="step-indicator">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-step-indicator-h">Step indicator</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Shows where people are in a form of up to six steps, and how many are left.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Step indicator views">
+<button type="button" role="tab" id="c-step-indicator-tab-preview" aria-controls="c-step-indicator-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-step-indicator-tab-html" aria-controls="c-step-indicator-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa" selected>Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-step-indicator-preview" aria-labelledby="c-step-indicator-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="en">
+<nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-step-indicator-html" aria-labelledby="c-step-indicator-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-steps&quot; aria-label=&quot;Application progress&quot;&gt;
+  &lt;p class=&quot;egds-steps__caption&quot;&gt;Step 2 of 4&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li data-step=&quot;done&quot;&gt;Your details&lt;span class=&quot;egds-visually-hidden&quot;&gt;, Completed&lt;/span&gt;&lt;/li&gt;
+    &lt;li aria-current=&quot;step&quot;&gt;Documents&lt;/li&gt;
+    &lt;li&gt;Payment&lt;/li&gt;
+    &lt;li&gt;Confirm&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-steps" aria-label="የማመልከቻው ሂደት">
+  <p class="egds-steps__caption">ደረጃ 2 ከ4</p>
+  <ol>
+    <li data-step="done">የእርስዎ መረጃ<span class="egds-visually-hidden">, ተጠናቋል</span></li>
+    <li aria-current="step">ሰነዶች</li>
+    <li>ክፍያ</li>
+    <li>ማረጋገጫ</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="om"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="ti"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="so"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="aa"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="ar"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="en"><nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">First step</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 1 of 4</p>
+  <ol>
+    <li aria-current="step">Your details</li>
+    <li>Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Last step</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 4 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li data-step="done">Documents<span class="egds-visually-hidden">, Completed</span></li>
+    <li data-step="done">Payment<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Confirm</li>
+  </ol>
+</nav>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on forms with three to six clear steps that people go through in order.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for forms whose steps change with the answers.</li>
+<li>Do not make the steps clickable links.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Mark the current step with <code>aria-current=&quot;step&quot;</code> and completed steps in words, not colour alone.</li>
+<li>On a phone only the current step’s name shows; the &quot;Step 2 of 4&quot; line stays.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The caption gives the position in words, so screen readers do not count list items.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Name steps with nouns people recognise: &quot;Payment&quot;, not &quot;Stage 3&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-step-indicator-w">
+<h3 id="c-step-indicator-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>772 B</b> gzipped (HTML 250 B, CSS 522 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">22 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">4 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:5%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Step%20indicator">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Step%20indicator%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-back-link" rel="prev">← Back link</a><a href="#c-tabs" rel="next">Tabs →</a></p>
+</div>
+</section>

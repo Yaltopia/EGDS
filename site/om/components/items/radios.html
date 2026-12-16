@@ -1,0 +1,228 @@
+<section class="cx-item" id="c-radios" aria-labelledby="c-radios-h" data-cx-item="radios">
+<p class="cx-item__crumb">Forms</p>
+<div class="cx-item__head"><h2 id="c-radios-h">Radios</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lets people choose exactly one option from a short list.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Radios views">
+<button type="button" role="tab" id="c-radios-tab-preview" aria-controls="c-radios-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-radios-tab-html" aria-controls="c-radios-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om" selected>Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-radios-preview" aria-labelledby="c-radios-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="om">
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">Imeeliin</label></div>
+  </div>
+</fieldset>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-radios-html" aria-labelledby="c-radios-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;fieldset class=&quot;egds-fieldset&quot;&gt;
+  &lt;legend class=&quot;egds-label&quot;&gt;Ragaa kee akkamitti fudhachuu barbaadda?&lt;/legend&gt;
+  &lt;div class=&quot;egds-radios&quot;&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r1&quot; name=&quot;cx-r&quot; value=&quot;post&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r1&quot;&gt;Poostaan&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r2&quot; name=&quot;cx-r&quot; value=&quot;office&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r2&quot;&gt;Waajjira gandaa irraa fudhadhu&lt;/label&gt;&lt;/div&gt;
+    &lt;div class=&quot;egds-radios__item&quot;&gt;&lt;input class=&quot;egds-radios__input&quot; type=&quot;radio&quot; id=&quot;cx-r3&quot; name=&quot;cx-r&quot; value=&quot;email&quot;&gt;&lt;label class=&quot;egds-radios__label&quot; for=&quot;cx-r3&quot;&gt;Imeeliin&lt;/label&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><fieldset class="egds-fieldset">
+  <legend class="egds-label">የምስክር ወረቀትዎን እንዴት መቀበል ይፈልጋሉ?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">በፖስታ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">ከቀበሌ ጽሕፈት ቤት</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">በኢሜይል</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="om"><fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">Imeeliin</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="ti"><fieldset class="egds-fieldset">
+  <legend class="egds-label">ምስክር ወረቐትኩም ብኸመይ ክትቅበሉ ትደልዩ?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">ብፖስታ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">ካብ ቤት ጽሕፈት ቀበሌ</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">ብኢመይል</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="so"><fieldset class="egds-fieldset">
+  <legend class="egds-label">Sideed rabtaa inaad shahaadadaada ku hesho?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">Boosto</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Ka qaado xafiiska kebelaha</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">Iimayl</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="aa"><fieldset class="egds-fieldset">
+  <legend class="egds-label">How do you want to receive your certificate?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">By post</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Collect it from a kebele office</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">By email</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="ar"><fieldset class="egds-fieldset">
+  <legend class="egds-label">كيف تريد استلام شهادتك؟</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">بالبريد</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">استلامها من مكتب الكبلي</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">بالبريد الإلكتروني</label></div>
+  </div>
+</fieldset></template>
+<template data-cx-tpl="en"><fieldset class="egds-fieldset">
+  <legend class="egds-label">How do you want to receive your certificate?</legend>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r1" name="cx-r" value="post"><label class="egds-radios__label" for="cx-r1">By post</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r2" name="cx-r" value="office"><label class="egds-radios__label" for="cx-r2">Collect it from a kebele office</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="cx-r3" name="cx-r" value="email"><label class="egds-radios__label" for="cx-r3">By email</label></div>
+  </div>
+</fieldset></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Selected</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-0-0" name="st-radios-0-r"><label class="egds-radios__label" for="st-radios-0-0">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-0-1" name="st-radios-0-r" checked><label class="egds-radios__label" for="st-radios-0-1">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-0-2" name="st-radios-0-r"><label class="egds-radios__label" for="st-radios-0-2">Imeeliin</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-1-0" name="st-radios-1-r" data-state="focus"><label class="egds-radios__label" for="st-radios-1-0">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-1-1" name="st-radios-1-r"><label class="egds-radios__label" for="st-radios-1-1">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-1-2" name="st-radios-1-r"><label class="egds-radios__label" for="st-radios-1-2">Imeeliin</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Error</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<fieldset class="egds-fieldset egds-field--error" aria-describedby="st-radios-2-error">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  <p class="egds-error-message" id="st-radios-2-error"><span class="egds-visually-hidden">Error:</span> Select how you want to receive your certificate</p>
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-2-0" name="st-radios-2-r"><label class="egds-radios__label" for="st-radios-2-0">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-2-1" name="st-radios-2-r"><label class="egds-radios__label" for="st-radios-2-1">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-2-2" name="st-radios-2-r"><label class="egds-radios__label" for="st-radios-2-2">Imeeliin</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Option disabled</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<fieldset class="egds-fieldset">
+  <legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend>
+  
+  <div class="egds-radios">
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-3-0" name="st-radios-3-r" disabled><label class="egds-radios__label" for="st-radios-3-0">Poostaan</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-3-1" name="st-radios-3-r"><label class="egds-radios__label" for="st-radios-3-1">Waajjira gandaa irraa fudhadhu</label></div>
+    <div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-3-2" name="st-radios-3-r"><label class="egds-radios__label" for="st-radios-3-2">Imeeliin</label></div>
+  </div>
+</fieldset>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Conditional question</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<fieldset class="egds-fieldset"><legend class="egds-label">Ragaa kee akkamitti fudhachuu barbaadda?</legend><div class="egds-radios"><div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-4-0" name="st-radios-4-r"><label class="egds-radios__label" for="st-radios-4-0">Poostaan</label></div><div class="egds-radios__item"><input class="egds-radios__input" type="radio" id="st-radios-4-2" name="st-radios-4-r" checked aria-controls="st-radios-4-c"><label class="egds-radios__label" for="st-radios-4-2">Imeeliin</label></div><div class="egds-conditional" id="st-radios-4-c"><div class="egds-field">
+  <label class="egds-label" for="st-radios-4-e">Email address</label>
+  
+  
+  <input class="egds-input" id="st-radios-4-e" type="text" type="email" autocomplete="email" spellcheck="false">
+</div></div></div></fieldset>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use when people must choose one option from up to about 7.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not pre-select an option unless most people choose it and a wrong default does no harm.</li>
+<li>Do not use for yes/no questions with a single checkbox meaning.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Wrap in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> that asks the question.</li>
+<li>Order options logically (alphabetically or by frequency), never randomly.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The whole label is clickable and the target is at least 44px tall.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Write options so they are mutually exclusive and cover every case, or add &quot;Other&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-radios-w">
+<h3 id="c-radios-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>2.0 KB</b> gzipped (HTML 625 B, CSS 1.4 KB, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">60 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:17%"></i></span><span class="cx-weight__ms">10 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">2 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Radios">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Radios%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-money" rel="prev">← Amount in birr</a><a href="#c-checkboxes" rel="next">Checkboxes →</a></p>
+</div>
+</section>
