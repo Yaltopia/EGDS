@@ -2,11 +2,11 @@
 /* Component explorer (site/<lang>/components/). Site tokens for the chrome, EGDS tokens inside previews. */
 
 /* the token stack names Noto Sans Ethiopic: serve it under that name from the site's self-hosted files */
-@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
-@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2) format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
-@font-face { font-family: "Noto Sans Arabic"; src: url(./fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: "Noto Sans Arabic"; src: url(./fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: "Noto Sans"; src: url(./fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-400-normal.woff2) format("woff2"); font-weight: 400; font-display: optional; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "Noto Sans Ethiopic"; src: url(./fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2) format("woff2"); font-weight: 500 700; font-display: optional; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F, U+1E7E0-1E7FF; }
+@font-face { font-family: "Noto Sans Arabic"; src: url(./fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2"); font-weight: 400 500; font-display: optional; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Sans Arabic"; src: url(./fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2"); font-weight: 600 700; font-display: optional; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Sans"; src: url(./fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-display: optional; }
 
 .cx { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
 .cx__wrap { display: grid; grid-template-columns: minmax(0, 248px) minmax(0, 1fr); gap: var(--s-8); align-items: start; }

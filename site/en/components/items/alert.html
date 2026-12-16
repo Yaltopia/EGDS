@@ -1,0 +1,199 @@
+<section class="cx-item" id="c-alert" aria-labelledby="c-alert-h" data-cx-item="alert">
+<p class="cx-item__crumb">Feedback</p>
+<div class="cx-item__head"><h2 id="c-alert-h">Alert</h2><span class="cx-badge cx-badge--stable">Stable</span></div>
+<p class="cx-item__summary">A message box for information, success, warnings and errors. Tone is shown by text and border, not colour alone.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Alert views">
+<button type="button" role="tab" id="c-alert-tab-preview" aria-controls="c-alert-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-alert-tab-html" aria-controls="c-alert-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+<button type="button" role="tab" id="c-alert-tab-react" aria-controls="c-alert-react" aria-selected="false" tabindex="-1" data-cx-tab="react">React</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en" selected>English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-alert-preview" aria-labelledby="c-alert-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="en">
+<div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-alert-html" aria-labelledby="c-alert-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;cx-stack&quot;&gt;
+  &lt;div class=&quot;egds-alert egds-alert--success&quot; role=&quot;status&quot; aria-labelledby=&quot;cx-a1&quot;&gt;&lt;p id=&quot;cx-a1&quot; class=&quot;egds-alert__title&quot;&gt;We received your application&lt;/p&gt;&lt;div class=&quot;egds-alert__body&quot;&gt;Your reference number is shown on the next page.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;egds-alert egds-alert--warning&quot; aria-labelledby=&quot;cx-a2&quot;&gt;&lt;p id=&quot;cx-a2&quot; class=&quot;egds-alert__title&quot;&gt;Your permit expires in 3 days&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-alert-react" aria-labelledby="c-alert-tab-react" data-cx-panel="react">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-react>import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;We received your application&quot; live&gt;
+  Your reference number is shown on the next page.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Your permit expires in 3 days&quot; /&gt;</code></pre>
+</div>
+<template data-cx-tpl="am"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">ማመልከቻዎ ደርሶናል</p><div class="egds-alert__body">የማጣቀሻ ቁጥርዎ በሚቀጥለው ገጽ ላይ ይታያል።</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">ፈቃድዎ በ3 ቀናት ውስጥ ያበቃል</p></div>
+</div></template>
+<template data-cx-tpl="om"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">Iyyannoon keessan nu ga'eera</p><div class="egds-alert__body">Lakkoofsi ragaa keessanii fuula itti aanu irratti mul’ata.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Hayyamni keessan guyyaa 3 keessatti xumurama</p></div>
+</div></template>
+<template data-cx-tpl="ti"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">መመልከቲኹም በጺሑና</p><div class="egds-alert__body">ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ</p></div>
+</div></template>
+<template data-cx-tpl="so"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">Codsigaaga waa la helay</p><div class="egds-alert__body">Lambarka tixraacaaga waxaa lagu muujin doonaa bogga xiga.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Ruqsaddaadu waxay dhacaysaa 3 maalmood gudahood</p></div>
+</div></template>
+<template data-cx-tpl="aa"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div></template>
+<template data-cx-tpl="ar"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">استلمنا طلبك</p><div class="egds-alert__body">يظهر رقمك المرجعي في الصفحة التالية.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">تنتهي صلاحية تصريحك خلال 3 أيام</p></div>
+</div></template>
+<template data-cx-tpl="en"><div class="cx-stack">
+  <div class="egds-alert egds-alert--success" role="status" aria-labelledby="cx-a1"><p id="cx-a1" class="egds-alert__title">We received your application</p><div class="egds-alert__body">Your reference number is shown on the next page.</div></div>
+  <div class="egds-alert egds-alert--warning" aria-labelledby="cx-a2"><p id="cx-a2" class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div></template>
+<template data-cx-react-tpl="am">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;ማመልከቻዎ ደርሶናል&quot; live&gt;
+  የማጣቀሻ ቁጥርዎ በሚቀጥለው ገጽ ላይ ይታያል።
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;ፈቃድዎ በ3 ቀናት ውስጥ ያበቃል&quot; /&gt;</template>
+<template data-cx-react-tpl="om">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;Iyyannoon keessan nu ga'eera&quot; live&gt;
+  Lakkoofsi ragaa keessanii fuula itti aanu irratti mul’ata.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Hayyamni keessan guyyaa 3 keessatti xumurama&quot; /&gt;</template>
+<template data-cx-react-tpl="ti">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;መመልከቲኹም በጺሑና&quot; live&gt;
+  ቁጽሪ መወከሲኹም ኣብ ዝቕጽል ገጽ ክረአ እዩ።
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;ፍቓድኩም ኣብ 3 መዓልቲ ይውዳእ&quot; /&gt;</template>
+<template data-cx-react-tpl="so">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;Codsigaaga waa la helay&quot; live&gt;
+  Lambarka tixraacaaga waxaa lagu muujin doonaa bogga xiga.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Ruqsaddaadu waxay dhacaysaa 3 maalmood gudahood&quot; /&gt;</template>
+<template data-cx-react-tpl="aa">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;We received your application&quot; live&gt;
+  Your reference number is shown on the next page.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Your permit expires in 3 days&quot; /&gt;</template>
+<template data-cx-react-tpl="ar">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;استلمنا طلبك&quot; live&gt;
+  يظهر رقمك المرجعي في الصفحة التالية.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;تنتهي صلاحية تصريحك خلال 3 أيام&quot; /&gt;</template>
+<template data-cx-react-tpl="en">import { Alert } from '@egds/react';
+
+&lt;Alert tone=&quot;success&quot; title=&quot;We received your application&quot; live&gt;
+  Your reference number is shown on the next page.
+&lt;/Alert&gt;
+&lt;Alert tone=&quot;warning&quot; title=&quot;Your permit expires in 3 days&quot; /&gt;</template>
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Information</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<div class="egds-alert egds-alert--info"><p class="egds-alert__title">Your reference number is shown on the next page.</p></div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Success</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<div class="egds-alert egds-alert--success"><p class="egds-alert__title">We received your application</p></div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Warning</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<div class="egds-alert egds-alert--warning"><p class="egds-alert__title">Your permit expires in 3 days</p></div>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Error</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<div class="egds-alert egds-alert--error"><p class="egds-alert__title">Select your region</p></div>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use to confirm an action, warn about a deadline or explain why something cannot be done.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for form validation errors. Use the error summary and inline messages.</li>
+<li>Do not stack more than one alert at the top of a page.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Set <code>live</code> only when the alert appears after the page has loaded.</li>
+<li>Errors use <code>role=&quot;alert&quot;</code>, everything else <code>role=&quot;status&quot;</code>. The component chooses.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The title is always text. An icon alone never carries the tone (WCAG 1.4.1).</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say what happened and what to do next, in one or two sentences.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-alert-w">
+<h3 id="c-alert-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>568 B</b> gzipped (HTML 278 B, CSS 290 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">16 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:19%"></i></span><span class="cx-weight__ms">3 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:6%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Source: <a href="https://github.com/Yaltopia/EGDS/blob/main/packages/react/src/components/Alert/Alert.tsx">packages/react/src/components/Alert/Alert.tsx</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Alert%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">React</span><span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-language-switcher" rel="prev">← Language switcher</a><a href="#c-notification-banner" rel="next">Notification banner →</a></p>
+</div>
+</section>

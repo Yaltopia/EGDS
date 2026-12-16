@@ -1,0 +1,110 @@
+<section class="cx-item" id="c-back-link" aria-labelledby="c-back-link-h" data-cx-item="back-link">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-back-link-h">Back link</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Takes people to the previous step of a form or journey. Placed above the page heading.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Back link views">
+<button type="button" role="tab" id="c-back-link-tab-preview" aria-controls="c-back-link-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-back-link-tab-html" aria-controls="c-back-link-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am" selected>አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-back-link-preview" aria-labelledby="c-back-link-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="am">
+<a class="egds-back" href="#">ተመለስ</a>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-back-link-html" aria-labelledby="c-back-link-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;a class=&quot;egds-back&quot; href=&quot;#&quot;&gt;ተመለስ&lt;/a&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><a class="egds-back" href="#">ተመለስ</a></template>
+<template data-cx-tpl="om"><a class="egds-back" href="#">Deebi'i</a></template>
+<template data-cx-tpl="ti"><a class="egds-back" href="#">ተመለስ</a></template>
+<template data-cx-tpl="so"><a class="egds-back" href="#">Dib u noqo</a></template>
+<template data-cx-tpl="aa"><a class="egds-back" href="#">Back</a></template>
+<template data-cx-tpl="ar"><a class="egds-back" href="#">رجوع</a></template>
+<template data-cx-tpl="en"><a class="egds-back" href="#">Back</a></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Hover</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<a class="egds-back" href="#" data-state="hover">ተመለስ</a>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<a class="egds-back" href="#" data-state="focus">ተመለስ</a>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on every page of a step-by-step form except the first.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use with breadcrumbs on the same page.</li>
+<li>Do not rely on it as the only way back. The browser’s Back button must work too.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Link to the previous step, with the answers already given kept.</li>
+<li>Place it at the top, before the <code>&lt;main&gt;</code> heading.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>It is a link, not a button: it goes somewhere. The arrow is drawn with CSS and never announced.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Use the word &quot;Back&quot;, translated. Not &quot;Return&quot; or &quot;Previous page&quot;.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-back-link-w">
+<h3 id="c-back-link-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>707 B</b> gzipped (HTML 88 B, CSS 619 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">20 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:20%"></i></span><span class="cx-weight__ms">4 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:5%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Back%20link">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Back%20link%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-breadcrumbs" rel="prev">← Breadcrumbs</a><a href="#c-step-indicator" rel="next">Step indicator →</a></p>
+</div>
+</section>

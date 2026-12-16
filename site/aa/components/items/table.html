@@ -1,0 +1,194 @@
+<section class="cx-item" id="c-table" aria-labelledby="c-table-h" data-cx-item="table">
+<p class="cx-item__crumb">Content</p>
+<div class="cx-item__head"><h2 id="c-table-h">Table</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Lays out data people compare across rows and columns, such as fees and processing times.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Table views">
+<button type="button" role="tab" id="c-table-tab-preview" aria-controls="c-table-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-table-tab-html" aria-controls="c-table-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa" selected>Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-table-preview" aria-labelledby="c-table-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="en">
+<div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-table-html" aria-labelledby="c-table-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;div class=&quot;egds-table-wrap&quot; role=&quot;region&quot; aria-labelledby=&quot;fees-caption&quot; tabindex=&quot;0&quot;&gt;
+&lt;table class=&quot;egds-table&quot;&gt;
+  &lt;caption id=&quot;fees-caption&quot;&gt;Business licence fees&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Licence&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;egds-table__num&quot;&gt;Fee (birr)&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Processing time&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;New licence&lt;/th&gt;&lt;td class=&quot;egds-table__num&quot;&gt;1,500&lt;/td&gt;&lt;td&gt;10 days&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Renewal&lt;/th&gt;&lt;td class=&quot;egds-table__num&quot;&gt;750&lt;/td&gt;&lt;td&gt;3 days&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Replacement&lt;/th&gt;&lt;td class=&quot;egds-table__num&quot;&gt;300&lt;/td&gt;&lt;td&gt;1 day&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">የንግድ ፈቃድ ክፍያዎች</caption>
+  <thead><tr><th scope="col">ፈቃድ</th><th scope="col" class="egds-table__num">ክፍያ (ብር)</th><th scope="col">የሚፈጀው ጊዜ</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">አዲስ ፈቃድ</th><td class="egds-table__num">1,500</td><td>10 ቀናት</td></tr>
+    <tr><th scope="row">እድሳት</th><td class="egds-table__num">750</td><td>3 ቀናት</td></tr>
+    <tr><th scope="row">ምትክ</th><td class="egds-table__num">300</td><td>1 ቀን</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="om"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="ti"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="so"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="aa"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="ar"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+<template data-cx-tpl="en"><div class="egds-table-wrap" role="region" aria-labelledby="fees-caption" tabindex="0">
+<table class="egds-table">
+  <caption id="fees-caption">Business licence fees</caption>
+  <thead><tr><th scope="col">Licence</th><th scope="col" class="egds-table__num">Fee (birr)</th><th scope="col">Processing time</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">New licence</th><td class="egds-table__num">1,500</td><td>10 days</td></tr>
+    <tr><th scope="row">Renewal</th><td class="egds-table__num">750</td><td>3 days</td></tr>
+    <tr><th scope="row">Replacement</th><td class="egds-table__num">300</td><td>1 day</td></tr>
+  </tbody>
+</table>
+</div></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">With status tags</p>
+<div class="cx-canvas cx-state__canvas" lang="en">
+<table class="egds-table"><caption>Status</caption><tbody><tr><th scope="row">EGD-4821</th><td><strong class="egds-tag egds-tag--info">In review</strong></td></tr><tr><th scope="row">EGD-4790</th><td><strong class="egds-tag egds-tag--success">Approved</strong></td></tr></tbody></table>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for data that has rows and columns. Never for layout.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not put form fields in a table.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Give every table a <code>&lt;caption&gt;</code> and <code>&lt;th scope&gt;</code> headers.</li>
+<li>Right-align numbers and use tabular figures.</li>
+<li>On small screens the table scrolls sideways inside its own focusable region.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The scroll wrapper is a labelled region with <code>tabindex=&quot;0&quot;</code>, so keyboard users can scroll it.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Put the unit in the column header, not in every cell.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-table-w">
+<h3 id="c-table-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.2 KB</b> gzipped (HTML 371 B, CSS 829 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">34 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">6 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Table">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Table%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-location-map" rel="prev">← Location map</a></p>
+</div>
+</section>

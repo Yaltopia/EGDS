@@ -1,0 +1,137 @@
+<section class="cx-item" id="c-summary-list" aria-labelledby="c-summary-list-h" data-cx-item="summary-list">
+<p class="cx-item__crumb">Content</p>
+<div class="cx-item__head"><h2 id="c-summary-list-h">Summary list</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Shows answers back as label and value pairs, with a Change link on each, before people submit.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Summary list views">
+<button type="button" role="tab" id="c-summary-list-tab-preview" aria-controls="c-summary-list-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-summary-list-tab-html" aria-controls="c-summary-list-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am" selected>አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-summary-list-preview" aria-labelledby="c-summary-list-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="am">
+<h3 class="egds-legend">መልሶችዎን ያረጋግጡ</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>ሙሉ ስም</dt><dd>አልማዝ በቀለ ታደሰ</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> ሙሉ ስም</span></a></dd></div>
+  <div class="egds-summary__row"><dt>የትውልድ ቀን</dt><dd>ታኅሣሥ 3 2019</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> የትውልድ ቀን</span></a></dd></div>
+  <div class="egds-summary__row"><dt>ስልክ ቁጥር</dt><dd>0911 234 567</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> ስልክ ቁጥር</span></a></dd></div>
+</dl>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-summary-list-html" aria-labelledby="c-summary-list-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;h3 class=&quot;egds-legend&quot;&gt;መልሶችዎን ያረጋግጡ&lt;/h3&gt;
+&lt;dl class=&quot;egds-summary&quot;&gt;
+  &lt;div class=&quot;egds-summary__row&quot;&gt;&lt;dt&gt;ሙሉ ስም&lt;/dt&gt;&lt;dd&gt;አልማዝ በቀለ ታደሰ&lt;/dd&gt;&lt;dd&gt;&lt;a href=&quot;#&quot;&gt;ቀይር&lt;span class=&quot;egds-visually-hidden&quot;&gt; ሙሉ ስም&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class=&quot;egds-summary__row&quot;&gt;&lt;dt&gt;የትውልድ ቀን&lt;/dt&gt;&lt;dd&gt;ታኅሣሥ 3 2019&lt;/dd&gt;&lt;dd&gt;&lt;a href=&quot;#&quot;&gt;ቀይር&lt;span class=&quot;egds-visually-hidden&quot;&gt; የትውልድ ቀን&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class=&quot;egds-summary__row&quot;&gt;&lt;dt&gt;ስልክ ቁጥር&lt;/dt&gt;&lt;dd&gt;0911 234 567&lt;/dd&gt;&lt;dd&gt;&lt;a href=&quot;#&quot;&gt;ቀይር&lt;span class=&quot;egds-visually-hidden&quot;&gt; ስልክ ቁጥር&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><h3 class="egds-legend">መልሶችዎን ያረጋግጡ</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>ሙሉ ስም</dt><dd>አልማዝ በቀለ ታደሰ</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> ሙሉ ስም</span></a></dd></div>
+  <div class="egds-summary__row"><dt>የትውልድ ቀን</dt><dd>ታኅሣሥ 3 2019</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> የትውልድ ቀን</span></a></dd></div>
+  <div class="egds-summary__row"><dt>ስልክ ቁጥር</dt><dd>0911 234 567</dd><dd><a href="#">ቀይር<span class="egds-visually-hidden"> ስልክ ቁጥር</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="om"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Maqaa guutuu</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Maqaa guutuu</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Guyyaa dhalootaa</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Guyyaa dhalootaa</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Lakkoofsa bilbilaa</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Lakkoofsa bilbilaa</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="ti"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>ምሉእ ስም</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> ምሉእ ስም</span></a></dd></div>
+  <div class="egds-summary__row"><dt>ዕለተ ልደት</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> ዕለተ ልደት</span></a></dd></div>
+  <div class="egds-summary__row"><dt>ቁጽሪ ስልኪ</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> ቁጽሪ ስልኪ</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="so"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Magaca oo buuxa</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Magaca oo buuxa</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Taariikhda dhalashada</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Taariikhda dhalashada</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Lambarka taleefanka</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Lambarka taleefanka</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="aa"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Full name</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Full name</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Date of birth</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Date of birth</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Phone number</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Phone number</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="ar"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>الاسم الكامل</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> الاسم الكامل</span></a></dd></div>
+  <div class="egds-summary__row"><dt>تاريخ الميلاد</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> تاريخ الميلاد</span></a></dd></div>
+  <div class="egds-summary__row"><dt>رقم الهاتف</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> رقم الهاتف</span></a></dd></div>
+</dl></template>
+<template data-cx-tpl="en"><h3 class="egds-legend">Check your answers</h3>
+<dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Full name</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Full name</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Date of birth</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Date of birth</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Phone number</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Phone number</span></a></dd></div>
+</dl></template>
+
+</div>
+
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on a &quot;Check your answers&quot; page before submission, and to show a record.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for data people compare across rows. Use a table.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Each Change link goes to the question and returns here after saving.</li>
+<li>Mask sensitive values such as ID numbers.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Built on <code>&lt;dl&gt;</code>. Each Change link has hidden text naming what it changes.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Show values the way people typed them, in their script.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-summary-list-w">
+<h3 id="c-summary-list-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>689 B</b> gzipped (HTML 243 B, CSS 446 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">20 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:15%"></i></span><span class="cx-weight__ms">3 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:5%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Summary%20list">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Summary%20list%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-accordion" rel="prev">← Accordion</a><a href="#c-task-list" rel="next">Task list →</a></p>
+</div>
+</section>

@@ -1,0 +1,164 @@
+<section class="cx-item" id="c-breadcrumbs" aria-labelledby="c-breadcrumbs-h" data-cx-item="breadcrumbs">
+<p class="cx-item__crumb">Navigation</p>
+<div class="cx-item__head"><h2 id="c-breadcrumbs-h">Breadcrumbs</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Shows where a page sits in the site, on sites with more than two levels.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Breadcrumbs views">
+<button type="button" role="tab" id="c-breadcrumbs-tab-preview" aria-controls="c-breadcrumbs-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-breadcrumbs-tab-html" aria-controls="c-breadcrumbs-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am" selected>አማርኛ</option>
+<option value="om" lang="om">Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-breadcrumbs-preview" aria-labelledby="c-breadcrumbs-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="am">
+<nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መነሻ</a></li>
+    <li><a href="#">አገልግሎቶች</a></li>
+    <li><span aria-current="page">የንግድ ፈቃዶች</span></li>
+  </ol>
+</nav>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-breadcrumbs-html" aria-labelledby="c-breadcrumbs-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;nav class=&quot;egds-breadcrumbs&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;መነሻ&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;አገልግሎቶች&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;የንግድ ፈቃዶች&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መነሻ</a></li>
+    <li><a href="#">አገልግሎቶች</a></li>
+    <li><span aria-current="page">የንግድ ፈቃዶች</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="om"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Fuula jalqabaa</a></li>
+    <li><a href="#">Tajaajiloota</a></li>
+    <li><span aria-current="page">Hayyama daldalaa</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="ti"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">መእተዊ</a></li>
+    <li><a href="#">ኣገልግሎታት</a></li>
+    <li><span aria-current="page">ፍቓድ ንግዲ</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="so"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Bogga hore</a></li>
+    <li><a href="#">Adeegyada</a></li>
+    <li><span aria-current="page">Ruqsadaha ganacsiga</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="aa"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><span aria-current="page">Business licences</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="ar"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#">الخدمات</a></li>
+    <li><span aria-current="page">الرخص التجارية</span></li>
+  </ol>
+</nav></template>
+<template data-cx-tpl="en"><nav class="egds-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><span aria-current="page">Business licences</span></li>
+  </ol>
+</nav></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Default</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<nav class="egds-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#">መነሻ</a></li><li><a href="#">አገልግሎቶች</a></li><li><span aria-current="page">የንግድ ፈቃዶች</span></li></ol></nav>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Focus on a link</p>
+<div class="cx-canvas cx-state__canvas" lang="am">
+<nav class="egds-breadcrumbs" aria-label="Breadcrumb, focus"><ol><li><a href="#">መነሻ</a></li><li><a href="#" data-state="focus">አገልግሎቶች</a></li><li><span aria-current="page">የንግድ ፈቃዶች</span></li></ol></nav>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on sites with three or more levels of hierarchy.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use in a transaction (a form journey). Use a back link there.</li>
+<li>Do not use as the only navigation.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>The current page is the last item, not a link, and carries <code>aria-current=&quot;page&quot;</code>.</li>
+<li>Items wrap on narrow screens. They never truncate.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>Wrap in <code>&lt;nav aria-label=&quot;Breadcrumb&quot;&gt;</code> with an ordered list.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Use the page titles exactly as they appear in each page’s <code>&lt;h1&gt;</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-breadcrumbs-w">
+<h3 id="c-breadcrumbs-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>893 B</b> gzipped (HTML 190 B, CSS 703 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">26 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:15%"></i></span><span class="cx-weight__ms">4 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:4%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Breadcrumbs">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Breadcrumbs%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-footer" rel="prev">← Footer</a><a href="#c-back-link" rel="next">Back link →</a></p>
+</div>
+</section>

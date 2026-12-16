@@ -1,0 +1,109 @@
+<section class="cx-item" id="c-task-list" aria-labelledby="c-task-list-h" data-cx-item="task-list">
+<p class="cx-item__crumb">Content</p>
+<div class="cx-item__head"><h2 id="c-task-list-h">Task list</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">Shows the tasks of a long application, their status, and which one to do next.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Task list views">
+<button type="button" role="tab" id="c-task-list-tab-preview" aria-controls="c-task-list-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-task-list-tab-html" aria-controls="c-task-list-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om" selected>Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-task-list-preview" aria-labelledby="c-task-list-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="om">
+<ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-task-list-html" aria-labelledby="c-task-list-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;ul class=&quot;egds-tasks&quot;&gt;&lt;li class=&quot;egds-task&quot;&gt;&lt;a class=&quot;egds-task__name&quot; href=&quot;#&quot; aria-describedby=&quot;cx-tl-s0&quot;&gt;Your details&lt;/a&gt;&lt;span class=&quot;egds-task__status&quot; id=&quot;cx-tl-s0&quot;&gt;&lt;strong class=&quot;egds-tag egds-tag--success&quot;&gt;Completed&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;egds-task&quot;&gt;&lt;a class=&quot;egds-task__name&quot; href=&quot;#&quot; aria-describedby=&quot;cx-tl-s1&quot;&gt;Business details&lt;/a&gt;&lt;span class=&quot;egds-task__status&quot; id=&quot;cx-tl-s1&quot;&gt;&lt;strong class=&quot;egds-tag egds-tag--success&quot;&gt;Completed&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;egds-task&quot;&gt;&lt;a class=&quot;egds-task__name&quot; href=&quot;#&quot; aria-describedby=&quot;cx-tl-s2&quot;&gt;Upload documents&lt;/a&gt;&lt;span class=&quot;egds-task__status&quot; id=&quot;cx-tl-s2&quot;&gt;&lt;strong class=&quot;egds-tag egds-tag--info&quot;&gt;Incomplete&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;egds-task&quot;&gt;&lt;a class=&quot;egds-task__name&quot; href=&quot;#&quot; aria-describedby=&quot;cx-tl-s3&quot;&gt;Pay the fee&lt;/a&gt;&lt;span class=&quot;egds-task__status&quot; id=&quot;cx-tl-s3&quot;&gt;&lt;strong class=&quot;egds-tag egds-tag--info&quot;&gt;Incomplete&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;egds-task&quot;&gt;&lt;span class=&quot;egds-task__name&quot; id=&quot;cx-tl-t4&quot;&gt;Check and send&lt;/span&gt;&lt;span class=&quot;egds-task__status&quot; id=&quot;cx-tl-s4&quot;&gt;&lt;span class=&quot;egds-task__blocked&quot;&gt;Cannot start yet&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">የእርስዎ ዝርዝሮች</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">ተጠናቋል</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">የንግዱ ዝርዝሮች</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">ተጠናቋል</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">ሰነዶችን ይስቀሉ</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">አልተጠናቀቀም</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">ክፍያውን ይፈጽሙ</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">አልተጠናቀቀም</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">ይፈትሹና ይላኩ</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">ገና መጀመር አይቻልም</span></span></li></ul></template>
+<template data-cx-tpl="om"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+<template data-cx-tpl="ti"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+<template data-cx-tpl="so"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+<template data-cx-tpl="aa"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+<template data-cx-tpl="ar"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+<template data-cx-tpl="en"><ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s0">Your details</a><span class="egds-task__status" id="cx-tl-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s1">Business details</a><span class="egds-task__status" id="cx-tl-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s2">Upload documents</a><span class="egds-task__status" id="cx-tl-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="cx-tl-s3">Pay the fee</a><span class="egds-task__status" id="cx-tl-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="cx-tl-t4">Check and send</span><span class="egds-task__status" id="cx-tl-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Task hover</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-0-s0">Your details</a><span class="egds-task__status" id="st-task-list-0-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-0-s1">Business details</a><span class="egds-task__status" id="st-task-list-0-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-0-s2" data-state="hover">Upload documents</a><span class="egds-task__status" id="st-task-list-0-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-0-s3">Pay the fee</a><span class="egds-task__status" id="st-task-list-0-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="st-task-list-0-t4">Check and send</span><span class="egds-task__status" id="st-task-list-0-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul>
+</div>
+</li>
+<li class="cx-state">
+<p class="cx-state__label">Task focus</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<ul class="egds-tasks"><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-1-s0">Your details</a><span class="egds-task__status" id="st-task-list-1-s0"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-1-s1">Business details</a><span class="egds-task__status" id="st-task-list-1-s1"><strong class="egds-tag egds-tag--success">Completed</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-1-s2" data-state="focus">Upload documents</a><span class="egds-task__status" id="st-task-list-1-s2"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><a class="egds-task__name" href="#" aria-describedby="st-task-list-1-s3">Pay the fee</a><span class="egds-task__status" id="st-task-list-1-s3"><strong class="egds-tag egds-tag--info">Incomplete</strong></span></li><li class="egds-task"><span class="egds-task__name" id="st-task-list-1-t4">Check and send</span><span class="egds-task__status" id="st-task-list-1-s4"><span class="egds-task__blocked">Cannot start yet</span></span></li></ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use for applications with several parts that people may do in any order, over more than one visit.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not use for a short form. Use one question per page.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Each task links to its first page. A task that cannot start yet is plain text and says why.</li>
+<li>Statuses: Completed, Incomplete, Cannot start yet. Use the same words everywhere.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The status is read with the task name (<code>aria-describedby</code>). The whole row is the target for a pointer.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Task names are nouns people recognise: Your details, Business details.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-task-list-w">
+<h3 id="c-task-list-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.2 KB</b> gzipped (HTML 381 B, CSS 817 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">34 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">6 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Task%20list">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Task%20list%3A%20">Report a problem</a></p>
+
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-summary-list" rel="prev">← Summary list</a><a href="#c-location-map" rel="next">Location map →</a></p>
+</div>
+</section>

@@ -1,0 +1,145 @@
+<section class="cx-item" id="c-location-map" aria-labelledby="c-location-map-h" data-cx-item="location-map">
+<p class="cx-item__crumb">Content</p>
+<div class="cx-item__head"><h2 id="c-location-map-h">Location map</h2><span class="cx-badge cx-badge--draft">Draft · RFC open</span></div>
+<p class="cx-item__summary">The address and opening hours of an office, with a map from Gebeta Maps that loads only when people ask for it.</p>
+<div class="cx-demo" data-cx-demo>
+<div class="cx-demo__bar">
+<div class="cx-tabs" role="tablist" aria-label="Location map views">
+<button type="button" role="tab" id="c-location-map-tab-preview" aria-controls="c-location-map-preview" aria-selected="true" tabindex="0" data-cx-tab="preview">Preview</button>
+<button type="button" role="tab" id="c-location-map-tab-html" aria-controls="c-location-map-html" aria-selected="false" tabindex="-1" data-cx-tab="html">HTML</button>
+</div>
+<div class="cx-demo__tools">
+<label class="cx-lang"><span class="egds-visually-hidden">Preview language</span><select data-cx-lang>
+<option value="am" lang="am">አማርኛ</option>
+<option value="om" lang="om" selected>Afaan Oromoo</option>
+<option value="ti" lang="ti">ትግርኛ</option>
+<option value="so" lang="so">Af-Soomaali</option>
+<option value="aa" lang="aa">Qafaraf</option>
+<option value="ar" lang="ar" dir="rtl">العربية</option>
+<option value="en" lang="en">English</option>
+</select></label>
+<div class="cx-seg" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-cx-width="full">Desktop</button><button type="button" aria-pressed="false" data-cx-width="mobile">Mobile</button></div>
+</div>
+</div>
+<div class="cx-panel cx-panel--preview is-on" role="tabpanel" id="c-location-map-preview" aria-labelledby="c-location-map-tab-preview" data-cx-panel="preview">
+<div class="cx-canvas" data-cx-canvas lang="om">
+<section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section>
+</div>
+</div>
+<div class="cx-panel" role="tabpanel" id="c-location-map-html" aria-labelledby="c-location-map-tab-html" data-cx-panel="html">
+<button type="button" class="cx-copy" data-cx-copy>Copy</button>
+<pre tabindex="0"><code data-cx-code>&lt;section class=&quot;egds-map&quot; aria-labelledby=&quot;cx-map-mt&quot; data-egds-map data-lat=&quot;8.9958&quot; data-lng=&quot;38.7869&quot; data-zoom=&quot;16&quot; data-token-url=&quot;&quot; data-no-token=&quot;This preview has no Gebeta access token. On your service, the map loads here.&quot;&gt;
+&lt;h3 class=&quot;egds-map__title&quot; id=&quot;cx-map-mt&quot;&gt;Bole sub-city office&lt;/h3&gt;
+&lt;p class=&quot;egds-map__address&quot;&gt;Africa Avenue, Bole, Addis Ababa&lt;/p&gt;&lt;p class=&quot;egds-map__hours&quot;&gt;Monday to Friday, 8:30 to 17:30&lt;/p&gt;
+&lt;div class=&quot;egds-map__frame&quot; role=&quot;region&quot; aria-label=&quot;Map of the office location&quot;&gt;&lt;button class=&quot;egds-button egds-button--secondary&quot; type=&quot;button&quot; data-map-show&gt;Show the map&lt;/button&gt;&lt;p class=&quot;egds-map__note&quot;&gt;The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+<template data-cx-tpl="am"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="ይህ ቅድመ እይታ የገበታ መዳረሻ ቶከን የለውም። በአገልግሎትዎ ላይ ካርታው እዚህ ይጫናል።">
+<h3 class="egds-map__title" id="cx-map-mt">የቦሌ ክፍለ ከተማ ቢሮ</h3>
+<p class="egds-map__address">አፍሪካ ጎዳና፣ ቦሌ፣ አዲስ አበባ</p><p class="egds-map__hours">ከሰኞ እስከ ዓርብ፣ 2:30 እስከ 11:30</p>
+<div class="egds-map__frame" role="region" aria-label="የቢሮው መገኛ ካርታ"><button class="egds-button egds-button--secondary" type="button" data-map-show>ካርታውን አሳይ</button><p class="egds-map__note">ካርታው ከገበታ ማፕስ ይመጣል። ሲያሳዩት የአይፒ አድራሻዎ ወደ ገበታ ይላካል።</p></div>
+</section></template>
+<template data-cx-tpl="om"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+<template data-cx-tpl="ti"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+<template data-cx-tpl="so"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+<template data-cx-tpl="aa"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+<template data-cx-tpl="ar"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+<template data-cx-tpl="en"><section class="egds-map" aria-labelledby="cx-map-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="cx-map-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><button class="egds-button egds-button--secondary" type="button" data-map-show>Show the map</button><p class="egds-map__note">The map comes from Gebeta Maps. Showing it sends your IP address to Gebeta.</p></div>
+</section></template>
+
+</div>
+<div class="cx-states">
+<h3>States</h3>
+<p class="cx-states__lead">Every state this component can be in, shown at rest. Hover, focus and pressed are drawn with <code>data-state</code> so you can see them without a pointer.</p>
+<ul class="cx-states__grid">
+<li class="cx-state">
+<p class="cx-state__label">Map requested, no token</p>
+<div class="cx-canvas cx-state__canvas" lang="om">
+<section class="egds-map" aria-labelledby="st-location-map-0-mt" data-egds-map data-lat="8.9958" data-lng="38.7869" data-zoom="16" data-token-url="" data-no-token="This preview has no Gebeta access token. On your service, the map loads here.">
+<h3 class="egds-map__title" id="st-location-map-0-mt">Bole sub-city office</h3>
+<p class="egds-map__address">Africa Avenue, Bole, Addis Ababa</p><p class="egds-map__hours">Monday to Friday, 8:30 to 17:30</p>
+<div class="egds-map__frame" role="region" aria-label="Map of the office location"><p class="egds-map__empty">This preview has no Gebeta access token. On your service, the map loads here.</p></div>
+</section>
+</div>
+</li>
+</ul>
+</div>
+<div class="cx-policy">
+<h3>Usage policy</h3>
+<div class="cx-policy__grid">
+<div class="cx-policy__block cx-policy__block--use">
+<h4>Use it when</h4>
+<ul>
+<li>Use on contact and office pages, beside the written address.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--dont">
+<h4>Do not use it when</h4>
+<ul>
+<li>Do not show the map without the written address. The address is the content; the map helps.</li>
+<li>Do not load the map before people ask: it sends their IP address to the map provider.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--rules">
+<h4>Rules</h4>
+<ul>
+<li>Use Gebeta Maps (gebeta.app), the Ethiopian map provider, with your institution’s own account. Request a short-lived access token from your server; never put a key in the page.</li>
+<li>Write the address as people say it: street, district, sub-city, city.</li>
+<li>Link to directions in the same provider when you can.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--a11y">
+<h4>Accessibility</h4>
+<ul>
+<li>The map is a labelled region and never the only way to find the office. The button that loads it says what happens.</li>
+</ul>
+</div>
+<div class="cx-policy__block cx-policy__block--content">
+<h4>Content and language</h4>
+<ul>
+<li>Say what the map shares, in one sentence, next to the button.</li>
+</ul>
+</div>
+</div>
+</div>
+<section class="cx-weight" aria-labelledby="c-location-map-w">
+<h3 id="c-location-map-w">Weight and speed</h3>
+<p class="cx-weight__lead">What this component adds to a page, with every state it can be in: <b>1.4 KB</b> gzipped (HTML 451 B, CSS 966 B, no script needed). The budget is 14.0 KB per component, what arrives in the first round trip.</p>
+<ul class="cx-weight__bars"><li><span class="cx-weight__net">2G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:100%"></i></span><span class="cx-weight__ms">40 ms</span></li><li><span class="cx-weight__net">3G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:18%"></i></span><span class="cx-weight__ms">7 ms</span></li><li><span class="cx-weight__net">4G</span><span class="cx-weight__bar" aria-hidden="true"><i style="inline-size:3%"></i></span><span class="cx-weight__ms">1 ms</span></li></ul>
+<p class="cx-weight__note">Transfer time on the WebPageTest profiles (2G 280 kbps, 3G 1.6 Mbps, 4G 9 Mbps). As its own file it also waits one round trip (800 ms, 300 ms, 170 ms), so ship its CSS in your one stylesheet. Fonts and <code>tokens.css</code> are shared by every component and not counted.</p>
+</section>
+<div class="cx-item__foot">
+<p>Reference markup only. <a href="https://github.com/Yaltopia/EGDS/issues/new?template=component_proposal.yml&amp;title=RFC%3A%20Location%20map">Take part in the RFC</a> · <a href="https://github.com/Yaltopia/EGDS/issues/new?template=bug_report.yml&amp;title=Location%20map%3A%20">Report a problem</a></p>
+<p class="cx-credit">Credit: Maps by Gebeta Maps (gebeta.app). Check Gebeta’s terms for the attribution your service must show.</p>
+<p class="cx-ports">Available for: <span class="cx-port cx-port--on">HTML</span><span class="cx-port-note">The HTML works as it is in Laravel Blade, Django, Rails and any other server templates.</span></p>
+<p class="cx-pager"><a href="#c-task-list" rel="prev">← Task list</a><a href="#c-table" rel="next">Table →</a></p>
+</div>
+</section>
