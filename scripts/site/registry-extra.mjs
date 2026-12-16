@@ -199,10 +199,10 @@ export const chipsMarkup = (t, { pressed = [0], state, stateAt = 1, disabled = -
   `<div class="egds-chips" role="group" aria-label="${t.chipsLabel}">
   ${t.chips.map((c, i) => `<button class="egds-chip" type="button" aria-pressed="${pressed.includes(i)}"${i === stateAt && state ? ` data-state="${state}"` : ''}${i === disabled ? ' disabled' : ''}>${CHECK_ICON}${c}</button>`).join('\n  ')}
 </div>`;
-export const removableChipsMarkup = (t, { state } = {}) =>
+export const removableChipsMarkup = (t, { id = 'cx-chr', state } = {}) =>
   `<div class="egds-chips-field">
-  <p class="egds-chips__label" id="cx-chr">${t.chipsRemLabel}</p>
-  <ul class="egds-chips" aria-labelledby="cx-chr">
+  <p class="egds-chips__label" id="${id}">${t.chipsRemLabel}</p>
+  <ul class="egds-chips" aria-labelledby="${id}">
     ${t.chipsRem.map((c, i) => `<li class="egds-chip egds-chip--input">${c}<button class="egds-chip__remove" type="button" aria-label="${t.chipRemove(c)}"${i === 0 && state ? ` data-state="${state}"` : ''}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>`).join('\n    ')}
   </ul>
   <button class="egds-button egds-button--link egds-chips__clear" type="button">${t.chipsClear}</button>
@@ -471,7 +471,7 @@ export const EXTRA_COMPONENTS = [
       { label: 'Hover', html: (t) => chipsMarkup(t, { pressed: [], state: 'hover' }) },
       { label: 'Focus', html: (t) => chipsMarkup(t, { pressed: [0], state: 'focus' }) },
       { label: 'Disabled', html: (t) => chipsMarkup(t, { pressed: [], disabled: 3 }) },
-      { label: 'Removable, remove focus', html: (t) => removableChipsMarkup(t, { state: 'focus' }) },
+      { label: 'Removable, remove focus', html: (t, p) => removableChipsMarkup(t, { id: `${p}-label`, state: 'focus' }) },
     ],
     policy: {
       use: ['Use filter chips above a list of results to narrow it: online, free, near me.', 'Use removable chips to show choices made elsewhere, such as regions picked in a select.'],
