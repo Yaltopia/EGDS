@@ -21,31 +21,37 @@ A small, optional footer link that says a site is built with EGDS: the EGDS mark
 ```html
 <a class="egds-attribution" href="https://egds.yaltopia.com/">
   <svg class="egds-attribution__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <rect width="24" height="24" rx="5" />
-    <rect class="egds-attribution__bar" x="5" y="6" width="14" height="3" rx="1" />
+    <rect class="egds-attribution__tile" width="24" height="24" rx="6" />
+    <rect class="egds-attribution__bar" x="5" y="6" width="14" height="3" rx="1.5" />
     <rect
-      class="egds-attribution__bar egds-attribution__bar--muted"
+      class="egds-attribution__bar egds-attribution__bar--2"
       x="5"
       y="10.5"
       width="14"
       height="3"
-      rx="1"
+      rx="1.5"
     />
     <rect
-      class="egds-attribution__bar egds-attribution__bar--accent"
+      class="egds-attribution__bar egds-attribution__bar--3"
       x="5"
       y="15"
       width="14"
       height="3"
-      rx="1"
+      rx="1.5"
     />
   </svg>
-  <span class="egds-attribution__text">Powered by <b>EGDS</b></span>
+  <span class="egds-attribution__text">
+    <span class="egds-attribution__pre">Powered by</span>
+    <span class="egds-attribution__name">EGDS</span>
+  </span>
+  <svg class="egds-attribution__go" viewBox="0 0 12 12" aria-hidden="true" focusable="false">…</svg>
   <span class="egds-visually-hidden">
     (the Ethiopian Government Design System, a community open-source project)</span
   >
 </a>
 ```
+
+A two-line signature: the EGDS mark on a tile, a small "Powered by" over the name, and an arrow that shows the link leaves the site. On hover the card lifts, a light passes across it and the three bars of the mark draw in one after another. All of that motion stops under `prefers-reduced-motion`.
 
 The mark is the EGDS favicon (`site/favicon.svg`), the project's own mark. It is drawn with `currentColor`-free classes so tokens colour it.
 
