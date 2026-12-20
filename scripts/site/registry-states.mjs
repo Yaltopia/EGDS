@@ -59,6 +59,7 @@ export const MORE = {
     fullName: 'Your full name', given: 'Given name', father: 'Father’s name', grandfather: 'Grandfather’s name',
     errGiven: 'Enter your given name',
     address: 'Your address', city: 'City or zone', woreda: 'Sub-city or woreda', kebele: 'Kebele', house: 'House number (optional)',
+    landmark: 'Landmark (optional)', landmarkHint: 'A place everyone knows nearby, like “near the post office”.',
     amount: 'Amount to pay', amountHint: 'In birr, for example 1,250.50', birr: 'birr', errAmount: 'Enter an amount, like 1,250.50',
     errName: 'Enter your full name', errRadio: 'Select how you want to receive your certificate',
     errFile: 'The file must be smaller than 5 MB', errFayda: 'Enter all 12 digits of your Fayda number',
@@ -92,6 +93,7 @@ export const MORE = {
     fullName: 'ሙሉ ስምዎ', given: 'ስም', father: 'የአባት ስም', grandfather: 'የአያት ስም',
     errGiven: 'ስምዎን ያስገቡ',
     address: 'አድራሻዎ', city: 'ከተማ ወይም ዞን', woreda: 'ክፍለ ከተማ ወይም ወረዳ', kebele: 'ቀበሌ', house: 'የቤት ቁጥር (አማራጭ)',
+    landmark: 'ምልክት ስፍራ (አማራጭ)', landmarkHint: 'አቅራቢያ ሁሉም የሚያውቀው ቦታ፣ ለምሳሌ “ከፖስታ ቤት አጠገብ”።',
     amount: 'የሚከፈለው መጠን', amountHint: 'በብር፣ ለምሳሌ 1,250.50', birr: 'ብር', errAmount: 'መጠን ያስገቡ፣ ለምሳሌ 1,250.50',
     errName: 'ሙሉ ስምዎን ያስገቡ', errRadio: 'የምስክር ወረቀትዎን እንዴት መቀበል እንደሚፈልጉ ይምረጡ',
     errFile: 'ፋይሉ ከ5 MB ያነሰ መሆን አለበት', errFayda: 'የፋይዳ ቁጥርዎን 12 አሃዞች በሙሉ ያስገቡ',
@@ -311,6 +313,7 @@ export const STATES = {
     { label: 'Default', html: (t, p) => `<div class="egds-field"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint"></div></div>` },
     { label: 'Focus', html: (t, p) => `<div class="egds-field"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint" data-state="focus" value="0911 234 567"></div></div>` },
     { label: 'Error', html: (t, p) => `<div class="egds-field egds-field--error"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}${err(p, t.errPhone)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint ${p}-error" aria-invalid="true" value="0911 23"></div></div>` },
+    { label: 'Shown back, spaced', html: (t) => `<dl class="egds-summary"><div class="egds-summary__row"><dt>${t.phone}</dt><dd>0911 234 567</dd><dd></dd></div></dl>` },
   ],
   'ethiopian-date-input': [
     { label: 'Error', html: (t, p) => `<fieldset class="egds-fieldset egds-date egds-field--error" aria-describedby="${p}-hint ${p}-error"><legend class="egds-label">${t.dob}</legend>${hint(p, t.dobHint)}${err(p, t.errDay)}<div class="egds-date__fields"><div class="egds-date__item"><label class="egds-date__label" for="${p}-d">${t.day}</label><input class="egds-input egds-input--w2" id="${p}-d" inputmode="numeric" value="6" aria-invalid="true"></div><div class="egds-date__item"><label class="egds-date__label" for="${p}-m">${t.month}</label><select class="egds-select" id="${p}-m"><option lang="am" selected>ጳጉሜ</option></select></div><div class="egds-date__item"><label class="egds-date__label" for="${p}-y">${t.year}</label><input class="egds-input egds-input--w4" id="${p}-y" inputmode="numeric" value="2016"></div></div></fieldset>` },
@@ -611,12 +614,13 @@ export const MORE_COMPONENTS = [
     ${textField(`${p}-woreda`, t.woreda, '', '', 'autocomplete="address-level3"')}
     ${textField(`${p}-kebele`, t.kebele, '', '', 'inputmode="numeric" autocomplete="address-level4"', 'egds-input--w4')}
     ${textField(`${p}-house`, t.house, '', '', 'autocomplete="address-line1"', 'egds-input--w12')}
+    ${textField(`${p}-landmark`, t.landmark, t.landmarkHint, '', 'autocomplete="off"')}
   </div>
 </fieldset>`,
     policy: {
       use: ['Use when you need to send something or visit, and only the parts you need.'],
       dont: ['Do not ask for a postcode or a street name; most addresses have neither.', 'Do not make house number required.'],
-      rules: ['Region is a select; city, woreda and kebele are free text, because lists change.', 'Accept a landmark ("near the post office") as a valid address line.'],
+      rules: ['Region is a select; city, woreda and kebele are free text, because lists change.', 'Offer an optional landmark field; many people find home by "near the post office", not by a number.', 'House number and landmark are always optional; many addresses have neither.'],
       a11y: ['Group the parts in a `<fieldset>`; set `autocomplete` on each part.'],
       content: ['Use the words people use locally: "Sub-city" in Addis Ababa and Dire Dawa, "Woreda" elsewhere.'],
     },
@@ -642,9 +646,35 @@ export const MORE_COMPONENTS = [
     policy: {
       use: ['Use for any amount people type: a fee, a declared income, a payment.'],
       dont: ['Do not use `type="number"`; it rejects commas and adds spinners.'],
-      rules: ['Accept commas and spaces as thousands separators and up to 2 decimals (santim).', 'Store amounts in santim as whole numbers.'],
+      rules: ['Accept commas and spaces as thousands separators and up to 2 decimals (santim).', 'Accept amounts written as people say them ("1.5 million") and show the exact figure back for confirmation before saving: "1,500,000 birr".', 'Store amounts in santim as whole numbers.'],
       a11y: ['The unit is in the hint as text, so the decorative suffix can be hidden.'],
-      content: ['Show the amount back with separators: 1,250.50 birr.'],
+      content: ['Show the amount back with separators: 1,250.50 birr. Never repeat a spoken amount only as written; always expand it to digits so mistyping "million" for "thousand" is caught.'],
+    },
+  },
+
+  {
+    id: 'form-flow',
+    name: 'Question flow',
+    group: 'Forms',
+    status: 'draft',
+    after: 'money',
+    summary: 'One question per page, a check-your-answers step, and Change links that return people to where they were.',
+    preview: (t) => `<div class="cx-stack">
+  ${stepsMarkup(t, 2)}
+  ${textField('cx-flow-phone', t.phone, t.phoneHint, '', 'type="tel" inputmode="tel" autocomplete="tel-national"')}
+  <button type="button" class="egds-button egds-button--primary">${t.continue}</button>
+</div>`,
+    policy: {
+      use: ['Use for transactions of more than a few questions: applications, registrations, payments.'],
+      dont: ['Do not split a short form of two or three related fields onto separate pages.', 'Do not ask the same thing twice. The name is asked once and reused.'],
+      rules: [
+        'One question per page when it helps people focus; group questions that belong together (the parts of a name or an address) on one page.',
+        'End with a "Check your answers" page before submission. Each Change link goes back to the question with the answer already filled in, and returns to the check page after saving.',
+        'After moving between steps, the current step slides in briefly; under `prefers-reduced-motion` the change is instant.',
+        'The back link and the browser Back button both keep the answers already given.',
+      ],
+      a11y: ['Moving to a new step resets focus to the top of the page and announces the step change, never just the visuals.', 'Errors appear in the error summary at the top, in the words of a helpful clerk: say how to fix it, not what failed.'],
+      content: ['Write questions and error text in Amharic first, then translate. They should read like a clerk at the counter, not a system message.'],
     },
   },
 

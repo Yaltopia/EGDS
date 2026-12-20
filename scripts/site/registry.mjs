@@ -487,6 +487,7 @@ ${[
         'Accept `09…`, `07…`, `+2519…`, `+2517…`, with or without spaces and dashes. Normalise on the server.',
         'Use `type="tel"` and `autocomplete="tel-national"`.',
         'Never reject a number only because of its formatting.',
+        'Show the number back spaced as people read it aloud, in groups of 4-3-3: "0911 234 567".',
       ],
       a11y: ['The +251 prefix is decorative. The label and hint carry the meaning.'],
       content: ['Say why you need the number and how you will use it.'],
