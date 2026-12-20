@@ -1295,6 +1295,7 @@ Rules:
 - Accept `09…`, `07…`, `+2519…`, `+2517…`, with or without spaces and dashes. Normalise on the server.
 - Use `type="tel"` and `autocomplete="tel-national"`.
 - Never reject a number only because of its formatting.
+- Show the number back spaced as people read it aloud, in groups of 4-3-3: "0911 234 567".
 
 Accessibility:
 - The +251 prefix is decorative. The label and hint carry the meaning.
@@ -1588,6 +1589,12 @@ HTML (keep the classes, ARIA attributes and structure; change only the text):
   
   <input class="egds-input egds-input--w12" id="cx-addr-house" type="text" autocomplete="address-line1">
 </div>
+    <div class="egds-field">
+  <label class="egds-label" for="cx-addr-landmark">Landmark (optional)</label>
+  <p class="egds-hint" id="cx-addr-landmark-hint">A place everyone knows nearby, like “near the post office”.</p>
+  
+  <input class="egds-input" id="cx-addr-landmark" type="text" aria-describedby="cx-addr-landmark-hint" autocomplete="off">
+</div>
   </div>
 </fieldset>
 ```
@@ -1601,7 +1608,8 @@ Do not use it when:
 
 Rules:
 - Region is a select; city, woreda and kebele are free text, because lists change.
-- Accept a landmark ("near the post office") as a valid address line.
+- Offer an optional landmark field; many people find home by "near the post office", not by a number.
+- House number and landmark are always optional; many addresses have neither.
 
 Accessibility:
 - Group the parts in a `<fieldset>`; set `autocomplete` on each part.
@@ -1635,13 +1643,65 @@ Do not use it when:
 
 Rules:
 - Accept commas and spaces as thousands separators and up to 2 decimals (santim).
+- Accept amounts written as people say them ("1.5 million") and show the exact figure back for confirmation before saving: "1,500,000 birr".
 - Store amounts in santim as whole numbers.
 
 Accessibility:
 - The unit is in the hint as text, so the decorative suffix can be hidden.
 
 Content and language:
-- Show the amount back with separators: 1,250.50 birr.
+- Show the amount back with separators: 1,250.50 birr. Never repeat a spoken amount only as written; always expand it to digits so mistyping "million" for "thousand" is caught.
+
+---
+
+## Question flow
+
+Group: Forms. Status: draft (load egds-drafts.css). https://egds.yaltopia.com/en/components/#c-form-flow
+
+One question per page, a check-your-answers step, and Change links that return people to where they were.
+
+HTML (keep the classes, ARIA attributes and structure; change only the text):
+
+```html
+<div class="cx-stack">
+  <nav class="egds-steps" aria-label="Application progress">
+  <p class="egds-steps__caption">Step 2 of 4</p>
+  <ol>
+    <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Documents</li>
+    <li>Payment</li>
+    <li>Confirm</li>
+  </ol>
+</nav>
+  <div class="egds-field">
+  <label class="egds-label" for="cx-flow-phone">Phone number</label>
+  <p class="egds-hint" id="cx-flow-phone-hint">We only use it to send you updates about this application.</p>
+  
+  <input class="egds-input" id="cx-flow-phone" type="text" aria-describedby="cx-flow-phone-hint" type="tel" inputmode="tel" autocomplete="tel-national">
+</div>
+  <button type="button" class="egds-button egds-button--primary">Continue</button>
+</div>
+```
+
+Use it when:
+- Use for transactions of more than a few questions: applications, registrations, payments.
+
+Do not use it when:
+- Do not split a short form of two or three related fields onto separate pages.
+- Do not ask the same thing twice. The name is asked once and reused.
+
+Rules:
+- One question per page when it helps people focus; group questions that belong together (the parts of a name or an address) on one page.
+- End with a "Check your answers" page before submission. Each Change link goes back to the question with the answer already filled in, and returns to the check page after saving.
+- After moving between steps, the current step slides in briefly; under `prefers-reduced-motion` the change is instant.
+- The back link and the browser Back button both keep the answers already given.
+
+Accessibility:
+- Moving to a new step resets focus to the top of the page and announces the step change, never just the visuals.
+- Errors appear in the error summary at the top, in the words of a helpful clerk: say how to fix it, not what failed.
+
+Content and language:
+- Write questions and error text in Amharic first, then translate. They should read like a clerk at the counter, not a system message.
 
 ---
 
