@@ -113,7 +113,7 @@ export const textField = (id, label, h, e, attrs = '', extraClass = '', wrapClas
   <label class="egds-label" for="${id}">${label}</label>
   ${h ? hint(id, h) : ''}
   ${e ? err(id, e) : ''}
-  <input class="egds-input${extraClass ? ` ${extraClass}` : ''}" id="${id}" type="text"${h || e ? ` aria-describedby="${desc(h && `${id}-hint`, e && `${id}-error`)}"` : ''}${e ? ' aria-invalid="true"' : ''} ${attrs}>
+  <input class="egds-input${extraClass ? ` ${extraClass}` : ''}" id="${id}"${/(^|\s)type=/.test(attrs) ? '' : ' type="text"'}${h || e ? ` aria-describedby="${desc(h && `${id}-hint`, e && `${id}-error`)}"` : ''}${e ? ' aria-invalid="true"' : ''} ${attrs}>
 </div>`;
 
 const choices = (type, p, name, items, { checked = [], disabled = [], focus = -1 } = {}) => {
@@ -313,7 +313,7 @@ export const STATES = {
     { label: 'Default', html: (t, p) => `<div class="egds-field"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint"></div></div>` },
     { label: 'Focus', html: (t, p) => `<div class="egds-field"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint" data-state="focus" value="0911 234 567"></div></div>` },
     { label: 'Error', html: (t, p) => `<div class="egds-field egds-field--error"><label class="egds-label" for="${p}">${t.phone}</label>${hint(p, t.phoneHint)}${err(p, t.errPhone)}<div class="egds-input-group"><span class="egds-input-group__prefix" aria-hidden="true">+251</span><input class="egds-input egds-input--w12" id="${p}" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="${p}-hint ${p}-error" aria-invalid="true" value="0911 23"></div></div>` },
-    { label: 'Shown back, spaced', html: (t) => `<dl class="egds-summary"><div class="egds-summary__row"><dt>${t.phone}</dt><dd>0911 234 567</dd><dd></dd></div></dl>` },
+    { label: 'Shown back, spaced', html: (t) => `<dl class="egds-summary"><div class="egds-summary__row"><dt>${t.phone}</dt><dd>${t.samplePhone}</dd><dd><a href="#">${t.change}<span class="egds-visually-hidden"> ${t.phone}</span></a></dd></div></dl>` },
   ],
   'ethiopian-date-input': [
     { label: 'Error', html: (t, p) => `<fieldset class="egds-fieldset egds-date egds-field--error" aria-describedby="${p}-hint ${p}-error"><legend class="egds-label">${t.dob}</legend>${hint(p, t.dobHint)}${err(p, t.errDay)}<div class="egds-date__fields"><div class="egds-date__item"><label class="egds-date__label" for="${p}-d">${t.day}</label><input class="egds-input egds-input--w2" id="${p}-d" inputmode="numeric" value="6" aria-invalid="true"></div><div class="egds-date__item"><label class="egds-date__label" for="${p}-m">${t.month}</label><select class="egds-select" id="${p}-m"><option lang="am" selected>ጳጉሜ</option></select></div><div class="egds-date__item"><label class="egds-date__label" for="${p}-y">${t.year}</label><input class="egds-input egds-input--w4" id="${p}-y" inputmode="numeric" value="2016"></div></div></fieldset>` },
@@ -660,8 +660,9 @@ export const MORE_COMPONENTS = [
     after: 'money',
     summary: 'One question per page, a check-your-answers step, and Change links that return people to where they were.',
     preview: (t) => `<div class="cx-stack">
-  ${stepsMarkup(t, 2)}
-  ${textField('cx-flow-phone', t.phone, t.phoneHint, '', 'type="tel" inputmode="tel" autocomplete="tel-national"')}
+  ${stepsMarkup(t, 4)}
+  <h3 class="egds-legend">${t.check}</h3>
+  ${summaryMarkup(t)}
   <button type="button" class="egds-button egds-button--primary">${t.continue}</button>
 </div>`,
     policy: {
