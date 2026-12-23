@@ -327,6 +327,7 @@ function docHref(href, fromFile) {
 
 function renderMarkdown(md, fromFile) {
   const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  const tableLabels = new Set();
   const m = new Marked({
     renderer: {
       heading({ tokens, depth }) {
@@ -338,7 +339,11 @@ function renderMarkdown(md, fromFile) {
         return `<a href="${esc(docHref(href, fromFile))}"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
       },
       table(token) {
-        return `<div class="doc-table" tabindex="0" role="region" aria-label="Table">${Renderer.prototype.table.call(this, token)}</div>`;
+        const heads = token.header.map((c) => c.text.replace(/[`*_[\]]/g, '').trim()).filter(Boolean);
+        let label = heads.length ? `Table: ${heads.join(', ')}` : 'Table';
+        for (let n = 2; tableLabels.has(label); n++) label = `${label.replace(/ \(\d+\)$/, '')} (${n})`;
+        tableLabels.add(label);
+        return `<div class="doc-table" tabindex="0" role="region" aria-label="${esc(label)}">${Renderer.prototype.table.call(this, token)}</div>`;
       },
       code(token) {
         return Renderer.prototype.code.call(this, token).replace('<pre>', '<pre tabindex="0">');

@@ -157,7 +157,7 @@ export function nav(lang, { up, home = false, current = null }) {
 <li class="egh-item"><a class="egh-link" href="${l.page('whitepapers')}"${curr(current === 'whitepapers')}>${w(lang, 'whitepapers')}</a></li>
 </ul></nav>
 <div class="egh-end">
-<button class="egh-search" type="button" aria-haspopup="dialog" aria-label="${plain(lang, 'search')}" aria-keyshortcuts="Control+K Meta+K" data-egs data-egs-index="${up}search/${lang}.json" data-egs-root="${up}" data-egs-lang="${lang}" data-egs-ph="${plain(lang, 'searchPh')}" data-egs-close="${plain(lang, 'searchClose')}">${SEARCH_SVG}<span class="egh-search__w">${w(lang, 'search')}</span><kbd class="egh-search__k" aria-hidden="true">Ctrl K</kbd></button>
+<button class="egh-search" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-egs data-egs-index="${up}search/${lang}.json" data-egs-root="${up}" data-egs-lang="${lang}" data-egs-ph="${plain(lang, 'searchPh')}" data-egs-close="${plain(lang, 'searchClose')}">${SEARCH_SVG}<span class="egh-search__w">${w(lang, 'search')}</span><kbd class="egh-search__k" aria-hidden="true">Ctrl K</kbd></button>
 <div class="egh-lang"><button class="egh-link egh-lang__btn" type="button" aria-expanded="false" aria-controls="egh-p-lang" aria-label="${plain(lang, 'languages')}: ${here[1]}">${GLOBE}<span class="egh-lang__name">${here[1]}</span><span class="egh-lang__code" aria-hidden="true">${lang.toUpperCase()}</span>${CHEV}</button><div class="egh-pop" id="egh-p-lang" hidden>${langList}</div></div>
 <a class="egh-star" href="${REPO}"${enAttr(lang)}><span class="egh-star__l">${GH}<span class="egh-star__w">Star</span><span class="sr-only"> EGDS on GitHub</span></span><span class="eg-star__n egh-star__n" data-stars hidden></span></a>
 <a class="btn btn--primary egh-kit" href="${l.page('get-started')}"${curr(current === 'start')}>${w(lang, 'start')}</a>
@@ -179,7 +179,7 @@ ${sheetGroup('languages', 'egh-s-lang', `<div class="egh-langs egh-langs--sheet"
 export function directory(lang, { up, home = false }) {
   const l = linker(lang, up, home);
   const col = (n, title, links) =>
-    `<div class="eg-foot__col"><h3><span class="eg-foot__n" aria-hidden="true">${n}</span>${title}</h3><ul>${links.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
+    `<div class="eg-foot__col"><h2><span class="eg-foot__n" aria-hidden="true">${n}</span>${title}</h2><ul>${links.map((x) => `<li>${x}</li>`).join('')}</ul></div>`;
   return `<div class="eg-foot">
 <div class="eg-foot__top">
 <div class="eg-foot__brand"><a class="nav__logo" href="${home ? '#top' : l.home}"><span class="mark" data-mark="stack" aria-hidden="true"></span>EGDS</a><p class="eg-foot__lede">${w(lang, 'lede')}</p><p class="eg-foot__actions"><a class="eg-gh eg-foot__gh" href="${REPO}">${GH}GitHub</a><a class="eg-foot__more" href="${l.page('contribute')}">${w(lang, 'contribute')} →</a></p></div>
