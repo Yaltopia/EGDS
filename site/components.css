@@ -85,8 +85,8 @@
 .cx-panel--preview { padding: clamp(24px, 4vw, 56px); background-color: var(--egds-color-surface, #fff); background-image: radial-gradient(color-mix(in oklab, var(--ink) 12%, transparent) 1px, transparent 1px); background-size: 16px 16px; }
 .cx-canvas { position: relative; margin-inline: auto; max-width: 100%; padding: clamp(20px, 3vw, 40px); border-radius: var(--r-md); background: var(--egds-color-surface, #fff); box-shadow: 0 0 0 1px var(--line); transition: max-width .35s cubic-bezier(.2, .7, .2, 1); font-family: var(--egds-font-family-base); color: var(--egds-color-text); line-height: var(--egds-font-line-height-base); }
 .cx-canvas.is-mobile { max-width: 390px; }
-.cx-panel pre { margin: 0; max-height: 460px; overflow: auto; padding: var(--s-5); padding-right: 96px; background: #15130f; color: #ece6da; font: 13.5px/1.65 var(--font-mono); tab-size: 2; }
-.cx-copy { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .18); border-radius: 8px; background: rgb(255 255 255 / .06); color: #ece6da; font: 500 13px/1 var(--font-text); cursor: pointer; transition: background-color .15s; }
+.cx-panel pre { margin: 0; max-height: 460px; overflow: auto; padding: var(--s-5); padding-right: 96px; background: #14171b; color: #eceef0; font: 13.5px/1.65 var(--font-mono); tab-size: 2; }
+.cx-copy { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .18); border-radius: 8px; background: rgb(255 255 255 / .06); color: #eceef0; font: 500 13px/1 var(--font-text); cursor: pointer; transition: background-color .15s; }
 .cx-copy:hover { background: rgb(255 255 255 / .14); }
 .cx-panel template { display: none; }
 
