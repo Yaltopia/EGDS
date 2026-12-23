@@ -133,7 +133,7 @@
    its button opens the sidebar as a modal drawer (components.js). Without the script the list sits above
    the content as a row of chips. */
 .cx-mbar, .cx__side-head { display: none; }
-.cx-scrim { position: fixed; inset: 0; z-index: 69; background: rgb(29 26 22 / .38); opacity: 0; transition: opacity .22s ease; }
+.cx-scrim { position: fixed; inset: 0; z-index: 69; background: rgb(27 31 36 / .38); opacity: 0; transition: opacity .22s ease; }
 .cx-scrim.is-on { opacity: 1; }
 .cx-scrim[hidden] { display: none; }
 @media (max-width: 1023px) {
@@ -148,7 +148,7 @@
   .cx-js .cx { padding-top: calc(var(--nav) + var(--s-3)); }
   .cx-js .cx-mbar { position: sticky; top: calc(var(--nav) + 4px); z-index: 40; display: flex; gap: 6px; margin-bottom: var(--s-6); }
   .cx-js .cx-mbar::before { content: ""; position: absolute; inset: -10px 0 -8px; z-index: -1; background: linear-gradient(var(--bg) 75%, transparent); pointer-events: none; }
-  .cx-mbar > * { border: 1px solid var(--line-strong, var(--line)); background: color-mix(in oklab, var(--bg) 35%, #fff); color: var(--ink); box-shadow: 0 8px 24px -18px rgb(29 26 22 / .4); }
+  .cx-mbar > * { border: 1px solid var(--line-strong, var(--line)); background: color-mix(in oklab, var(--bg) 35%, #fff); color: var(--ink); box-shadow: 0 8px 24px -18px rgb(27 31 36 / .4); }
   .cx-mbar__menu { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 52px; padding: 0 14px; border-radius: 12px; font: inherit; text-align: left; cursor: pointer; }
   .cx-mbar__menu svg { flex: none; }
   .cx-mbar__t { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.2; }
@@ -162,7 +162,7 @@
 
   /* the drawer */
   .cx-js .cx__side { position: fixed; inset: 0 auto 0 0; z-index: 70; display: flex; flex-direction: column; width: min(360px, 88vw); max-height: none;
-    padding: 0 var(--s-4) var(--s-5); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); box-shadow: 24px 0 60px -24px rgb(29 26 22 / .45);
+    padding: 0 var(--s-4) var(--s-5); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); box-shadow: 24px 0 60px -24px rgb(27 31 36 / .45);
     transform: translateX(-102%); visibility: hidden; transition: transform .26s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .26s; }
   .cx-js .cx__side.is-open { transform: none; visibility: visible; transition: transform .26s cubic-bezier(.2, .7, .2, 1); }
   .cx-js .cx__side-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 calc(-1 * var(--s-4)) var(--s-3);

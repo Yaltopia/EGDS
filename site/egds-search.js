@@ -22,7 +22,7 @@ function init(btn) {
 
   const dlg = document.createElement('dialog');
   dlg.className = 'egs';
-  dlg.setAttribute('aria-label', btn.getAttribute('aria-label'));
+  dlg.setAttribute('aria-label', btn.getAttribute('aria-label') || btn.querySelector('.egh-search__w')?.textContent.trim() || 'Search');
   dlg.innerHTML = `<div class="egs__box">
   <div class="egs__bar">
     <svg class="egs__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

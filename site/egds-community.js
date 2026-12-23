@@ -27,11 +27,16 @@ fetch(new URL('./community.json', import.meta.url))
         if (a.querySelector('.eg-stars')) continue;
         const s = document.createElement('span');
         s.className = 'eg-stars';
-        s.setAttribute('aria-hidden', 'true');
         s.innerHTML = STAR;
+        s.firstElementChild.setAttribute('aria-hidden', 'true');
         s.append(d.stars > 0 ? fmt(d.stars) : 'Star');
+        if (d.stars > 0) {
+          const sr = document.createElement('span');
+          sr.className = 'sr-only';
+          sr.textContent = d.stars === 1 ? ' star' : ' stars';
+          s.append(sr);
+        }
         a.append(s);
-        a.setAttribute('aria-label', d.stars > 0 ? `EGDS on GitHub, ${d.stars} ${d.stars === 1 ? 'star' : 'stars'}` : 'Star EGDS on GitHub');
         a.title = 'Star EGDS on GitHub';
       }
     }
