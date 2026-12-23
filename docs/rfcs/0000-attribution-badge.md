@@ -2,7 +2,7 @@
 
 - Author(s): Kirubel Kibru
 - Status: Draft
-- Discussion: <link to PR>
+- Discussion: https://github.com/Yaltopia/EGDS/pull/72
 
 ## Summary
 
