@@ -1665,20 +1665,20 @@ HTML (keep the classes, ARIA attributes and structure; change only the text):
 ```html
 <div class="cx-stack">
   <nav class="egds-steps" aria-label="Application progress">
-  <p class="egds-steps__caption">Step 2 of 4</p>
+  <p class="egds-steps__caption">Step 4 of 4</p>
   <ol>
     <li data-step="done">Your details<span class="egds-visually-hidden">, Completed</span></li>
-    <li aria-current="step">Documents</li>
-    <li>Payment</li>
-    <li>Confirm</li>
+    <li data-step="done">Documents<span class="egds-visually-hidden">, Completed</span></li>
+    <li data-step="done">Payment<span class="egds-visually-hidden">, Completed</span></li>
+    <li aria-current="step">Confirm</li>
   </ol>
 </nav>
-  <div class="egds-field">
-  <label class="egds-label" for="cx-flow-phone">Phone number</label>
-  <p class="egds-hint" id="cx-flow-phone-hint">We only use it to send you updates about this application.</p>
-  
-  <input class="egds-input" id="cx-flow-phone" type="text" aria-describedby="cx-flow-phone-hint" type="tel" inputmode="tel" autocomplete="tel-national">
-</div>
+  <h3 class="egds-legend">Check your answers</h3>
+  <dl class="egds-summary">
+  <div class="egds-summary__row"><dt>Full name</dt><dd>Almaz Bekele Tadesse</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Full name</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Date of birth</dt><dd>3 Tahsas 2019</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Date of birth</span></a></dd></div>
+  <div class="egds-summary__row"><dt>Phone number</dt><dd>0911 234 567</dd><dd><a href="#">Change<span class="egds-visually-hidden"> Phone number</span></a></dd></div>
+</dl>
   <button type="button" class="egds-button egds-button--primary">Continue</button>
 </div>
 ```
